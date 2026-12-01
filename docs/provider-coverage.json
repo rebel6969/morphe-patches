@@ -1,0 +1,963 @@
+{
+  "target": {
+    "package": "org.telegram.plus",
+    "version": "13.2.2.2",
+    "version_code": 22740,
+    "abi": "arm64-v8a"
+  },
+  "offered_entries": 147,
+  "canonical_plus_patches": 79,
+  "sources": [
+    {
+      "provider": "HushTelegram",
+      "repository": "https://github.com/SysAdminDoc/HushTelegram",
+      "commit": "f312e720da4581b55a2195ff949cf49ce612cd86",
+      "catalog_version": "v0.0.27",
+      "plus_patch_count": 78,
+      "catalog_sha256": "f628e2b3c948cffb4851836c63bc7eed7d5ff4e54ae716245f02f35d81f809fc",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "provider": "Doom",
+      "repository": "https://github.com/rushiranpise/morphe-patches",
+      "commit": "13b8a3d714ab048101da69a358f42ac7932c34e9",
+      "catalog_version": "1.23.1",
+      "plus_patch_count": 15,
+      "catalog_sha256": "fea6a6f2476b57705a268e82d2a0407ce5c913e38ec718fefd86d8f98ca4bfa9",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "provider": "Ineednotitle",
+      "repository": "https://github.com/ineednotitle/Proteus-Patches",
+      "commit": "9d5c9a1bd4704ffaf77ed48f59775e44ed4b9651",
+      "catalog_version": "2.3.0",
+      "plus_patch_count": 15,
+      "catalog_sha256": "4761fa9a9dedfa2c72e4c6a95508a1331dcbb2b3a7fc4bf0fed4336b8e675618",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "repository": "https://github.com/rahul9999xda/morphe-patches",
+      "commit": "4ea0dfec7debfba4f2fd71a031daea9174ae4001",
+      "catalog_version": "1.19.0",
+      "plus_patch_count": 15,
+      "catalog_sha256": "1a6ba31690ea1f06f0f69c44b45a2f0a902439ee61ed884a089d01c6858214d1",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "provider": "Paresh",
+      "repository": "https://gitlab.com/Paresh-Maheshwari/paresh-patches",
+      "commit": "b6cbfa41e5772285d9d9d42692f44fc44ae4fce3",
+      "catalog_version": "1.20.1",
+      "plus_patch_count": 11,
+      "catalog_sha256": "3adfdd488c3f57a61360735a12bf361073b96b39fd3aeef0bc206267defd1db4",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "provider": "newuser7171",
+      "repository": "https://github.com/newuser7171/telegram-morphe-patches-",
+      "commit": "289893a1b4700158d067f851c58c3e6bb552bec1",
+      "catalog_version": "1.0.0",
+      "plus_patch_count": 13,
+      "catalog_sha256": "bc913bff8899805768075b91886b9f9b532d2aebe626cb952a7e1f10ef2c3cfe",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ],
+  "coverage": [
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "AMOLED black",
+      "canonical_patch": "AMOLED black",
+      "control_or_scope": "AMOLED black"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Add Repeat to the message menu",
+      "canonical_patch": "Add Repeat to the message menu",
+      "control_or_scope": "Add Repeat to the message menu"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Allow chat blur on slower phones",
+      "canonical_patch": "Allow chat blur on slower phones",
+      "control_or_scope": "Allow chat blur on slower phones"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Ask before sending a sticker",
+      "canonical_patch": "Ask before sending a sticker",
+      "control_or_scope": "Ask before sending a sticker"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Auto-forwarding rules",
+      "canonical_patch": "Auto-forwarding rules",
+      "control_or_scope": "Auto-forwarding rules"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Bot token sign-in",
+      "canonical_patch": "Bot token sign-in",
+      "control_or_scope": "Bot token sign-in"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Bypass channel restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Bypass channel restrictions"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Bypass integrity check",
+      "canonical_patch": "Bypass integrity check",
+      "control_or_scope": "Bypass integrity check"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Change sticker size",
+      "canonical_patch": "Change sticker size",
+      "control_or_scope": "Change sticker size"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Chat preview buttons",
+      "canonical_patch": "Chat preview buttons",
+      "control_or_scope": "Chat preview buttons"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable analytics",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Disable analytics"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable call debug upload",
+      "canonical_patch": "Disable call debug upload",
+      "control_or_scope": "Disable call debug upload"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable chat swipe actions",
+      "canonical_patch": "Disable chat swipe actions",
+      "control_or_scope": "Disable chat swipe actions"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable double-tap reactions",
+      "canonical_patch": "Disable double-tap reactions",
+      "control_or_scope": "Disable double-tap reactions"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable draft link previews",
+      "canonical_patch": "Disable draft link previews",
+      "control_or_scope": "Disable draft link previews"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable pull to archive",
+      "canonical_patch": "Disable pull to archive",
+      "control_or_scope": "Disable pull to archive"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable pull to next channel",
+      "canonical_patch": "Disable pull to next channel",
+      "control_or_scope": "Disable pull to next channel"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Disable update checks",
+      "canonical_patch": "Disable update checks",
+      "control_or_scope": "Disable update checks"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Exact numbers",
+      "canonical_patch": "Exact numbers",
+      "control_or_scope": "Exact numbers"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Faster downloads",
+      "canonical_patch": "Faster downloads",
+      "control_or_scope": "Faster downloads"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Folders by chat type",
+      "canonical_patch": "Folders by chat type",
+      "control_or_scope": "Folders by chat type"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Free proxies",
+      "canonical_patch": "Free proxies",
+      "control_or_scope": "Free proxies"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Gallery camera on tap",
+      "canonical_patch": "Gallery camera on tap",
+      "control_or_scope": "Gallery camera on tap"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide Contacts tab",
+      "canonical_patch": "Hide Contacts tab",
+      "control_or_scope": "Hide Contacts tab"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide Premium, gifts and Stars",
+      "canonical_patch": "Hide Premium, gifts and Stars",
+      "control_or_scope": "Hide Premium, gifts and Stars"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide Send as button",
+      "canonical_patch": "Hide Send as button",
+      "control_or_scope": "Hide Send as button"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide Stories",
+      "canonical_patch": "Hide Stories",
+      "control_or_scope": "Hide Stories"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide Telegram Features and Invite Friends",
+      "canonical_patch": "Hide Telegram Features and Invite Friends",
+      "control_or_scope": "Hide Telegram Features and Invite Friends"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide ads",
+      "canonical_patch": "Hide ads",
+      "control_or_scope": "Hide ads"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide blocked users in groups",
+      "canonical_patch": "Hide blocked users in groups",
+      "control_or_scope": "Hide blocked users in groups"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide channel bar buttons",
+      "canonical_patch": "Hide channel bar buttons",
+      "control_or_scope": "Hide channel bar buttons"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide contacts on Telegram",
+      "canonical_patch": "Hide contacts on Telegram",
+      "control_or_scope": "Hide contacts on Telegram"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide folder tab counters",
+      "canonical_patch": "Hide folder tab counters",
+      "control_or_scope": "Hide folder tab counters"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide gallery camera tile",
+      "canonical_patch": "Hide gallery camera tile",
+      "control_or_scope": "Hide gallery camera tile"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide greeting stickers",
+      "canonical_patch": "Hide greeting stickers",
+      "control_or_scope": "Hide greeting stickers"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide keyboard on scroll",
+      "canonical_patch": "Hide keyboard on scroll",
+      "control_or_scope": "Hide keyboard on scroll"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide messages by keyword",
+      "canonical_patch": "Hide messages by keyword",
+      "control_or_scope": "Hide messages by keyword"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide phone number",
+      "canonical_patch": "Hide phone number",
+      "control_or_scope": "Hide phone number"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide popular apps",
+      "canonical_patch": "Hide popular apps",
+      "control_or_scope": "Hide popular apps"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide promotional banners",
+      "canonical_patch": "Hide promotional banners",
+      "control_or_scope": "Hide promotional banners"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide recommendations",
+      "canonical_patch": "Hide recommendations",
+      "control_or_scope": "Hide recommendations"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide sender names when forwarding",
+      "canonical_patch": "Hide sender names when forwarding",
+      "control_or_scope": "Hide sender names when forwarding"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide time on stickers",
+      "canonical_patch": "Hide time on stickers",
+      "control_or_scope": "Hide time on stickers"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Hide translate bar",
+      "canonical_patch": "Hide translate bar",
+      "control_or_scope": "Hide translate bar"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "HushTelegram icon and name",
+      "canonical_patch": "HushTelegram icon and name",
+      "control_or_scope": "HushTelegram icon and name",
+      "included": false,
+      "exclusion_reason": "Original app branding is required by the owner."
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "HushTelegram settings",
+      "canonical_patch": "HushTelegram settings",
+      "control_or_scope": "HushTelegram settings"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Ignore mentions in muted chats",
+      "canonical_patch": "Ignore mentions in muted chats",
+      "control_or_scope": "Ignore mentions in muted chats"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Keep captions with their photos",
+      "canonical_patch": "Keep captions with their photos",
+      "control_or_scope": "Keep captions with their photos"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Keep deleted messages",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep deleted messages"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Keep videos muted on volume keys",
+      "canonical_patch": "Keep videos muted on volume keys",
+      "control_or_scope": "Keep videos muted on volume keys"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Lyrics and song dates",
+      "canonical_patch": "Lyrics and song dates",
+      "control_or_scope": "Lyrics and song dates"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Message times with seconds",
+      "canonical_patch": "Message times with seconds",
+      "control_or_scope": "Message times with seconds"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "My messages",
+      "canonical_patch": "My messages",
+      "control_or_scope": "My messages"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Never send an uncropped photo",
+      "canonical_patch": "Never send an uncropped photo",
+      "control_or_scope": "Never send an uncropped photo"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Open links externally",
+      "canonical_patch": "Open links externally",
+      "control_or_scope": "Open links externally"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Play voice messages one at a time",
+      "canonical_patch": "Play voice messages one at a time",
+      "control_or_scope": "Play voice messages one at a time"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Proxy in the chat list menu",
+      "canonical_patch": "Proxy in the chat list menu",
+      "control_or_scope": "Proxy in the chat list menu"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Quiet contacts nag",
+      "canonical_patch": "Quiet contacts nag",
+      "control_or_scope": "Quiet contacts nag"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Repair Firebase push registration",
+      "canonical_patch": "Repair Firebase push registration",
+      "control_or_scope": "Repair Firebase push registration"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Reveal spoilers",
+      "canonical_patch": "Reveal spoilers",
+      "control_or_scope": "Reveal spoilers"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Save downloaded files",
+      "canonical_patch": "Save downloaded files",
+      "control_or_scope": "Save downloaded files"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Show user and chat IDs",
+      "canonical_patch": "Show user and chat IDs",
+      "control_or_scope": "Show user and chat IDs"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Silence people outside your contacts",
+      "canonical_patch": "Silence people outside your contacts",
+      "control_or_scope": "Silence people outside your contacts"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Start the camera on the rear lens",
+      "canonical_patch": "Start the camera on the rear lens",
+      "control_or_scope": "Start the camera on the rear lens"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Strip link tracking",
+      "canonical_patch": "Strip link tracking",
+      "control_or_scope": "Strip link tracking"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Suppress screenshot notification",
+      "canonical_patch": "Suppress screenshot notification",
+      "control_or_scope": "Suppress screenshot notification"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Swipe back on profiles",
+      "canonical_patch": "Swipe back on profiles",
+      "control_or_scope": "Swipe back on profiles"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Test server sign-in",
+      "canonical_patch": "Test server sign-in",
+      "control_or_scope": "Test server sign-in"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Text direction",
+      "canonical_patch": "Text direction",
+      "control_or_scope": "Text direction"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Translate with an outside service",
+      "canonical_patch": "Translate with an outside service",
+      "control_or_scope": "Translate with an outside service"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Turn off haptic feedback",
+      "canonical_patch": "Turn off haptic feedback",
+      "control_or_scope": "Turn off haptic feedback"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Turn off reaction effects",
+      "canonical_patch": "Turn off reaction effects",
+      "control_or_scope": "Turn off reaction effects"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "UnifiedPush notifications",
+      "canonical_patch": "UnifiedPush notifications",
+      "control_or_scope": "UnifiedPush notifications"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Use normal paste",
+      "canonical_patch": "Use normal paste",
+      "control_or_scope": "Use normal paste"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Use registered Maps API key",
+      "canonical_patch": "Use registered Maps API key",
+      "control_or_scope": "Use registered Maps API key"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Use registered Telegram API credentials",
+      "canonical_patch": "Use registered Telegram API credentials",
+      "control_or_scope": "Use registered Telegram API credentials"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Use system font",
+      "canonical_patch": "Use system font",
+      "control_or_scope": "Use system font"
+    },
+    {
+      "provider": "HushTelegram",
+      "upstream_patch": "Voice messages in the music player",
+      "canonical_patch": "Voice messages in the music player",
+      "control_or_scope": "Voice messages in the music player"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Anti-delete messages",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep deleted messages"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Anti-disappearing media",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep view-once and timed media; keep self-destructing secret messages"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Anti-screenshot notification",
+      "canonical_patch": "Suppress screenshot notification",
+      "control_or_scope": "Suppress screenshot notification"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Bypass channel restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Open restricted channels; copy and save restrictions"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Bypass content restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Copy and save restrictions"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Bypass integrity check",
+      "canonical_patch": "Bypass integrity check",
+      "control_or_scope": "Emulator controls; Plus certificate and legacy JSON compatibility"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Disable analytics",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "App telemetry controls and Plus Firebase Analytics entry points"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Disable auto-update",
+      "canonical_patch": "Disable update checks",
+      "control_or_scope": "Disable update checks"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Disable channel switching",
+      "canonical_patch": "Disable pull to next channel",
+      "control_or_scope": "Disable pull to next channel"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Download speed boost",
+      "canonical_patch": "Faster downloads",
+      "control_or_scope": "1 MiB pieces, 12 requests, 2000 CDN parts; retains small-piece fallback"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Hide typing indicator",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Ghost mode and Hide typing"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Remove ads",
+      "canonical_patch": "Hide ads",
+      "control_or_scope": "Sponsored requests and Plus native ad-loader entry points"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Unlock Premium",
+      "canonical_patch": "Local Premium features",
+      "control_or_scope": "Own-account local Premium UI; native account-slot limit preserved"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Use normal paste",
+      "canonical_patch": "Use normal paste",
+      "control_or_scope": "Use normal paste"
+    },
+    {
+      "provider": "Doom",
+      "upstream_patch": "Voice to music",
+      "canonical_patch": "Voice messages in the music player",
+      "control_or_scope": "Voice messages in the music player"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Anti-delete messages",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep deleted messages"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Anti-disappearing media",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep view-once and timed media; keep self-destructing secret messages"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Anti-screenshot notification",
+      "canonical_patch": "Suppress screenshot notification",
+      "control_or_scope": "Suppress screenshot notification"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Bypass channel restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Open restricted channels; copy and save restrictions"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Bypass content restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Copy and save restrictions"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Bypass integrity check",
+      "canonical_patch": "Bypass integrity check",
+      "control_or_scope": "Emulator controls; Plus certificate and legacy JSON compatibility"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Disable analytics",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "App telemetry controls and Plus Firebase Analytics entry points"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Disable auto-update",
+      "canonical_patch": "Disable update checks",
+      "control_or_scope": "Disable update checks"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Disable channel switching",
+      "canonical_patch": "Disable pull to next channel",
+      "control_or_scope": "Disable pull to next channel"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Download speed boost",
+      "canonical_patch": "Faster downloads",
+      "control_or_scope": "1 MiB pieces, 12 requests, 2000 CDN parts; retains small-piece fallback"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Hide typing indicator",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Ghost mode and Hide typing"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Remove ads",
+      "canonical_patch": "Hide ads",
+      "control_or_scope": "Sponsored requests and Plus native ad-loader entry points"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Unlock Premium",
+      "canonical_patch": "Local Premium features",
+      "control_or_scope": "Own-account local Premium UI; native account-slot limit preserved"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Use normal paste",
+      "canonical_patch": "Use normal paste",
+      "control_or_scope": "Use normal paste"
+    },
+    {
+      "provider": "Ineednotitle",
+      "upstream_patch": "Voice to music",
+      "canonical_patch": "Voice messages in the music player",
+      "control_or_scope": "Voice messages in the music player"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Anti-delete messages",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep deleted messages"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Anti-disappearing media",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep view-once and timed media; keep self-destructing secret messages"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Anti-screenshot notification",
+      "canonical_patch": "Suppress screenshot notification",
+      "control_or_scope": "Suppress screenshot notification"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Bypass channel restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Open restricted channels; copy and save restrictions"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Bypass content restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Copy and save restrictions"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Bypass integrity check",
+      "canonical_patch": "Bypass integrity check",
+      "control_or_scope": "Emulator controls; Plus certificate and legacy JSON compatibility"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Disable auto-update",
+      "canonical_patch": "Disable update checks",
+      "control_or_scope": "Disable update checks"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Disable channel switching",
+      "canonical_patch": "Disable pull to next channel",
+      "control_or_scope": "Disable pull to next channel"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Disable telemetry and analytics",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "App telemetry controls and Plus Firebase Analytics entry points"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Download speed boost",
+      "canonical_patch": "Faster downloads",
+      "control_or_scope": "1 MiB pieces, 12 requests, 2000 CDN parts; retains small-piece fallback"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Hide Stories read status",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Ghost mode and Hide story views"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Hide typing indicator",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Ghost mode and Hide typing"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Remove ads",
+      "canonical_patch": "Hide ads",
+      "control_or_scope": "Sponsored requests and Plus native ad-loader entry points"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Unlock Premium",
+      "canonical_patch": "Local Premium features",
+      "control_or_scope": "Own-account local Premium UI; native account-slot limit preserved"
+    },
+    {
+      "provider": "Rahul9999xda",
+      "upstream_patch": "Voice to music",
+      "canonical_patch": "Voice messages in the music player",
+      "control_or_scope": "Voice messages in the music player"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Anti-delete messages",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep deleted messages"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Anti-disappearing media",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep view-once and timed media; keep self-destructing secret messages"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Anti-screenshot notification",
+      "canonical_patch": "Suppress screenshot notification",
+      "control_or_scope": "Suppress screenshot notification"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Bypass channel restrictions",
+      "canonical_patch": "Bypass channel restrictions",
+      "control_or_scope": "Open restricted channels; copy and save restrictions"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Bypass integrity",
+      "canonical_patch": "Bypass integrity check",
+      "control_or_scope": "Emulator controls; Plus certificate and legacy JSON compatibility"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Disable analytics",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "App telemetry controls and Plus Firebase Analytics entry points"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Disable auto update",
+      "canonical_patch": "Disable update checks",
+      "control_or_scope": "Disable update checks"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Hide typing indicator",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Ghost mode and Hide typing"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Plus Premium",
+      "canonical_patch": "Local Premium features",
+      "control_or_scope": "Own-account local Premium UI; other users keep real status"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Remove ads",
+      "canonical_patch": "Hide ads",
+      "control_or_scope": "Sponsored requests and Plus native ad-loader entry points"
+    },
+    {
+      "provider": "Paresh",
+      "upstream_patch": "Restore push notifications",
+      "canonical_patch": "Repair Firebase push registration",
+      "control_or_scope": "Original certificate for Firebase registration"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Anti-delete messages",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep deleted messages"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Anti-disappearing media",
+      "canonical_patch": "Keep deleted messages",
+      "control_or_scope": "Keep view-once and timed media; keep self-destructing secret messages"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Anti-screenshot notification",
+      "canonical_patch": "Suppress screenshot notification",
+      "control_or_scope": "Suppress screenshot notification"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Bypass integrity check",
+      "canonical_patch": "Bypass integrity check",
+      "control_or_scope": "Emulator controls; Plus certificate and legacy JSON compatibility"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Bypass translation restrictions",
+      "canonical_patch": "Bypass translation restrictions",
+      "control_or_scope": "Message translation hidden flag"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Disable analytics",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "App telemetry controls and Plus Firebase Analytics entry points"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Disable auto-update",
+      "canonical_patch": "Disable update checks",
+      "control_or_scope": "Disable update checks"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Download speed boost",
+      "canonical_patch": "Faster downloads",
+      "control_or_scope": "1 MiB pieces, 12 requests, 2000 CDN parts; retains small-piece fallback"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Hide typing indicator",
+      "canonical_patch": "Disable analytics",
+      "control_or_scope": "Ghost mode and Hide typing"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Remove ads",
+      "canonical_patch": "Hide ads",
+      "control_or_scope": "Sponsored requests and Plus native ad-loader entry points"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Unlock Premium",
+      "canonical_patch": "Local Premium features",
+      "control_or_scope": "Own-account local Premium UI; native account-slot limit preserved"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Use normal paste",
+      "canonical_patch": "Use normal paste",
+      "control_or_scope": "Use normal paste"
+    },
+    {
+      "provider": "newuser7171",
+      "upstream_patch": "Voice to music",
+      "canonical_patch": "Voice messages in the music player",
+      "control_or_scope": "Voice messages in the music player"
+    }
+  ],
+  "configuration": {
+    "personal_api_credentials": "Bundled as configurable patches; no user credentials supplied.",
+    "runtime_controls": "Retain independent settings; contradictory settings are not all forced on.",
+    "premium": "Client-side features only; no server subscription is created.",
+    "account_slots": "Native allocated limit retained instead of writing an unsafe count of 999.",
+    "app_identity": "Original Plus Messenger identity is mandatory. App-branding and launch-logo patches are omitted from the published bundle."
+  },
+  "offered_canonical_plus_entries": 80,
+  "excluded_branding_entries": [
+    "HushTelegram icon and name"
+  ]
+}

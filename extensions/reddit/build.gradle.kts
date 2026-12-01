@@ -1,0 +1,22 @@
+import com.android.build.api.dsl.ApplicationExtension
+
+dependencies {
+    compileOnly(project(":extensions:redditshared:library"))
+    compileOnly(project(":extensions:reddit:stub"))
+    compileOnly(libs.morphe.extensions.library)
+
+    // Used by MorpheSettingsIconVectorDrawable.
+    implementation(libs.androidx.core)
+
+    // Used by SpoofSignaturePatch.
+    implementation(libs.hiddenapi)
+}
+
+configure<ApplicationExtension> {
+    namespace = "app.morphe.extension.reddit"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 28
+    }
+}

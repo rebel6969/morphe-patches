@@ -53,7 +53,7 @@ class PatchCategoriesTest {
         assertTrue("could not find the patch list from ${File(".").absolutePath}", catalog.isFile)
         JsonParser.parseString(catalog.readText()).asJsonObject.getAsJsonArray("patches")
             .map { it.asJsonObject }
-            .filter { it.get("compatiblePackages")?.takeUnless { value -> value.isJsonNull }?.asJsonObject?.has("com.reddit.frontpage") != true }
+            .filter { it.get("compatiblePackages")?.takeUnless { value -> value.isJsonNull }?.asJsonObject?.has("com.reddit.frontpage") != true && it.get("compatiblePackages")?.takeUnless { value -> value.isJsonNull }?.asJsonObject?.has("com.truecaller") != true }
     }
 
     @Test

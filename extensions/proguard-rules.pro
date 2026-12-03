@@ -52,3 +52,6 @@
 -keep class io.github.sabopura.morphe.extension.reddit.** { *; }
 -keep class app.proxypatches.extension.** { *; }
 -keep class io.github.warleysr.nsfwblocker.extension.** { *; }
+
+# Truecaller helpers and Heval Controls are called from injected smali and reflection.
+-keep class app.template.extension.** { *; }

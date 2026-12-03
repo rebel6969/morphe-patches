@@ -17,7 +17,7 @@ class CombinedCatalogTest {
 
     @Test fun `adding Reddit preserves every original Plus catalog entry`() {
         val expected = json("patches/src/test/resources/plus-catalog-1.0.2.json").asJsonArray
-        val actual = JsonArray().apply { rows().filter { "com.reddit.frontpage" !in targets(it) }.forEach(::add) }
+        val actual = JsonArray().apply { rows().filter { "com.reddit.frontpage" !in targets(it) && "com.truecaller" !in targets(it) }.forEach(::add) }
         assertEquals(expected, actual)
     }
 

@@ -1,10 +1,11 @@
 {
-  "version": "v1.1.2",
+  "version": "v1.2.0",
   "appNames": {
     "com.reddit.frontpage": "Reddit",
     "org.telegram.messenger": "Telegram",
     "org.telegram.messenger.web": "Telegram (telegram.org)",
-    "org.telegram.plus": "Plus Messenger"
+    "org.telegram.plus": "Plus Messenger",
+    "com.truecaller": "Truecaller"
   },
   "patches": [
     {
@@ -1783,6 +1784,80 @@
       "options": []
     },
     {
+      "name": "Disable Who viewed me",
+      "description": "Stops Truecaller telling others you viewed their profile.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable ads",
+      "description": "Removes all ads.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable analytics",
       "description": "Stops Telegram from reporting how you use the app, like how long you read channel posts and what you tap on Premium screens, and keeps the camera from reporting your phone's maker and model. Messages, calls and notifications work as before. On by default. Turn it off in HushTelegram settings > Privacy, where Receive only mode, Power off accounts, Instant lock, Don't notify contacts and Duress passcode also live, all off by default.",
       "category": "Privacy",
@@ -1862,6 +1937,44 @@
       "options": []
     },
     {
+      "name": "Disable auto-launch",
+      "description": "Stops Truecaller from opening itself in the background.",
+      "category": null,
+      "use": false,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable bottom bar auto-hide",
       "description": "Adds an option to keep the bottom navigation bar visible while scrolling.",
       "category": null,
@@ -1921,6 +2034,44 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable call button haptics",
+      "description": "Stops the vibration when you answer or decline a call.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -2076,6 +2227,42 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 22740
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable contact upload",
+      "description": "Stops uploading your contacts. Chat can no longer find which contacts use it.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -2498,6 +2685,44 @@
       "options": []
     },
     {
+      "name": "Disable nags",
+      "description": "Hides default app, permission, survey and profile reminders and the call log promo cards.",
+      "category": null,
+      "use": false,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable post detail swipe",
       "description": "Adds an option to stop swiping sideways in a post from opening the next or previous post.",
       "category": null,
@@ -2852,6 +3077,42 @@
       "options": []
     },
     {
+      "name": "Disable telemetry",
+      "description": "Disables analytics, tracking and crash reporting.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable trackers",
       "description": "Stops the AppsFlyer attribution SDK and turns off Firebase Crashlytics, Analytics and Sessions data collection.",
       "category": null,
@@ -2971,6 +3232,44 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 22740
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable update prompts",
+      "description": "Disables the update prompts.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -3290,6 +3589,42 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable Premium",
+      "description": "Unlocks premium features. Server features like Who viewed me stay locked.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -3693,6 +4028,44 @@
               "version": "2026.45.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix T9 contact search",
+      "description": "Fixes T9 search not finding new contacts.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -4264,6 +4637,45 @@
       "options": []
     },
     {
+      "name": "GmsCore support",
+      "description": "Makes Google sign-in and Google services work. Requires MicroG RE. Needed for Google Drive backup.",
+      "category": null,
+      "use": false,
+      "dependencies": [
+        "ResourcePatch",
+        "Spoof signature"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Answers preview",
       "description": "Adds an option to hide the Reddit Answers preview at the top of search results.",
       "category": null,
@@ -4396,6 +4808,82 @@
       "options": []
     },
     {
+      "name": "Hide Assistant tab",
+      "description": "Turns off Call Assistant and hides its tab.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Blocking tab",
+      "description": "Hides the Blocking tab from the bottom navigation bar.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Contacts tab",
       "description": "Removes the Contacts tab from the bar at the bottom of the main screen, and swiping doesn't open its page either. The Calls or Settings tab stays as Telegram has it, and the chat list's new message button still opens your contacts. A second switch, Compact bottom bar, makes that bar shorter and only as wide as its tabs need. A third, Side menu, brings back a menu that slides in when you swipe right on the chat list. All three start off. Turn them on in HushTelegram settings > Chat list.",
       "category": "Chats",
@@ -4474,6 +4962,44 @@
       "options": []
     },
     {
+      "name": "Hide Messages tab",
+      "description": "Hides the Messages tab from the bottom navigation bar.",
+      "category": null,
+      "use": false,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide People also search for section",
       "description": "Adds an option to hide the 'People also search for' section from search results.",
       "category": null,
@@ -4533,6 +5059,44 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Premium tab",
+      "description": "Hides the Premium tab and the Premium entry in settings.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -4743,6 +5307,44 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Scam feed",
+      "description": "Turns off the Scam feed, its tab and its notifications.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -5116,6 +5718,42 @@
       "options": []
     },
     {
+      "name": "Hide Wear OS settings",
+      "description": "Hides the Wear OS entry in settings.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide ads",
       "description": "Removes sponsored messages in channels, sponsored accounts in search and ads in Telegram's video player, so you see fewer ads. On by default. Turn it off in HushTelegram settings > Ads.",
       "category": "Ads",
@@ -5260,6 +5898,82 @@
       "options": []
     },
     {
+      "name": "Hide after-call screen for contacts",
+      "description": "Hides the after-call screen for saved contacts.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide all after-call screens",
+      "description": "Hides the after-call screen for all calls, including missed calls and unknown numbers.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide blocked users in groups",
       "description": "Leaves messages from people you've blocked out of groups and supergroups you open, and keeps them from notifying you. Nothing is deleted. Starts off. Turn it on in HushTelegram settings > Conversations.",
       "category": "Conversations",
@@ -5330,6 +6044,82 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 22740
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide business media",
+      "description": "Hides brand images, videos and campaign cards on business contacts.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide call log filters",
+      "description": "Hides the filter bar above the call log.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -5958,6 +6748,44 @@
       "options": []
     },
     {
+      "name": "Hide family button",
+      "description": "Turns off Family Protection and hides its button.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide folder tab counters",
       "description": "Hides the unread count on each folder tab above the chat list, for a calmer look. A second switch, Open a folder at launch, opens the chat list on a folder you pick instead of All Chats. Both start off. Turn them on in HushTelegram settings > Chat list.",
       "category": "Chats",
@@ -6028,6 +6856,44 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 22740
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide frequently called contacts",
+      "description": "Hides the row of frequently called contacts above the call log.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -6251,6 +7117,82 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide important senders",
+      "description": "Hides the Important senders section in the Messages tab.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide inbox cards",
+      "description": "Hides the info and promo cards above the Messages inbox.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -6875,6 +7817,44 @@
       "options": []
     },
     {
+      "name": "Hide poor network warning",
+      "description": "Hides the \"Your network is poor\" tooltip on the in-call screen.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide popular apps",
       "description": "Hides the Popular apps list on the Apps tab of search and stops Telegram from loading it. On by default. Turn it off in HushTelegram settings > Ads. More switches there start off. Search only my chats keeps search to your own chats and contacts, with nothing public. Find names in styled letters finds names written in decorative letters when you type plain ones. Disable secret chats ignores it when someone asks for a secret chat, with no answer sent back.",
       "category": "Search",
@@ -7082,6 +8062,44 @@
       "options": []
     },
     {
+      "name": "Hide profile menu items",
+      "description": "Adds switches to hide items in the profile menu.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide promotional banners",
       "description": "Hides Premium, birthday and low Stars balance banners above your chat list. Account security notices still show. On by default. Turn it off in HushTelegram settings > Ads.",
       "category": "Ads",
@@ -7152,6 +8170,44 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 22740
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide promotions",
+      "description": "Hides promo banners, referral offers, share and invite cards and Who viewed me promos.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -7495,6 +8551,82 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 73469
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide subscription offers",
+      "description": "Hides the plan purchase buttons in Premium settings.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide surveys",
+      "description": "Hides Truecaller's feedback surveys, such as \"Did we show the right name?\".",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -9505,6 +10637,45 @@
       "options": []
     },
     {
+      "name": "Patch settings",
+      "description": "Adds a screen to turn supported features on or off.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Play voice messages one at a time",
       "description": "Stops the next voice or video message from playing by itself when one ends. A second switch, Keep voice messages quiet while locked, stops voice and round video messages from starting while your phone is locked. Both start off. Turn them on in HushTelegram settings > Playback.",
       "category": "Playback",
@@ -9649,6 +10820,44 @@
       "options": []
     },
     {
+      "name": "Privacy defaults",
+      "description": "Turns the Privacy Center sharing options off unless you opt in.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Private browsing mode",
       "description": "Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.43.0 to 2026.47.0 and is opt-in; Anonymous Browsing was removed in 2026.48.0.",
       "category": null,
@@ -9703,6 +10912,44 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Private number searches",
+      "description": "Stops reporting number searches to the person searched.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }
@@ -10335,6 +11582,44 @@
       "options": []
     },
     {
+      "name": "Restore classic call log",
+      "description": "Experimental: restores the classic call log.",
+      "category": null,
+      "use": false,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Reveal spoilers",
       "description": "Shows spoiler text, photos and videos without the cover, so you don't have to tap. View-once media, sensitive content and login codes stay covered. Starts off. Turn it on in HushTelegram settings > Conversations.",
       "category": "Conversations",
@@ -10886,6 +12171,44 @@
       "options": []
     },
     {
+      "name": "Show caller number in call log",
+      "description": "Shows the caller's number in the new call log for callers who aren't in your contacts.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show deleted posts and comments",
       "description": "Shows the original text of posts and comments deleted or removed on Reddit, restored at render time from the free Arctic Shift archive (no API key; falls back to PullPush). Only the ids of deleted rows in the listings you open are sent, and restored text is prefixed with [archived]. Coverage depends on the archive; needs network. Included by default.",
       "category": null,
@@ -11293,6 +12616,42 @@
       "options": []
     },
     {
+      "name": "Spoof signature",
+      "description": "Fixes Google features that check the app's original signature.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Start as guest",
       "description": "Skips the forced startup login screen using Reddit's native guest browsing mode.",
       "category": null,
@@ -11593,6 +12952,45 @@
       "options": []
     },
     {
+      "name": "Swap call answer and decline buttons",
+      "description": "Puts the answer button on the left and the decline button on the right for incoming calls.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Swipe actions",
       "description": "Adds swipe actions to comments and posts: swipe left or right to vote, save, reply, hide, share, collapse and more. Each direction has a first and a second action, picked by how far it is swiped. Posts swipe in feeds, subreddits, profiles, saved posts and history. Settings: Reddit settings, General, Swipe actions.",
       "category": null,
@@ -11858,6 +13256,44 @@
       "options": []
     },
     {
+      "name": "Tap call history to call",
+      "description": "Tapping a call in the new call log calls the number instead of opening the profile.",
+      "category": null,
+      "use": true,
+      "dependencies": [
+        "Patch settings"
+      ],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Test server sign-in",
       "description": "Shows Telegram's Test Backend box on the sign-in screen for every new account. Tick it to sign that account in on Telegram's test servers, kept apart from your other accounts. Starts off. Turn it on in HushTelegram settings > Chat list.",
       "category": "Chats",
@@ -12084,6 +13520,42 @@
               "experimental": false,
               "versionCodes": {
                 "ARM64_V8A": 22740
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Turn off Ad Campaign Analytics",
+      "description": "Turns the \"Ad Campaign Analytics\" privacy toggle off by default. You can still turn it on in Settings > Privacy Center.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
               }
             }
           ]
@@ -12448,6 +13920,42 @@
               "version": "2026.10.0",
               "experimental": false,
               "versionCodes": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Use SMS for verification codes",
+      "description": "Reads the verification code from SMS. Verification can still fail on patched apps.",
+      "category": null,
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.truecaller": [
+          "26.48.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Truecaller",
+          "packageName": "com.truecaller",
+          "description": null,
+          "appIconColor": 34815,
+          "signatures": [
+            "7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"
+          ],
+          "targets": [
+            {
+              "version": "26.48.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 2648006,
+                "ARMEABI_V7A": 2648006,
+                "X86": 2648006,
+                "X86_64": 2648006
+              }
             }
           ]
         }

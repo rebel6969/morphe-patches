@@ -1,12 +1,15 @@
 # Rebel6969 patches
 
-A deduplicated Morphe patch provider for **Plus Messenger (`org.telegram.plus`)** and **Reddit (`com.reddit.frontpage`)**.
+A deduplicated Morphe patch provider for **Plus Messenger (`org.telegram.plus`)**, **Reddit (`com.reddit.frontpage`)**, and **Truecaller (`com.truecaller`)**.
 
 Reddit support includes 111 canonical patch choices from 164 reviewed source entries.
 See the [Reddit selection, exclusions and catalog](docs/REDDIT.md) and [Reddit source coverage](docs/reddit-provider-coverage.json).
 147 entries from the six requested providers resolve to 80 canonical entries; **79 Plus patches** are included, with the branding entry excluded.
 The GPL notices, pinned upstream provenance and internal extension namespaces are retained.
 See [complete coverage and source pins](docs/provider-coverage.json) and [NOTICE](NOTICE).
+
+Truecaller 26.48.6 adds 40 deduplicated choices (35 defaults), preserving original identity and SMS components.
+See [Truecaller selection and SMS permissions](docs/TRUECALLER.md) and [coverage](docs/truecaller-provider-coverage.json).
 
 ## Install
 

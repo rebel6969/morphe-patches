@@ -405,3 +405,17 @@ https://github.com/jkennethcarino/adobo
 https://github.com/pomee4/morphe-patches
 https://github.com/sabopura/sabopura-morphe-patches
 https://github.com/warleysr/reddit-nsfw-blocker
+
+Truecaller integration: Heval-Morphe-Patches by heval99, GPL-3.0.
+Source: https://github.com/heval99/Heval-Morphe-Patches
+Pinned commit: a15ce1783a49be96bc8747df307fc08bca12fb88
+Includes Truecaller, shared checked instructions, Heval Controls, GmsCore and signature helpers.
+Original author notices and internal namespaces retained.
+
+Loki Truecaller private-search and all-calls after-call hooks: Copyright2026 LokeshSparrow, GPL-3.0-or-later.
+https://github.com/lokesh-sparrow/loki-patches
+Additional retained upstream chain: https://github.com/SysAdminDoc/HushMessenger
+https://github.com/hoo-dles/morphe-patches
+
+Truecaller helper upstreams also retain https://github.com/ReVanced/revanced-patches
+and https://github.com/MorpheApp/morphe-patches-library.

@@ -1,0 +1,585 @@
+{
+  "target": {
+    "package": "com.truecaller",
+    "version": "26.48.6",
+    "version_code": 2648006,
+    "input_sha256": "1b2dedb89bce9dbe654637163c613818342a6de47d4c60dc1c3a9ac08b99e7ff"
+  },
+  "indexed_source_entries": 67,
+  "indexed_providers": 6,
+  "canonical_choices": 40,
+  "default_choices": 35,
+  "selection_exclusions": {
+    "GmsCore support": "Requires separately installed MicroG RE; enable only if you use it.",
+    "Hide Messages tab": "Keep the requested SMS/Messages UI accessible.",
+    "Disable auto-launch": "Keep the passive auto-opening policy unchanged by default; this does not remove SMS receiver components.",
+    "Disable nags": "Keep permission/default-app onboarding reminders visible.",
+    "Restore classic call log": "Experimental alternative to the new call log used by other selected features."
+  },
+  "entries": [
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Disable analytics",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable telemetry"
+      ]
+    },
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Enable premium features",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Enable Premium"
+      ]
+    },
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Hide 'Get Premium' banners",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide promotions",
+        "Hide subscription offers"
+      ]
+    },
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Hide ads",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable ads"
+      ]
+    },
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Hide premium upgrade prompts",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Premium tab",
+        "Hide promotions",
+        "Hide subscription offers"
+      ]
+    },
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Mock premium",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Enable Premium"
+      ]
+    },
+    {
+      "repository": "bufferk/morphe-patches",
+      "source_patch": "Remove Premium UI",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Premium tab"
+      ]
+    },
+    {
+      "repository": "dunecache/oyasumi-patches",
+      "source_patch": "Return an empty contact list",
+      "status": "unavailable_on_latest",
+      "reason": "Source is pinned to26.31.6. Latest26.48.6 lacks the contact accessor string/type anchors; CallHistoryFullSyncWorker has a different continuation signature/body without the workerClass/hasMatchingEntries anchors. Copying the old return instructions or merely changing compatibility would be incorrect."
+    },
+    {
+      "repository": "dunecache/oyasumi-patches",
+      "source_patch": "Stop call history sync",
+      "status": "unavailable_on_latest",
+      "reason": "Source is pinned to26.31.6. Latest26.48.6 lacks the contact accessor string/type anchors; CallHistoryFullSyncWorker has a different continuation signature/body without the workerClass/hasMatchingEntries anchors. Copying the old return instructions or merely changing compatibility would be incorrect."
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable Who viewed me",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable Who viewed me"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable ads",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable ads"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable auto-launch",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable auto-launch"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable call button haptics",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable call button haptics"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable contact upload",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable contact upload"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable nags",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable nags"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable telemetry",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable telemetry"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Disable update prompts",
+      "status": "canonical",
+      "canonical_patches": [
+        "Disable update prompts"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Enable Premium",
+      "status": "canonical",
+      "canonical_patches": [
+        "Enable Premium"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Fix T9 contact search",
+      "status": "canonical",
+      "canonical_patches": [
+        "Fix T9 contact search"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "GmsCore support",
+      "status": "canonical",
+      "canonical_patches": [
+        "GmsCore support"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide Assistant tab",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide Assistant tab"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide Blocking tab",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide Blocking tab"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide Messages tab",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide Messages tab"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide Premium tab",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide Premium tab"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide Scam feed",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide Scam feed"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide Wear OS settings",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide Wear OS settings"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide after-call screen for contacts",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide after-call screen for contacts"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide business media",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide business media"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide call log filters",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide call log filters"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide family button",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide family button"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide frequently called contacts",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide frequently called contacts"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide important senders",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide important senders"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide inbox cards",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide inbox cards"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide poor network warning",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide poor network warning"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide profile menu items",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide profile menu items"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide promotions",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide promotions"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide surveys",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide surveys"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Patch settings",
+      "status": "canonical",
+      "canonical_patches": [
+        "Patch settings"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Privacy defaults",
+      "status": "canonical",
+      "canonical_patches": [
+        "Privacy defaults"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Restore classic call log",
+      "status": "canonical",
+      "canonical_patches": [
+        "Restore classic call log"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Show caller number in call log",
+      "status": "canonical",
+      "canonical_patches": [
+        "Show caller number in call log"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Spoof signature",
+      "status": "canonical",
+      "canonical_patches": [
+        "Spoof signature"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Swap call answer and decline buttons",
+      "status": "canonical",
+      "canonical_patches": [
+        "Swap call answer and decline buttons"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Tap call history to call",
+      "status": "canonical",
+      "canonical_patches": [
+        "Tap call history to call"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Turn off Ad Campaign Analytics",
+      "status": "canonical",
+      "canonical_patches": [
+        "Turn off Ad Campaign Analytics"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Use SMS for verification codes",
+      "status": "canonical",
+      "canonical_patches": [
+        "Use SMS for verification codes"
+      ]
+    },
+    {
+      "repository": "heval99/Heval-Morphe-Patches",
+      "source_patch": "Hide subscription offers",
+      "status": "canonical",
+      "canonical_patches": [
+        "Hide subscription offers"
+      ]
+    },
+    {
+      "repository": "lokesh-sparrow/loki-patches",
+      "source_patch": "Enable premium features (Truecaller)",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Enable Premium",
+        "Hide all after-call screens",
+        "Disable Who viewed me",
+        "Private number searches"
+      ]
+    },
+    {
+      "repository": "lokesh-sparrow/loki-patches",
+      "source_patch": "GmsCore support (Truecaller)",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "GmsCore support",
+        "Spoof signature"
+      ]
+    },
+    {
+      "repository": "lokesh-sparrow/loki-patches",
+      "source_patch": "Hide ads (Truecaller)",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable ads"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Disable telemetry",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable telemetry"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Disable update check",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable update prompts"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "GMS sign-in bypass",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Use SMS for verification codes"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Hide Assistant tab",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Assistant tab"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Hide Family Protection button",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide family button"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Hide Premium from settings",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Premium tab"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Hide Premium tab",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Premium tab"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Hide Scams tab",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Scam feed"
+      ]
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Neutralize third-party SDKs",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable ads",
+        "Disable telemetry"
+      ],
+      "reason": "Superseded by current app-level advertisement and telemetry gates; unsafe old SDK factory null returns are not duplicated."
+    },
+    {
+      "repository": "Paresh-Maheshwari/paresh-patches",
+      "source_patch": "Truecaller Premium",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Enable Premium"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Disable analytics",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable telemetry"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Enable premium features",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Enable Premium"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Hide 'Get Premium' banners",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide promotions",
+        "Hide subscription offers"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Hide ads",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable ads"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Hide premium upgrade prompts",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Premium tab",
+        "Hide promotions",
+        "Hide subscription offers"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Mock premium",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Enable Premium"
+      ]
+    },
+    {
+      "repository": "RayBourn/medium",
+      "source_patch": "Remove Premium UI",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide Premium tab"
+      ]
+    }
+  ],
+  "source_pins": {
+    "truecaller--demoniak": "cbb9fb6a4727057ed25ecf01f66fb1eca4694600",
+    "truecaller--bufferk": "709f65090b35ed3f2b0c89ac071ddc72ade64eed",
+    "truecaller--chirag": "7552f294f2da498eaa671f91787e15ebfa5982df",
+    "truecaller--loki": "dcaeb63c43861aab8e7bbe500e72426728dbc721",
+    "truecaller--dunecache": "cf6e7dc3668226193f2fad7700622dc0e0c67eaa",
+    "truecaller--heval99": "a15ce1783a49be96bc8747df307fc08bca12fb88",
+    "truecaller--raybourn": "0ab99600dfc95de4042c76cdafb629b872320625",
+    "Paresh-Maheshwari/paresh-patches_cached_source": "b6cbfa41e5772285d9d9d42692f44fc44ae4fce3"
+  },
+  "additional_review": {
+    "chirag127/morphe-patches": "Working Truecaller hooks mirror the same older seven/ten source families; region and watermark-style placeholders with empty execute blocks are not working features and are excluded. Fail-soft try/catch patches cannot establish compatibility.",
+    "SatanMerde/D-moniakPatches": "Two experimental/untested broad ad/billing patches overlap Disable ads and Enable Premium; actual Truecaller feature gates are retained instead of generic billing callbacks."
+  },
+  "sms_policy": "Preserve original permission declarations, SMS role components and Messages UI. Android restricted-settings approval and runtime permission consent remain controlled by Android.",
+  "notes": [
+    "Current Paresh repository returns404; cached source and current indexed metadata were reviewed.",
+    "The two Oyasumi entries have no declared latest-compatible implementation; they are explicitly unavailable.",
+    "Optional GmsCore, Messages hiding and classic call-log choices were included in the all40 compile check, and stay out of the35-default installation."
+  ]
+}

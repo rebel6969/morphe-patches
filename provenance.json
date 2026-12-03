@@ -1491,6 +1491,49 @@
       "via": [
         "https://github.com/MorpheApp/morphe-patches-template"
       ]
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/template/**",
+        "extensions/hevalcontrols/src/main/**",
+        "extensions/truecaller/src/main/**",
+        "extensions/signature/src/main/**",
+        "extensions/gmscore/src/main/**",
+        "extensions/hevalcontrols/core/src/main/**"
+      ],
+      "origin": "ported",
+      "upstream": "https://github.com/heval99/Heval-Morphe-Patches",
+      "commit": "a15ce1783a49be96bc8747df307fc08bca12fb88",
+      "via": [
+        "https://github.com/MorpheApp/morphe-patches",
+        "https://github.com/SysAdminDoc/HushMessenger",
+        "https://github.com/hoo-dles/morphe-patches",
+        "https://github.com/ReVanced/revanced-patches",
+        "https://github.com/MorpheApp/morphe-patches-library"
+      ],
+      "license": "GPL-3.0",
+      "changes": "Truecaller26.48.6 integration; scopedcompatibility, preservedSMSdefaults and original identities."
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/template/patches/truecaller/misc/privacy/LokiPrivacyAndAfterCall.kt"
+      ],
+      "origin": "ported",
+      "upstream": "https://github.com/lokesh-sparrow/loki-patches",
+      "commit": "dcaeb63c43861aab8e7bbe500e72426728dbc721",
+      "via": [],
+      "license": "GPL-3.0-or-later",
+      "changes": "Two distinct nestedLoki features integrated with existingHeval Controls, no second settings framework."
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/template/patches/truecaller/layout/ReachingObjectFields.kt"
+      ],
+      "origin": "original",
+      "upstream": "https://github.com/rebel6969/morphe-patches",
+      "via": [],
+      "license": "GPL-3.0",
+      "changes": "Resolve object field origins across control-flow joins for the26.48.6 Messages builder."
     }
   ]
 }

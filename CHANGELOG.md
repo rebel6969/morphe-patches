@@ -1,3 +1,10 @@
+# 1.2.0
+
+- Add Truecaller 26.48.6 (2648006), preserving package, names, icons and SMS components.
+- Deduplicate 67 directory entries into 40 choices;35 defaults retain Messages and permission onboarding.
+- Port Messages important-senders guards and the call-log mapper to26.48.6; expose Loki private-search and all-calls after-call hooks without another settings framework.
+- Keep two older unsupported contact/history hooks explicitly unavailable rather than mislabeling them as working.
+
 # Rebel6969 changelog
 
 ## 1.1.2 (2026-12-01)

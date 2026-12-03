@@ -125,7 +125,7 @@ class ReadmePatchNamesTest {
         val patches = JsonParser.parseString(catalog.readText())
             .asJsonObject.getAsJsonArray("patches")
         return patches.filter { element ->
-            element.asJsonObject.get("compatiblePackages")?.takeUnless { value -> value.isJsonNull }?.asJsonObject?.has("com.reddit.frontpage") != true
+            element.asJsonObject.get("compatiblePackages")?.takeUnless { value -> value.isJsonNull }?.asJsonObject?.has("com.reddit.frontpage") != true && element.asJsonObject.get("compatiblePackages")?.takeUnless { value -> value.isJsonNull }?.asJsonObject?.has("com.truecaller") != true
         }.associate { element ->
             val patch = element.asJsonObject
             patch.get("name").asString to patch.get("description").asString.trim()

@@ -57,7 +57,7 @@ val reddit202641NativeOverflowPatch = bytecodePatch(
             packageName = "com.reddit.frontpage",
             apkFileType = ApkFileType.APKM,
             appIconColor = 0xFF4500,
-            targets = listOf(AppTarget(version = "2026.48.0"), AppTarget(version = "2026.41.0", isExperimental = true))
+            targets = listOf(AppTarget(version = "2026.50.0", minSdk = 29), AppTarget(version = "2026.48.0", minSdk = 29), AppTarget(version = "2026.41.0", isExperimental = true))
         )
     )
     dependsOn(redditGalleryOriginalsPatch)

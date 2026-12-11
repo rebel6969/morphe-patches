@@ -51,19 +51,23 @@ import app.hushtelegram.extension.telegram.misc.KeepDeleted;
 import app.hushtelegram.extension.telegram.misc.DataSaverDownloads;
 import app.hushtelegram.extension.telegram.misc.FolderIcons;
 import app.hushtelegram.extension.telegram.misc.GalleryFolder;
+import app.hushtelegram.extension.telegram.misc.IgnoredUsers;
 import app.hushtelegram.extension.telegram.misc.KeepRemoved;
 import app.hushtelegram.extension.telegram.misc.VoiceChanger;
 import app.hushtelegram.extension.telegram.misc.LinkPreviewRules;
 import app.hushtelegram.extension.telegram.misc.ListBackground;
 import app.hushtelegram.extension.telegram.misc.LocalNames;
+import app.hushtelegram.extension.telegram.misc.PickedFilters;
 import app.hushtelegram.extension.telegram.misc.SaveDownloads;
 import app.hushtelegram.extension.telegram.misc.StorageFolder;
 import app.hushtelegram.extension.telegram.misc.MessageFilters;
 import app.hushtelegram.extension.telegram.misc.OutsideTranslate;
+import app.hushtelegram.extension.telegram.misc.RecentStickers;
 import app.hushtelegram.extension.telegram.misc.StickerPanel;
 import app.hushtelegram.extension.telegram.misc.StickerSize;
 import app.hushtelegram.extension.telegram.misc.TitleEmoji;
 import app.hushtelegram.extension.telegram.misc.TranslateTarget;
+import app.hushtelegram.extension.telegram.misc.VideoSeek;
 
 /**
  * HushTelegram's switches as a file, and back.
@@ -111,6 +115,7 @@ public final class SettingsBackup {
     static final List<BooleanSetting> ALLOWLIST = Collections.unmodifiableList(Arrays.asList(
             Settings.HIDE_ADS,
             Settings.HIDE_STORIES,
+            Settings.STORIES_JOINED_ONLY,
             Settings.HIDE_RECOMMENDATIONS,
             Settings.HIDE_KEYBOARD_FEATURED,
             Settings.HIDE_COMMERCE,
@@ -138,6 +143,8 @@ public final class SettingsBackup {
             Settings.FORWARD_DATES,
             Settings.SPECIAL_CONTACTS,
             Settings.LOCAL_NAMES,
+            Settings.COPY_PROFILE_NAME,
+            Settings.ADMIN_LIST,
             Settings.DISABLE_DOUBLE_TAP_REACTIONS,
             Settings.HIDE_REACTION_ROWS,
             Settings.HIDE_REACTION_PICKER,
@@ -196,6 +203,7 @@ public final class SettingsBackup {
             Settings.SELECT_BETWEEN,
             Settings.SELECTION_SCREENSHOT,
             Settings.SELECT_ALL,
+            Settings.SELECTION_HIDE,
             Settings.SILENCE_NON_CONTACTS,
             Settings.REACTION_ALERTS,
             Settings.REACTION_SOUND,
@@ -207,6 +215,7 @@ public final class SettingsBackup {
             Settings.KEEP_STICKER_CACHE,
             Settings.IGNORE_MUTED_MENTIONS,
             Settings.HIDE_BLOCKED_IN_GROUPS,
+            Settings.IGNORE_LIST,
             Settings.HIDE_BY_KEYWORD,
             Settings.HIDE_FEATURES_AND_INVITE,
             Settings.MESSAGE_MENU_REPEAT,
@@ -230,6 +239,7 @@ public final class SettingsBackup {
             Settings.BAR_OUTLINE,
             Settings.HIDE_DOWNLOADS_BUTTON,
             Settings.ALWAYS_SHOW_DOWNLOADS_BUTTON,
+            Settings.KEEP_SEARCH_FIELD,
             Settings.TEST_SERVER_SIGN_IN,
             Settings.BOT_TOKEN_SIGN_IN,
             SettingsRoutes.SETTINGS_ROW,
@@ -246,6 +256,7 @@ public final class SettingsBackup {
             Settings.SAVE_TIMED_MEDIA,
             Settings.SAVE_SECRET_CHATS,
             Settings.STORAGE_FOLDER,
+            Settings.PLUS_STORAGE_ROWS,
             Settings.FILE_ICONS,
             Settings.KNOWN_FILES,
             Settings.ASK_BEFORE_GIF,
@@ -254,6 +265,9 @@ public final class SettingsBackup {
             Settings.ASK_BEFORE_MESSAGE,
             Settings.ASK_BEFORE_CALL,
             Settings.ASK_BEFORE_JOIN,
+            Settings.HIDE_RECORD_BUTTON,
+            Settings.RECORD_VOICE_ONLY,
+            Settings.RECORD_ROUND_ONLY,
             Settings.MESSAGE_MENU_COPY_PHOTO,
             Settings.MESSAGE_MENU_DETAILS,
             Settings.MESSAGE_MENU_QUICK_FORWARD,
@@ -274,6 +288,11 @@ public final class SettingsBackup {
             Settings.MESSAGE_MENU_BOOKMARKS,
             Settings.MESSAGE_MENU_EDIT_COPY,
             Settings.LINK_PREVIEW_PHOTO,
+            Settings.VIEW_JSON,
+            Settings.HIDE_PICKED,
+            Settings.MESSAGE_MENU_VIEW_THREAD,
+            Settings.CHAT_SEARCH_BUTTON,
+            Settings.CHAT_MEDIA_BUTTON,
             Settings.ALSO_DELETE_CHECKED,
             Settings.DISABLE_ANALYTICS,
             Settings.GHOST_MODE,
@@ -302,9 +321,13 @@ public final class SettingsBackup {
             Settings.GALLERY_CAMERA_ON_TAP,
             Settings.OPEN_EXTERNAL_LINKS,
             Settings.MINI_APP_LOCATION_OFF,
+            Settings.SKIP_LINK_CONFIRM,
             Settings.STRIP_LINK_TRACKING,
             Settings.SKIP_AUTOLOGIN,
             Settings.STRIP_LINK_COPY_PASTE,
+            Settings.CLEAN_SENT_LINKS,
+            Settings.CLEARURLS_RULES,
+            Settings.UNWRAP_REDIRECTS,
             Settings.DISABLE_UPDATE_CHECKS,
             Settings.REPAIR_FIREBASE_PUSH,
             Settings.KEEP_ALIVE_RUNNING,
@@ -318,6 +341,8 @@ public final class SettingsBackup {
             Settings.PROXY_MENU,
             Settings.DND_MENU,
             Settings.SIGN_IN_PROXY,
+            Settings.VPN_PROXY_OFF,
+            Settings.PROXY_CHECK_ALL,
             Settings.MY_MESSAGES,
             Settings.ADMIN_TOOLS,
             Settings.TEXT_DIRECTION));
@@ -333,11 +358,14 @@ public final class SettingsBackup {
     /**
      * The numbers a file carries, each one of a few choices: the sticker size, how many days call
      * recordings stay, the chat list's avatar size, how much the picture behind the lists is
-     * dimmed, how many days kept deleted messages stay and the sticker panel's size. A build from
-     * before them counts the name as unknown and leaves it out.
+     * dimmed, how many days kept deleted messages stay, the sticker panel's size, the chat list
+     * banner's opacity and picture zoom, how far a double tap skips a video and how many recent
+     * stickers the panel shows. A build from before them counts the name as unknown and
+     * leaves it out.
      */
     static final List<IntegerSetting> NUMBERS = Arrays.asList(Settings.STICKER_SIZE, Settings.RECORD_CALLS_KEEP_DAYS,
-            Settings.CHAT_LIST_AVATAR_SIZE, Settings.LIST_BACKGROUND_DIM, Settings.KEEP_DELETED_DAYS, Settings.STICKER_PANEL_SIZE);
+            Settings.CHAT_LIST_AVATAR_SIZE, Settings.LIST_BACKGROUND_DIM, Settings.KEEP_DELETED_DAYS, Settings.STICKER_PANEL_SIZE,
+            Settings.CHAT_LIST_BANNER_OPACITY, Settings.CHAT_LIST_BANNER_ZOOM, Settings.VIDEO_SEEK_SECONDS, Settings.RECENT_STICKERS);
 
     /**
      * The short texts a file carries as they're saved: the emoji beside the chat list's title, the
@@ -345,12 +373,14 @@ public final class SettingsBackup {
      * own folder, the kinds What to copy leaves out, which calls Record calls saves, the text shown
      * in place of Telegram's name, the link preview rules, the chats kept after you were removed
      * from them, the chat list banner's choice (never its picture) and the names given on this
-     * phone. A build from before them counts the name as unknown and leaves it out.
+     * phone, the ignore list and the stickers and sources picked to hide. A build from before them
+     * counts the name as unknown and leaves it out.
      */
     static final List<StringSetting> TEXTS = Arrays.asList(Settings.TITLE_EMOJI, Settings.GALLERY_FOLDER,
             Settings.TRANSLATE_TARGET, Settings.FOLDER_ICON_PACK, Settings.STORAGE_FOLDER_NAME, Settings.SAVE_KINDS_LEFT_OUT,
             Settings.RECORD_CALLS_WHICH, Settings.CHAT_LIST_TITLE_TEXT, Settings.LINK_PREVIEW_RULE_LIST, Settings.KEPT_REMOVED_CHATS,
-            Settings.CHAT_LIST_BANNER, Settings.VOICE_CHANGER, Settings.LOCAL_NAME_LIST);
+            Settings.CHAT_LIST_BANNER, Settings.VOICE_CHANGER, Settings.LOCAL_NAME_LIST, Settings.IGNORED_USERS,
+            Settings.PICKED_FILTERS);
 
     /**
      * Bounds for the parser, well past anything this class writes, so a file built to be
@@ -865,6 +895,10 @@ public final class SettingsBackup {
         if (setting == Settings.CHAT_LIST_AVATAR_SIZE) return ChatListAvatar.percent(value) == value;
         if (setting == Settings.LIST_BACKGROUND_DIM) return ListBackground.dimOffered(value);
         if (setting == Settings.STICKER_PANEL_SIZE) return StickerPanel.choice(value) == value;
+        if (setting == Settings.RECENT_STICKERS) return RecentStickers.choice(value) == value;
+        if (setting == Settings.CHAT_LIST_BANNER_OPACITY) return ChatListBanner.opacityOffered(value);
+        if (setting == Settings.CHAT_LIST_BANNER_ZOOM) return ChatListBanner.zoomOffered(value);
+        if (setting == Settings.VIDEO_SEEK_SECONDS) return VideoSeek.CHOICES.contains(value);
         return setting == Settings.STICKER_SIZE && StickerSize.percent(value) == value;
     }
 
@@ -882,6 +916,8 @@ public final class SettingsBackup {
         if (setting == Settings.CHAT_LIST_BANNER) return ChatListBanner.allowed(value);
         if (setting == Settings.VOICE_CHANGER) return VoiceChanger.PRESETS.contains(value);
         if (setting == Settings.LOCAL_NAME_LIST) return LocalNames.allowed(value);
+        if (setting == Settings.IGNORED_USERS) return IgnoredUsers.allowed(value);
+        if (setting == Settings.PICKED_FILTERS) return PickedFilters.allowed(value);
         return setting == Settings.TITLE_EMOJI && TitleEmoji.allowed(value);
     }
 

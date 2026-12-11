@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/a5c4d573cdeb5c1e05fba64f7b072e06249b6055/patches/src/main/kotlin/app/userinsights/patches/reddit/UserInsightsPatch.kt
+ * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/3219863dceee8df94f9480fa726000ca2480ca00/patches/src/main/kotlin/app/userinsights/patches/reddit/UserInsightsPatch.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */

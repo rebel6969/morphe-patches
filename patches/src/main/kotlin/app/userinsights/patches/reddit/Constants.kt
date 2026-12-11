@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/a5c4d573cdeb5c1e05fba64f7b072e06249b6055/patches/src/main/kotlin/app/userinsights/patches/reddit/Constants.kt
+ * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/3219863dceee8df94f9480fa726000ca2480ca00/patches/src/main/kotlin/app/userinsights/patches/reddit/Constants.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -20,11 +20,25 @@ internal object Constants {
         packageName = "com.reddit.frontpage",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFF4500,
-        targets = listOf(AppTarget(version = "2026.48.0"),
+        targets = listOf(
+            AppTarget(version = "2026.50.0", minSdk = 29),
+            
             // "version = null" without isExperimental: works with any Reddit version,
             // so Morphe Manager always shows the patch, whatever version is being patched.
             AppTarget(
                 version = null
+            ),
+            AppTarget(
+                version = "2026.49.0",
+                minSdk = 29
+            ),
+            AppTarget(
+                version = "2026.48.2",
+                minSdk = 29
+            ),
+            AppTarget(
+                version = "2026.48.1",
+                minSdk = 29
             ),
             AppTarget(
                 version = "2026.46.0",

@@ -20,7 +20,7 @@ internal object Constants {
         signatures = setOf(
             "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f",
         ),
-        targets = listOf(AppTarget(version = "2026.48.0"),
+        targets = listOf(AppTarget(version = "2026.50.0", minSdk = 29), AppTarget(version = "2026.48.0", minSdk = 29),
             AppTarget(
                 version = "2026.40.0",
                 versionCode = 2640091,

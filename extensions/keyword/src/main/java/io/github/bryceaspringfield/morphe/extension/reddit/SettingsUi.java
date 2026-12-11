@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/SettingsUi.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/SettingsUi.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -10,6 +10,8 @@ import static io.github.bryceaspringfield.morphe.extension.reddit.FilterSettings
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.preference.CheckBoxPreference;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
@@ -41,8 +43,10 @@ import java.util.function.Supplier;
 final class SettingsUi {
 
     private static final String RULE_HELP = "One rule a line: r/name, u/name, flair:Meme, !flair:Meme, "
-            + "\"whole phrase\", or any text.";
-    private static final String COMMENT_HELP = "One rule a line: u/name, \"whole phrase\", or any text.";
+            + "mention:r/name, mention:u/name, \"whole phrase\", or any text. A mention rule hides text naming the "
+            + "subreddit or account, wherever it is posted.";
+    private static final String COMMENT_HELP = "One rule a line: u/name, mention:r/name, mention:u/name, "
+            + "\"whole phrase\", or any text. A mention rule hides text naming the subreddit or account.";
 
     /** The three settings of a post type or flair: Off hides it, On shows it, Only shows it and hides the rest. */
     private static final String[] MODES = {MODE_HIDE, MODE_SHOW, MODE_ONLY};
@@ -138,64 +142,166 @@ final class SettingsUi {
         if (screen == null || context == null || manager == null) return;
         SCREENS.clear();
         SCREENS.add(screen);
+        SettingsSearch.fragment(fragment);
+        NSFW_SWITCHES.clear();
+        NSFW_ROWS.clear();
         Profiles.morpheFile(manager.getSharedPreferencesName());
         Profiles.checkAccount();
 
-        PreferenceScreen filterScreen = screen(context, manager, screen, "Keyword filter");
-        placeAfter(screen, filterScreen, categoryHolding(screen, "morphe_hide_post_ads"));
-        PreferenceCategory filter = newCategory(context, filterScreen, "Posts");
-        item(context, filter, "Keywords to hide", () -> rulesSummary(Scopes.rulesOf(POST_RULES, "")),
-                p -> editRules(context, p, POST_RULES, "", "Keywords to hide", RULE_HELP, null));
-        addChecks(context, manager, filter, "Keywords apply to", FIELDS, FIELD_KEYS, FIELD_LABELS,
-                FilterSettings::fields, "Nothing");
-        PreferenceScreen types = screen(context, manager, filter, "Post types");
-        types.setSummary(typesSummary(GLOBAL_MODES));
-        addTypes(context, types, GLOBAL_MODES, () -> types.setSummary(typesSummary(GLOBAL_MODES)));
-        addRanges(context, filter, GLOBAL_BOUNDS, null);
-        toggle(context, filter, "Hide duplicate posts", () -> getBoolean(HIDE_DUPLICATES),
-                on -> putBoolean(HIDE_DUPLICATES, on))
-                .setSummary(t("Hides a post with the same title, text, or media as one already shown since Reddit started, such as the same post shared to several communities."));
-        addTopics(context, manager, filter);
-        addChecks(context, manager, filter, "Where post filters apply", PLACES, PLACE_KEYS, PLACE_LABELS,
-                FilterSettings::places, "Nowhere");
-        PreferenceCategory sources = newCategory(context, filterScreen, "Subreddits and profiles");
-        addScopeList(context, manager, sources, "r/");
-        addScopeList(context, manager, sources, "u/");
-        toggle(context, sources, "Hide posts and comments by deleted accounts", () -> getBoolean(HIDE_DELETED),
-                on -> putBoolean(HIDE_DELETED, on));
-        PreferenceCategory comments = newCategory(context, filterScreen, "Comments");
-        item(context, comments, "Comment keywords to hide", () -> rulesSummary(Scopes.rulesOf(COMMENT_RULES, "")),
-                p -> editRules(context, p, COMMENT_RULES, "", "Comment keywords to hide", COMMENT_HELP, null));
-        item(context, comments, "Comment score",
-                () -> rangeSummary(GLOBAL_BOUNDS, COMMENT_SCORE_MIN, COMMENT_SCORE_MAX),
-                p -> editRange(context, p, "Comment score", GLOBAL_BOUNDS, COMMENT_SCORE_MIN, COMMENT_SCORE_MAX,
-                        null));
+        PreferenceScreen filterPage = null;
+        if (Features.filters()) {
+            PreferenceScreen filterScreen = screen(context, manager, screen, "Keyword filter");
+            placeAfter(screen, filterScreen, categoryHolding(screen, "morphe_hide_post_ads"));
+            PreferenceCategory filter = newCategory(context, filterScreen, "Posts");
+            item(context, filter, "Keywords to hide", () -> rulesSummary(Scopes.rulesOf(POST_RULES, "")),
+                    p -> editRules(context, p, POST_RULES, "", "Keywords to hide", RULE_HELP, null));
+            addChecks(context, manager, filter, "Keywords apply to", FIELDS, FIELD_KEYS, FIELD_LABELS,
+                    FilterSettings::fields, "Nothing");
+            PreferenceScreen types = screen(context, manager, filter, "Post types");
+            types.setSummary(typesSummary(GLOBAL_MODES));
+            addTypes(context, types, GLOBAL_MODES, () -> types.setSummary(typesSummary(GLOBAL_MODES)));
+            addRanges(context, filter, GLOBAL_BOUNDS, null);
+            toggle(context, filter, "Hide duplicate posts", () -> getBoolean(HIDE_DUPLICATES),
+                    on -> putBoolean(HIDE_DUPLICATES, on))
+                    .setSummary(t("Hides a post with the same title, text, or media as one already shown since Reddit started, such as the same post shared to several communities."));
+            toggle(context, filter, "Hide recommended posts", () -> getBoolean(HIDE_RECOMMENDED),
+                    on -> putBoolean(HIDE_RECOMMENDED, on))
+                    .setSummary(t("Hides posts Reddit suggests from communities you have not joined."));
+            toggle(context, filter, "Hide petition posts", () -> getBoolean(HIDE_PETITIONS),
+                    on -> putBoolean(HIDE_PETITIONS, on))
+                    .setSummary(t("Hides posts linking to or mentioning change.org, chng.it, or c.org."));
+            toggle(context, filter, "Hide pinned posts in communities", () -> getBoolean(HIDE_PINNED_COMMUNITY),
+                    on -> putBoolean(HIDE_PINNED_COMMUNITY, on));
+            toggle(context, filter, "Hide pinned posts on profiles", () -> getBoolean(HIDE_PINNED_PROFILE),
+                    on -> putBoolean(HIDE_PINNED_PROFILE, on));
+            toggle(context, filter, "Return-to-top button", () -> !getBoolean(TopButton.OFF),
+                    on -> putBoolean(TopButton.OFF, !on))
+                    .setSummary(t("Shows a round button over any scrolled list (a profile's tabs, a community, Home) which scrolls it back to the top."));
+            addTopics(context, manager, filter);
+            addChecks(context, manager, filter, "Where post filters apply", PLACES, PLACE_KEYS, PLACE_LABELS,
+                    FilterSettings::places, "Nowhere");
+            PreferenceCategory filterNsfw = nsfwCategory(context, filterScreen);
+            nsfwType(context, filterNsfw, GLOBAL_MODES, () -> types.setSummary(typesSummary(GLOBAL_MODES)));
+            PreferenceCategory sources = newCategory(context, filterScreen, "Subreddits and profiles");
+            addScopeList(context, manager, sources, "r/");
+            addScopeList(context, manager, sources, "u/");
+            toggle(context, sources, "Hide deleted accounts", () -> getBoolean(HIDE_DELETED),
+                    on -> putBoolean(HIDE_DELETED, on))
+                    .setSummary(t("Hides posts and comments by deleted accounts."));
+            toggle(context, sources, "Hide comments from blocked accounts", () -> getBoolean(HIDE_BLOCKED_COMMENTS),
+                    on -> putBoolean(HIDE_BLOCKED_COMMENTS, on))
+                    .setSummary(t("Removes the collapsed placeholder Reddit leaves for a blocked account's comment."));
+            KarmaFarmers.load();
+            toggle(context, sources, "Hide accounts flagged as bots", () -> getBoolean(HIDE_FLAGGED),
+                    on -> {
+                        putBoolean(HIDE_FLAGGED, on);
+                        if (on) KarmaFarmers.load();
+                    })
+                    .setSummary(flaggedSummary());
+            toggle(context, sources, "Hide likely karma farmers", () -> getBoolean(HIDE_LIKELY_FARMERS),
+                    on -> putBoolean(HIDE_LIKELY_FARMERS, on))
+                    .setSummary(t("Hides posts and comments by accounts with a name Reddit generated (two words and a number) which repost a post or copy a comment already shown since Reddit started. A guess: some such accounts are people."));
+            PreferenceCategory comments = newCategory(context, filterScreen, "Comments");
+            item(context, comments, "Comment keywords to hide", () -> rulesSummary(Scopes.rulesOf(COMMENT_RULES, "")),
+                    p -> editRules(context, p, COMMENT_RULES, "", "Comment keywords to hide", COMMENT_HELP, null));
+            item(context, comments, "Comment score",
+                    () -> rangeSummary(GLOBAL_BOUNDS, COMMENT_SCORE_MIN, COMMENT_SCORE_MAX),
+                    p -> editRange(context, p, "Comment score", GLOBAL_BOUNDS, COMMENT_SCORE_MIN, COMMENT_SCORE_MAX,
+                            null));
+            filterPage = filterScreen;
+        }
 
         PreferenceCategory navigation = morpheCategory(context, screen, "morphe_hide_chat_button",
                 "morphe_screen_navigation_bar_title", "Navigation bar");
-        toggle(context, navigation, "Hide Inbox button", () -> getBoolean(HIDE_INBOX_TAB), on -> {
-            putBoolean(HIDE_INBOX_TAB, on);
-            restartNeeded();
-        });
-        toggle(context, navigation, "Keep bars shown while scrolling", () -> getBoolean(KEEP_BARS),
-                on -> putBoolean(KEEP_BARS, on));
+        if (Features.navigation()) {
+            toggle(context, navigation, "Hide Inbox button", () -> getBoolean(HIDE_INBOX_TAB), on -> {
+                putBoolean(HIDE_INBOX_TAB, on);
+                restartNeeded();
+            });
+            toggle(context, navigation, "Keep bars shown while scrolling", () -> getBoolean(KEEP_BARS),
+                    on -> putBoolean(KEEP_BARS, on));
+            toggle(context, navigation, "Hide the moderator recruitment banner", () -> getBoolean(HIDE_MOD_RECRUITMENT),
+                    on -> putBoolean(HIDE_MOD_RECRUITMENT, on));
+            toggle(context, navigation, "Hide toasts", () -> getBoolean(HIDE_TOASTS),
+                    on -> putBoolean(HIDE_TOASTS, on));
+            toggle(context, navigation, "Hide prompts to turn on notifications", () -> getBoolean(HIDE_NOTIFICATION_PROMPTS),
+                    on -> putBoolean(HIDE_NOTIFICATION_PROMPTS, on))
+                    .setSummary(t("Skips Reddit's sheets asking to turn on notifications, such as \"Don't miss a reply\"."));
+            toggle(context, navigation, "Hide snackbars", () -> getBoolean(HIDE_SNACKBARS),
+                    on -> putBoolean(HIDE_SNACKBARS, on))
+                    .setSummary(t("Hides the short bottom messages such as Post hidden, Saved, and Joined. The Hide toasts switch covers only system toasts."));
+            toggle(context, navigation, "Hide crosspost suggestions", () -> getBoolean(HIDE_CROSSPOST_SUGGESTIONS),
+                    on -> putBoolean(HIDE_CROSSPOST_SUGGESTIONS, on))
+                    .setSummary(t("Hides the bottom sheet that offers to crosspost a post right after you submit it."));
+            toggle(context, navigation, "Disable haptic feedback", () -> getBoolean(NO_HAPTICS),
+                    on -> putBoolean(NO_HAPTICS, on));
+        }
 
-        PreferenceCategory videos = newCategory(context, screen, "Media");
-        toggle(context, videos, "Play media links inside Reddit", () -> getBoolean(MEDIA_LINKS),
-                on -> putBoolean(MEDIA_LINKS, on))
-                .setSummary(t("Opens imgur, Streamable, RedGIFs, Gfycat, Giphy, and direct image or video links in a player, for older posts Reddit shows as plain links."));
-        toggle(context, videos, "Hide the 18+ caution", () -> getBoolean(NO_NSFW_BLUR), on -> {
-            putBoolean(NO_NSFW_BLUR, on);
-            restartNeeded();
-        }).setSummary(t("Shows 18+ posts' images and videos without the blur and the tap to view."));
-        adopt(screen, videos, "morphe_remove_nsfw_dialog");
-        toggle(context, videos, "Captions on by default", () -> getBoolean(CAPTIONS_ON),
-                on -> putBoolean(CAPTIONS_ON, on))
-                .setSummary(t("Turns captions on each time Reddit starts; turning them off holds until Reddit restarts."));
+        if (Features.startPage()) {
+            item(context, navigation, "Start page", () -> startPageSummary(), p -> {
+                String[] pages = {START_PAGE_HOME, START_PAGE_POPULAR, START_PAGE_LATEST, START_PAGE_SUBREDDIT};
+                Dialogs.choose(context, t("Start page"), t(new String[]{"Home", "Popular", "Latest", "A community"}),
+                        startPageIndex(pages), which -> {
+                            if (which == pages.length - 1) {
+                                askText(context, t("A community"), t("Community name, without the r/"), name -> {
+                                    String community = name.trim();
+                                    if (community.startsWith("r/")) community = community.substring(2).trim();
+                                    if (community.isEmpty()) return;
+                                    putString(START_PAGE, START_PAGE_SUBREDDIT);
+                                    putString(START_PAGE_SUBREDDIT_NAME, community);
+                                    run(() -> p.setSummary(startPageSummary()));
+                                });
+                                return;
+                            }
+                            putString(START_PAGE, pages[which]);
+                            run(() -> p.setSummary(startPageSummary()));
+                        });
+            }).setSummary(t("The page Reddit opens when it starts. A change takes effect the next time Reddit starts."));
+        }
+
+        if (Features.media()) {
+            StatusBar.start();
+            PreferenceCategory videos = newCategory(context, screen, "Media");
+            videos.setKey("kwf_media");
+            toggle(context, videos, "Play media links inside Reddit", () -> getBoolean(MEDIA_LINKS),
+                    on -> putBoolean(MEDIA_LINKS, on))
+                    .setSummary(t("Opens image and video links, such as imgur, Streamable, and Giphy, in a player, for older posts Reddit shows as plain links."));
+            SwitchPreference caution = toggle(context, videos, "Hide the content caution",
+                    () -> getBoolean(NO_NSFW_BLUR), on -> {
+                        putBoolean(NO_NSFW_BLUR, on);
+                        restartNeeded();
+                    });
+            caution.setSummary(t("Shows media Reddit marks with a caution without the blur and the tap to view."));
+            caution.setKey(NO_NSFW_BLUR_ROW);
+            adopt(screen, videos, "morphe_remove_nsfw_dialog");
+            toggle(context, videos, "Captions on by default", () -> getBoolean(CAPTIONS_ON),
+                    on -> putBoolean(CAPTIONS_ON, on))
+                    .setSummary(t("Turns captions on each time Reddit starts; turning them off holds until Reddit restarts."));
+            toggle(context, videos, "Hide the status bar in full-screen media",
+                    () -> getBoolean(HIDE_STATUS_BAR_IN_MEDIA), on -> putBoolean(HIDE_STATUS_BAR_IN_MEDIA, on))
+                    .setSummary(t("Hides Android's status bar while Reddit shows a full-screen image, gallery, or video, "
+                            + "and restores it when the viewer closes."));
+        }
+
+        if (Features.network()) {
+            PreferenceCategory network = newCategory(context, screen, "Network");
+            toggle(context, network, "Disable QUIC", () -> getBoolean(DISABLE_QUIC), on -> {
+                putBoolean(DISABLE_QUIC, on);
+                restartNeeded();
+            })
+                    .setSummary(t("Keeps Reddit's network stack off QUIC (HTTP/3), so its requests go over TCP."));
+        }
+
+        if (Features.hidePremiumPromos()) {
+            PreferenceCategory promotions = newCategory(context, screen, "Promotions");
+            toggle(context, promotions, "Hide Premium and ad promotions", () -> getBoolean(HIDE_PREMIUM_PROMOS),
+                    on -> putBoolean(HIDE_PREMIUM_PROMOS, on))
+                    .setSummary(t("Hides Reddit Premium upsells and the Advertise on Reddit rows in the settings screen, the navigation drawer, and the profile and business promo banners."));
+        }
 
         // Morphe's own search switches (the Ask button, the Trending shelves) move into a Search screen of their own.
         if (Branding.available()) {
-            PreferenceCategory branding = newCategory(context, screen, "Branding");
+            PreferenceCategory branding = morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout");
             toggle(context, branding, "Morphe loading animation", () -> getBoolean(MORPHE_LOADER), on -> {
                 putBoolean(MORPHE_LOADER, on);
                 restartNeeded();
@@ -204,11 +310,63 @@ final class SettingsUi {
                 putBoolean(MORPHE_LOGO, on);
                 restartNeeded();
             }).setSummary(t("Shows the Morphe logo in place of Reddit's Snoo, as in the search bar."));
+            if (Branding.launcherAvailable(context)) {
+                toggle(context, branding, "Morphe launcher icon", () -> Branding.launcherOn(context),
+                        on -> Branding.setLauncher(context, on))
+                        .setSummary(t("Shows the Morphe icon for Reddit on the home screen and in the app list."));
+            }
+        }
+        toggle(context, morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout"),
+                "Disable rolling number animation", () -> getBoolean(NO_ROLLING_NUMBERS),
+                on -> putBoolean(NO_ROLLING_NUMBERS, on))
+                .setSummary(t("Shows a new vote or comment count at once, without the animation that rolls the digits."));
+        if (Features.goldEffects()) {
+            toggle(context, morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout"),
+                    "No Gold effects", () -> getBoolean(NO_GOLD_EFFECTS),
+                    on -> putBoolean(NO_GOLD_EFFECTS, on))
+                    .setSummary(t("Hides the gold animation, glow, and shimmer on posts and comments given Gold."));
+        }
+        if (Subreddits.available()) {
+            PreferenceCategory wording = newCategory(context, screen, "Wording");
+            toggle(context, wording, "Say subreddits", () -> getBoolean(SAY_SUBREDDITS), on -> {
+                putBoolean(SAY_SUBREDDITS, on);
+                restartNeeded();
+            }).setSummary(t("Uses the word subreddit throughout Reddit's text, in English and Spanish."));
+        }
+
+        PreferenceCategory amoled = morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout");
+        toggle(context, amoled, "Pure black background", () -> getBoolean(AMOLED), on -> {
+            putBoolean(AMOLED, on);
+            restartNeeded();
+        }).setSummary(t("Shows a pure black background instead of Reddit's dark gray while a dark theme is on."));
+
+        if (Features.gold()) {
+            PreferenceCategory gold = morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout");
+            toggle(context, gold, "Hide Reddit Gold", () -> getBoolean(HIDE_GOLD), on -> putBoolean(HIDE_GOLD, on))
+                    .setSummary(t("Hides the Gold (award) button and the award counts on posts and comments."));
+        }
+
+        if (Features.refreshRate()) {
+            PreferenceCategory refreshRate = morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout");
+            listRow(context, refreshRate, "Screen refresh rate", REFRESH_RATE_KEYS, REFRESH_RATE_LABELS,
+                    () -> getString(SCREEN_REFRESH_RATE, REFRESH_RATE_DEFAULT),
+                    value -> putString(SCREEN_REFRESH_RATE, value));
         }
 
         PreferenceCategory search = newCategory(context, screen, "Search");
         adopt(screen, search, "morphe_hide_ask_button");
-        adopt(screen, search, "morphe_hide_trending_shelves");
+        if (Features.trending()) {
+            removeMorphe(screen, "morphe_hide_trending_shelves");
+            toggle(context, search, "Hide Trending in search", () -> TrendingPlaces.hidden(TrendingPlaces.HIDE_IN_SEARCH),
+                    on -> TrendingPlaces.setHidden(TrendingPlaces.HIDE_IN_SEARCH, on))
+                    .setSummary(t("Hides trending searches and communities in search suggestions."));
+            PreferenceCategory layout = morpheCategory(context, screen, "-", "morphe_screen_layout_title", "Layout");
+            toggle(context, layout, "Hide Trending in feeds", () -> TrendingPlaces.hidden(TrendingPlaces.HIDE_IN_FEEDS),
+                    on -> TrendingPlaces.setHidden(TrendingPlaces.HIDE_IN_FEEDS, on))
+                    .setSummary(t("Hides the Trending shelf among a feed's posts."));
+        } else {
+            adopt(screen, search, "morphe_hide_trending_shelves");
+        }
 
         PreferenceCategory sidebar = morpheCategory(context, screen, "morphe_hide_recently_visited_shelf",
                 "morphe_screen_sidebar_title", "Sidebar");
@@ -221,131 +379,398 @@ final class SettingsUi {
             rest.remove(SIDEBAR_RECENT);
             putSet(SIDEBAR_HIDDEN, rest);
         }
-        for (int i = 0; i < SIDEBAR_KEYS.length; i++) {
-            String row = SIDEBAR_KEYS[i];
-            if (row.equals(SIDEBAR_RECENT) && morpheRecent != null) continue;
-            String label = row.equals(SIDEBAR_RECENT) ? null : morpheString(context, row);
-            toggle(context, sidebar, label == null ? SIDEBAR_SWITCH_TITLES[i] : Strings.f("Hide %s", label),
-                    () -> getSet(SIDEBAR_HIDDEN, Collections.emptySet()).contains(row),
-                    on -> {
-                        Set<String> rows = new HashSet<>(getSet(SIDEBAR_HIDDEN, Collections.emptySet()));
-                        if (on) rows.add(row);
-                        else rows.remove(row);
-                        putSet(SIDEBAR_HIDDEN, rows);
-                    });
+        if (Features.navigation()) {
+            for (int i = 0; i < SIDEBAR_KEYS.length; i++) {
+                String row = SIDEBAR_KEYS[i];
+                if (row.equals(SIDEBAR_RECENT) && morpheRecent != null) continue;
+                String label = row.equals(SIDEBAR_RECENT) ? null : morpheString(context, row);
+                toggle(context, sidebar, label == null ? SIDEBAR_SWITCH_TITLES[i] : Strings.f("Hide %s", label),
+                        () -> getSet(SIDEBAR_HIDDEN, Collections.emptySet()).contains(row),
+                        on -> {
+                            Set<String> rows = new HashSet<>(getSet(SIDEBAR_HIDDEN, Collections.emptySet()));
+                            if (on) rows.add(row);
+                            else rows.remove(row);
+                            putSet(SIDEBAR_HIDDEN, rows);
+                        });
+            }
+            toggle(context, sidebar, "Hide sidebar button badge", () -> getBoolean(HIDE_MENU_BADGE), on -> {
+                putBoolean(HIDE_MENU_BADGE, on);
+                restartNeeded();
+            });
         }
-        toggle(context, sidebar, "Hide sidebar button badge", () -> getBoolean(HIDE_MENU_BADGE), on -> {
-            putBoolean(HIDE_MENU_BADGE, on);
-            restartNeeded();
-        });
 
         addProfiles(context, screen);
+        addOtherLast(context, screen);
+        if (filterPage != null) mergeMorpheFilters(context, screen, filterPage);
 
         nestCategories(context, manager, screen);
+        groupNsfw(context, screen);
+        SettingsSearch.toolbarButton(fragment, screen, () ->
+                {
+                    Preference row = item(context, screen, "Search settings", () -> null, p -> SettingsSearch.show(context, screen, p));
+                    row.setOrder(-1);
+                    row.setKey("kwf_settings_search");
+                });
+    }
+
+    // region 18+
+
+    /** Every master switch row shown, one in each 18+ group, kept in step when any of them changes. */
+    private static final List<SwitchPreference> NSFW_SWITCHES = new ArrayList<>();
+    /** Every row the master switch overrides, disabled while it is on. */
+    private static final List<Preference> NSFW_ROWS = new ArrayList<>();
+
+    /**
+     * An "18+ (NSFW)" group at the end of a page, opening with the master switch, which hides every post Reddit marks
+     * 18+ in every place and turns off each 18+ convenience (the caution bypass, Morphe's warning bypass, RedGIFs).
+     */
+    private static PreferenceCategory nsfwCategory(Context context, PreferenceGroup page) {
+        PreferenceCategory category = newCategory(context, page, "18+ (NSFW)");
+        category.setOrder(Integer.MAX_VALUE - 10);
+        SwitchPreference master = toggle(context, category, "Hide all 18+ content", FilterSettings::noNsfw,
+                SettingsUi::setNoNsfw);
+        master.setSummary(t("Hides every post Reddit marks 18+, in every place, and turns off every 18+ setting below."));
+        NSFW_SWITCHES.add(master);
+        return category;
+    }
+
+    private static void setNoNsfw(boolean on) {
+        putBoolean(NO_NSFW, on);
+        PreferenceScreen root = SCREENS.isEmpty() ? null : SCREENS.get(0);
+        for (String key : MORPHE_NSFW_KEYS) {
+            Preference row = root == null ? null : root.findPreference(key);
+            if (!(row instanceof SwitchPreference)) continue;
+            SwitchPreference morphe = (SwitchPreference) row;
+            if (on) {
+                putBoolean("nsfw_saved_" + key, morphe.isChecked());
+                morphe.setChecked(false);
+            } else if (getBoolean("nsfw_saved_" + key)) {
+                morphe.setChecked(true);
+            }
+        }
+        for (SwitchPreference master : NSFW_SWITCHES) if (master.isChecked() != on) master.setChecked(on);
+        for (Preference row : NSFW_ROWS) row.setEnabled(!on);
+    }
+
+    /** The 18+ post type of a page (Show, Hide, or Only), which the master switch overrides. */
+    private static void nsfwType(Context context, PreferenceCategory category, Store modes, Runnable changed) {
+        Preference row = threeWay(context, category, null, "18+ posts", () -> modes.get(TYPE_NSFW), mode -> {
+            modes.set(TYPE_NSFW, mode);
+            run(changed);
+        });
+        nsfwRow(row);
+    }
+
+    private static void nsfwRow(Preference row) {
+        NSFW_ROWS.add(row);
+        row.setEnabled(!noNsfw());
+    }
+
+    /** Moves a row into an 18+ group, overridden by the master switch. */
+    private static void moveInto(PreferenceGroup page, PreferenceCategory to, Preference row) {
+        if (row == null || !page.removePreference(row)) return;
+        attach(to, row);
+        nsfwRow(row);
+    }
+
+    /**
+     * Gives the Media and Other pages an 18+ group at their end: Media's caution and Morphe's warning bypass, and
+     * Morphe's RedGIFs rows from Other (whose author row stays last).
+     */
+    private static void groupNsfw(Context context, PreferenceScreen root) {
+        Preference media = root.findPreference("kwf_media_screen");
+        if (media instanceof PreferenceScreen) {
+            PreferenceScreen page = (PreferenceScreen) media;
+            Preference caution = page.findPreference(NO_NSFW_BLUR_ROW);
+            Preference dialog = page.findPreference("morphe_remove_nsfw_dialog");
+            PreferenceCategory category = nsfwCategory(context, page);
+            moveInto(page, category, caution);
+            moveInto(page, category, dialog);
+        }
+        Preference other = root.findPreference("kwf_other_screen");
+        if (other instanceof PreferenceScreen) {
+            PreferenceScreen page = (PreferenceScreen) other;
+            Preference audio = page.findPreference("morphe_redgifs_audio");
+            Preference hd = page.findPreference("morphe_redgifs_hd");
+            if (audio != null || hd != null) {
+                PreferenceCategory category = nsfwCategory(context, page);
+                moveInto(page, category, audio);
+                moveInto(page, category, hd);
+            }
+        }
+    }
+
+    /** The key of the Media page's caution row, which the 18+ group finds it by. */
+    private static final String NO_NSFW_BLUR_ROW = "kwf_no_nsfw_caution";
+
+    // endregion
+
+    /** The author's page on GitHub Pages, linked from Morphe's About dialog. */
+    private static final String AUTHOR_URL = "https://bryceaspringfield.github.io";
+    /** This bundle's repository, linked from Morphe's About dialog. */
+    private static final String SOURCE_URL = "https://github.com/bryceaspringfield/morphe";
+
+    /** Moves Morphe's Other category (Miscellaneous in English) below every other category. */
+    private static void addOtherLast(Context context, PreferenceScreen screen) {
+        PreferenceCategory other = categoryTitled(context, screen, "morphe_screen_miscellaneous_title");
+        if (other == null) other = categoryHolding(screen, "morphe_sanitize_sharing_links");
+        if (other == null) {
+            String title = morpheString(context, "morphe_screen_miscellaneous_title");
+            other = newCategory(context, screen, title == null ? t("Other") : title);
+        }
+        other.setKey("kwf_other");
+        item(context, other, "Export settings to the clipboard", () -> t("Copies all filter settings and profiles as text."),
+                p -> SettingsBackup.export(context));
+        item(context, other, "Import settings from the clipboard", () -> t("Replaces the settings named in a copied export."),
+                p -> {
+                    if (SettingsBackup.importFromClipboard(context)) restartNeeded();
+                });
+        int last = 0;
+        for (int i = 0; i < screen.getPreferenceCount(); i++) {
+            Preference child = screen.getPreference(i);
+            if (child != other) last = Math.max(last, child.getOrder());
+        }
+        other.setOrder(last + 1);
+    }
+
+    /**
+     * Adds this bundle's section (its author's page and its source code) to the end of Morphe's About dialog, in the
+     * dialog's own markup: the icon and chevron of each row are copied from the dialog's links, so the section follows
+     * its style. Returns the page unchanged when its end is missing or the section is already there.
+     */
+    static String aboutHtml(String html) {
+        try {
+            int end = html.lastIndexOf("</body>");
+            if (end < 0 || html.contains(AUTHOR_URL)) return html;
+            String chevron = span(html, "<span class=\"item-chevron\">", 0);
+            String section = "<div class=\"section\"><div class=\"section-title\">Reddit Keyword Filter</div>"
+                    + "<div class=\"settings-group\">"
+                    + aboutRow(AUTHOR_URL, t("Made by Bryce Springfield"), icon(html, "https://"), chevron)
+                    + aboutRow(SOURCE_URL, "GitHub", icon(html, "https://github.com"), chevron)
+                    + "</div></div>";
+            return html.substring(0, end) + section + html.substring(end);
+        } catch (Exception ex) {
+            Log.e(TAG, "aboutHtml failure", ex);
+            return html;
+        }
+    }
+
+    private static String aboutRow(String url, String title, String icon, String chevron) {
+        return "<a href=\"" + url + "\" class=\"settings-item\"><span class=\"item-icon\">" + icon + "</span>"
+                + "<div class=\"item-text\"><div class=\"item-title\">" + title.replace("&", "&amp;").replace("<", "&lt;")
+                + "</div></div>" + chevron + "</a>";
+    }
+
+    /** The inner icon of the dialog's first link whose address starts with the prefix, else of its first link. */
+    private static String icon(String html, String hrefPrefix) {
+        int at = html.indexOf("<a href=\"" + hrefPrefix);
+        if (at < 0) at = html.indexOf("<a href=\"");
+        return at < 0 ? "" : inner(html, "<span class=\"item-icon\">", at);
+    }
+
+    /** The whole span starting with the open tag, from the index on; empty when absent. */
+    private static String span(String html, String open, int from) {
+        int start = html.indexOf(open, from);
+        int close = start < 0 ? -1 : html.indexOf("</span>", start);
+        return close < 0 ? "" : html.substring(start, close + "</span>".length());
+    }
+
+    /** The content of the span starting with the open tag, from the index on; empty when absent. */
+    private static String inner(String html, String open, int from) {
+        int start = html.indexOf(open, from);
+        int close = start < 0 ? -1 : html.indexOf("</span>", start);
+        return close < 0 ? "" : html.substring(start + open.length(), close);
     }
 
     // region Profiles
 
     /**
-     * Named copies of every setting: the profile in use, a new one from the settings in force, renaming, deleting,
-     * and the profile each signed-in account switches to.
+     * Named copies of every setting, one row each: a tap switches to the profile, and its three-dot menu uses,
+     * renames, assigns to an account, or deletes it. The last row adds a profile copying the settings in use.
      */
     private static void addProfiles(Context context, PreferenceScreen screen) {
         PreferenceCategory profiles = newCategory(context, screen, "Profiles");
         placeAfter(screen, profiles, null);
-        item(context, profiles, "Profile in use", () -> profileLabel(Profiles.active()), p -> {
-            List<String> names = Profiles.names();
-            Dialogs.choose(context, t("Profile in use"), profileLabels(names), names.indexOf(Profiles.active()),
-                    which -> reopen(context, Profiles.switchTo(names.get(which))));
-        });
-        item(context, profiles, "New profile from these settings", () -> t("Copies the settings in force and switches to the copy."),
-                p -> askText(context, t("New profile from these settings"), "Name", name -> {
-                    if (Profiles.create(name)) reopen(context, false);
+        profiles.setKey(PROFILES_KEY);
+        fillProfiles(context, profiles);
+    }
+
+    /** The Profiles category's key; the page nestCategories makes of it takes the key plus "_screen". */
+    private static final String PROFILES_KEY = "kwf_profiles";
+
+    /** The group showing the profile rows now: the Profiles page, or the category before it becomes one. */
+    private static PreferenceGroup profilesGroup() {
+        if (SCREENS.isEmpty()) return null;
+        PreferenceScreen root = SCREENS.get(0);
+        Preference group = root.findPreference(PROFILES_KEY + "_screen");
+        if (!(group instanceof PreferenceGroup)) group = root.findPreference(PROFILES_KEY);
+        return group instanceof PreferenceGroup ? (PreferenceGroup) group : null;
+    }
+
+    private static void fillProfiles(Context context, PreferenceGroup profiles) {
+        profiles.removeAll();
+        String active = Profiles.active();
+        for (String name : Profiles.names()) {
+            MenuRow row = new MenuRow(context, () -> profileMenu(context, name));
+            wrapTitle(row);
+            row.setPersistent(false);
+            row.setTitle(profileLabel(name));
+            row.setSummary(profileSummary(name, name.equals(active)));
+            profiles.addPreference(row);
+            row.setOnPreferenceClickListener(p -> {
+                if (!row.dotsShown()) profileMenu(context, name);
+                else if (!name.equals(Profiles.active())) use(context, name);
+                return true;
+            });
+        }
+        item(context, profiles, "New profile", () -> t("Copies the settings in use and switches to the copy."),
+                p -> askText(context, t("New profile"), "Name", name -> {
+                    if (Profiles.create(name)) refreshProfiles(context);
                     else Dialogs.toast(context, t("That name is empty or taken"));
                 }));
-        item(context, profiles, "Rename this profile", () -> null, p -> {
-            String from = Profiles.active();
-            if (from.equals(Profiles.DEFAULT)) {
-                Dialogs.toast(context, t("The Default profile keeps its name"));
-                return;
-            }
-            askText(context, t("Rename this profile"), from, name -> {
-                if (Profiles.rename(from, name)) reopen(context, false);
+    }
+
+    /** In use or not, and the accounts switching to the profile. */
+    private static String profileSummary(String name, boolean inUse) {
+        List<String> parts = new ArrayList<>();
+        if (inUse) parts.add(t("In use"));
+        List<String> accounts = new ArrayList<>();
+        for (Map.Entry<String, String> entry : Profiles.assigned().entrySet()) {
+            if (entry.getValue().equals(name)) accounts.add("u/" + entry.getKey());
+        }
+        if (!accounts.isEmpty()) parts.add(String.join(", ", accounts));
+        return parts.isEmpty() ? null : String.join(" · ", parts);
+    }
+
+    /** The three-dot menu of a profile's row. */
+    private static void profileMenu(Context context, String name) {
+        boolean inUse = name.equals(Profiles.active());
+        boolean isDefault = name.equals(Profiles.DEFAULT);
+        List<String> labels = new ArrayList<>();
+        List<Runnable> actions = new ArrayList<>();
+        if (!inUse) {
+            labels.add(t("Use"));
+            actions.add(() -> use(context, name));
+        }
+        if (!isDefault) {
+            labels.add(t("Rename"));
+            actions.add(() -> askText(context, t("Rename"), name, to -> {
+                if (Profiles.rename(name, to)) refreshProfiles(context);
                 else Dialogs.toast(context, t("That name is empty or taken"));
+            }));
+        }
+        labels.add(t("Assign to an account"));
+        actions.add(() -> assignProfile(context, name));
+        if (!isDefault) {
+            labels.add(t("Delete"));
+            actions.add(() -> {
+                if (name.equals(Profiles.active())) {
+                    Dialogs.toast(context, t("Switch to another profile before deleting this one"));
+                    return;
+                }
+                Dialogs.show(context, Strings.f("Delete the profile %s?", name), null, Collections.emptyList(), () -> {
+                    if (Profiles.delete(name)) refreshProfiles(context);
+                }, null, null);
             });
+        }
+        Dialogs.choose(context, profileLabel(name), labels.toArray(new String[0]), -1, which -> actions.get(which).run());
+    }
+
+    /**
+     * The signed-in accounts, each with its profile; picking an account switches it to this profile, or back to no
+     * profile when it already has this one.
+     */
+    private static void assignProfile(Context context, String name) {
+        Set<String> signedIn = new java.util.TreeSet<>(Accounts.names());
+        signedIn.addAll(Profiles.assigned().keySet());
+        String current = Profiles.currentAccount();
+        if (current != null) signedIn.add(current);
+        if (signedIn.isEmpty()) {
+            Dialogs.toast(context, t("No Reddit account is signed in"));
+            return;
+        }
+        List<String> accounts = new ArrayList<>(signedIn);
+        String[] labels = new String[accounts.size()];
+        for (int i = 0; i < labels.length; i++) {
+            String profile = Profiles.assigned().get(accounts.get(i));
+            labels[i] = "u/" + accounts.get(i) + " · " + (profile == null ? t("No profile") : profileLabel(profile));
+        }
+        Dialogs.choose(context, Strings.f("Assign %s to an account", profileLabel(name)), labels, -1, which -> {
+            String account = accounts.get(which);
+            boolean assigning = !name.equals(Profiles.assigned().get(account));
+            Profiles.assign(account, assigning ? name : null);
+            // An account signed in now takes its new profile at once.
+            if (assigning && account.equals(Profiles.currentAccount()) && !name.equals(Profiles.active())) use(context, name);
+            else refreshProfiles(context);
         });
-        item(context, profiles, "Delete a profile", () -> null, p -> {
-            List<String> names = new ArrayList<>(Profiles.names());
-            names.remove(Profiles.DEFAULT);
-            names.remove(Profiles.active());
-            if (names.isEmpty()) {
-                Dialogs.toast(context, t("No profile to delete; the one in use and Default stay"));
-                return;
-            }
-            Dialogs.choose(context, t("Delete a profile"), names.toArray(new String[0]), -1,
-                    which -> {
-                        Profiles.delete(names.get(which));
-                        redraw();
-                    });
-        });
-        item(context, profiles, "Profile for each account", SettingsUi::assignedSummary, p -> {
-            Set<String> signedIn = new java.util.TreeSet<>(Accounts.names());
-            signedIn.addAll(Profiles.assigned().keySet());
-            String current = Profiles.currentAccount();
-            if (current != null) signedIn.add(current);
-            if (signedIn.isEmpty()) {
-                Dialogs.toast(context, t("No Reddit account is signed in"));
-                return;
-            }
-            List<String> accounts = new ArrayList<>(signedIn);
-            String[] labels = new String[accounts.size()];
-            for (int i = 0; i < labels.length; i++) {
-                String profile = Profiles.assigned().get(accounts.get(i));
-                labels[i] = "u/" + accounts.get(i) + " · " + (profile == null ? t("No profile") : profileLabel(profile));
-            }
-            Dialogs.choose(context, t("Profile for each account"), labels, -1, which -> {
-                String account = accounts.get(which);
-                List<String> names = Profiles.names();
-                String[] choices = new String[names.size() + 1];
-                choices[0] = t("No profile");
-                System.arraycopy(profileLabels(names), 0, choices, 1, names.size());
-                String profile = Profiles.assigned().get(account);
-                Dialogs.choose(context, "u/" + account, choices, profile == null ? 0 : names.indexOf(profile) + 1,
-                        pick -> {
-                            Profiles.assign(account, pick == 0 ? null : names.get(pick - 1));
-                            p.setSummary(assignedSummary());
-                            redraw();
-                        });
-            });
-        }).setSummary(assignedSummary());
     }
 
     private static String profileLabel(String name) {
         return name.equals(Profiles.DEFAULT) ? t(Profiles.DEFAULT) : name;
     }
 
-    private static String[] profileLabels(List<String> names) {
-        String[] labels = new String[names.size()];
-        for (int i = 0; i < labels.length; i++) labels[i] = profileLabel(names.get(i));
-        return labels;
+    /** Redraws the Profiles rows in place, keeping the screen and its scroll position. */
+    private static void refreshProfiles(Context context) {
+        PreferenceGroup profiles = profilesGroup();
+        if (profiles != null) fillProfiles(context, profiles);
+        redraw();
     }
 
-    private static String assignedSummary() {
-        Map<String, String> assigned = Profiles.assigned();
-        if (assigned.isEmpty()) return t("Each account keeps the profile in use.");
-        List<String> parts = new ArrayList<>();
-        for (Map.Entry<String, String> entry : assigned.entrySet()) {
-            parts.add("u/" + entry.getKey() + ": " + profileLabel(entry.getValue()));
+    /**
+     * Switches to a profile and reopens Morphe's settings with its values; Morphe's own settings apply after a
+     * restart, which the page asks for when they changed.
+     */
+    private static void use(Context context, String name) {
+        if (Profiles.switchTo(name)) restartNeeded();
+        Dialogs.toast(context, Strings.f("Profile %s in use", profileLabel(name)));
+        PreferenceScreen before = SCREENS.isEmpty() ? null : SCREENS.get(0);
+        if (reopenSettings(context)) openProfilesPage(before, 0);
+        else refreshProfiles(context);
+    }
+
+    /** Opens the Profiles page of the reopened settings, once its rows exist (tried for about 3 seconds). */
+    private static void openProfilesPage(PreferenceScreen before, int tries) {
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            PreferenceScreen root = SCREENS.isEmpty() ? null : SCREENS.get(0);
+            Preference page = root == null || root == before ? null : root.findPreference(PROFILES_KEY + "_screen");
+            if (!(page instanceof PreferenceScreen)) {
+                if (tries < 15) openProfilesPage(before, tries + 1);
+                return;
+            }
+            try {
+                // In the order of Preference.performClick: the page opens, then its listener adds the toolbar.
+                java.lang.reflect.Method click = Preference.class.getDeclaredMethod("onClick");
+                click.setAccessible(true);
+                click.invoke(page);
+                Preference.OnPreferenceClickListener listener = page.getOnPreferenceClickListener();
+                if (listener != null) listener.onPreferenceClick(page);
+            } catch (Exception ex) {
+                Log.e(TAG, "Could not open the Profiles page", ex);
+            }
+        }, 200);
+    }
+
+    /**
+     * Replaces Morphe's settings dialog with a new copy, which rebuilds every row from the settings in force.
+     * Recreating Reddit's activity in its place drops the dialog and leaves the user on Reddit's settings.
+     */
+    private static boolean reopenSettings(Context context) {
+        try {
+            if (!(context instanceof android.app.Activity)) return false;
+            android.app.FragmentManager fragments = ((android.app.Activity) context).getFragmentManager();
+            android.app.Fragment open = fragments.findFragmentByTag(MORPHE_DIALOG_TAG);
+            if (!(open instanceof android.app.DialogFragment)) return false;
+            android.app.DialogFragment fresh = (android.app.DialogFragment) open.getClass().getDeclaredConstructor().newInstance();
+            ((android.app.DialogFragment) open).dismissAllowingStateLoss();
+            fresh.show(fragments, MORPHE_DIALOG_TAG);
+            return true;
+        } catch (Exception ex) {
+            Log.e(TAG, "Could not reopen Morphe's settings", ex);
+            return false;
         }
-        return String.join(", ", parts);
     }
 
-    /** Reloads the settings page with the profile's settings, and asks for a restart when Morphe's changed. */
-    private static void reopen(Context context, boolean morpheChanged) {
-        if (morpheChanged) restartNeeded();
-        if (context instanceof android.app.Activity) ((android.app.Activity) context).recreate();
-        else redraw();
-    }
+    private static final String MORPHE_DIALOG_TAG = "morphe_settings";
 
     // endregion
 
@@ -357,6 +782,7 @@ final class SettingsUi {
     private static void addTypes(Context context, PreferenceGroup group, Store modes, Runnable changed) {
         for (int i = 0; i < TYPE_KEYS.length; i++) {
             String key = TYPE_KEYS[i];
+            if (key.equals(TYPE_NSFW)) continue;
             threeWay(context, group, null, TYPE_LABELS[i], () -> modes.get(key), mode -> {
                 modes.set(key, mode);
                 run(changed);
@@ -371,6 +797,8 @@ final class SettingsUi {
                 () -> rangeSummary(bounds, POST_COMMENTS_MIN, POST_COMMENTS_MAX),
                 p -> editRange(context, p, "Number of comments", bounds, POST_COMMENTS_MIN, POST_COMMENTS_MAX,
                         changed));
+        item(context, group, "Age in hours", () -> rangeSummary(bounds, POST_AGE_MIN, POST_AGE_MAX),
+                p -> editRange(context, p, "Age in hours", bounds, POST_AGE_MIN, POST_AGE_MAX, changed));
     }
 
     /**
@@ -460,6 +888,7 @@ final class SettingsUi {
 
         PreferenceCategory types = newCategory(context, screen, "Post types");
         addTypes(context, types, scopeModes(scope), changed);
+        nsfwType(context, nsfwCategory(context, screen), scopeModes(scope), changed);
 
         if (community) {
             PreferenceCategory flairs = newCategory(context, screen, "Flairs");
@@ -593,6 +1022,7 @@ final class SettingsUi {
             Store bounds = scopeBounds(scope);
             if (!rangeSummary(bounds, POST_SCORE_MIN, POST_SCORE_MAX).equals(t("Any"))) parts.add(t("score"));
             if (!rangeSummary(bounds, POST_COMMENTS_MIN, POST_COMMENTS_MAX).equals(t("Any"))) parts.add(t("comments"));
+            if (!rangeSummary(bounds, POST_AGE_MIN, POST_AGE_MAX).equals(t("Any"))) parts.add(t("age"));
         }
         if (parts.isEmpty()) return t("No filters");
         String text = String.join(", ", parts);
@@ -646,6 +1076,7 @@ final class SettingsUi {
     private static PreferenceScreen screen(Context context, PreferenceManager manager, PreferenceGroup parent,
                                            String title) {
         PreferenceScreen screen = manager.createPreferenceScreen(context);
+        wrapTitle(screen);
         screen.setTitle(t(title));
         screen.setPersistent(false);
         parent.addPreference(screen);
@@ -668,11 +1099,21 @@ final class SettingsUi {
     }
 
     /**
-     * The app's string resource {@code name} (one Morphe Patches adds), or null.
+     * The app's string resource {@code name} (one Morphe Patches adds), or null. Read through Morphe's own lookup
+     * first, since Morphe's titles follow its language, which can differ from the language of the screen's context:
+     * a title read in another language matched no category, and each lookup added a category of the same name
+     * (0.3.10: three Layout categories).
      */
     private static String morpheString(Context context, String name) {
         int id = context.getResources().getIdentifier(name, "string", context.getPackageName());
-        return id == 0 ? null : context.getString(id);
+        if (id == 0) return null;
+        try {
+            Object text = Class.forName("app.morphe.extension.shared.StringRef").getMethod("str", String.class)
+                    .invoke(null, name);
+            if (text instanceof String && !((String) text).isEmpty() && !name.equals(text)) return (String) text;
+        } catch (Exception ignored) {
+        }
+        return context.getString(id);
     }
 
     /** Moves Morphe's preference {@code key}, wherever its category holds it, into {@code target}. */
@@ -681,7 +1122,32 @@ final class SettingsUi {
         if (holder == null || holder == target) return;
         Preference preference = holder.findPreference(key);
         holder.removePreference(preference);
-        target.addPreference(preference);
+        attach(target, preference);
+    }
+
+    /**
+     * Adds a row taken out of another group. One of Morphe's own rows saves its setting only when it is persistent
+     * at the moment it joins a screen, and it turns that off once joined, so a row moved as it is would join the
+     * second time unable to save (0.3.10: Morphe's switches moved into the nested pages kept no change).
+     */
+    private static void attach(PreferenceGroup group, Preference row) {
+        if (row.hasKey() && row.getClass().getName().startsWith("app.morphe.")) row.setPersistent(true);
+        group.addPreference(row);
+    }
+
+    private static void mergeMorpheFilters(Context context, PreferenceScreen screen, PreferenceScreen filterPage) {
+        PreferenceCategory morpheFilters = categoryTitled(context, screen, "morphe_screen_filters_title");
+        if (morpheFilters == null || morpheFilters.getPreferenceCount() == 0) return;
+        PreferenceCategory merged = new PreferenceCategory(context);
+        merged.setTitle(morpheFilters.getTitle());
+        filterPage.addPreference(merged);
+        List<Preference> rows = new ArrayList<>();
+        for (int i = 0; i < morpheFilters.getPreferenceCount(); i++) rows.add(morpheFilters.getPreference(i));
+        for (Preference row : rows) {
+            morpheFilters.removePreference(row);
+            attach(merged, row);
+        }
+        screen.removePreference(morpheFilters);
     }
 
     private static PreferenceCategory categoryTitled(Context context, PreferenceScreen screen, String titleName) {
@@ -733,25 +1199,33 @@ final class SettingsUi {
             Preference child = root.getPreference(i);
             if (child instanceof PreferenceCategory) categories.add((PreferenceCategory) child);
         }
+        // Categories with one title become one page, whatever made them.
+        Map<String, PreferenceScreen> pages = new java.util.HashMap<>();
         for (PreferenceCategory category : categories) {
             int order = category.getOrder();
             CharSequence title = category.getTitle();
+            String name = title == null ? "" : title.toString();
             List<Preference> rows = new ArrayList<>();
             for (int i = 0; i < category.getPreferenceCount(); i++) rows.add(category.getPreference(i));
             root.removePreference(category);
             if (rows.isEmpty()) continue;
-            PreferenceScreen nested = screen(context, manager, root, title == null ? "" : title.toString());
-            nested.setOrder(order);
-            if (category.getKey() != null) nested.setKey(category.getKey() + "_screen");
+            PreferenceScreen nested = pages.get(name);
+            if (nested == null) {
+                nested = screen(context, manager, root, name);
+                nested.setOrder(order);
+                pages.put(name, nested);
+            }
+            if (category.getKey() != null && nested.getKey() == null) nested.setKey(category.getKey() + "_screen");
             for (Preference row : rows) {
                 category.removePreference(row);
-                nested.addPreference(row);
+                attach(nested, row);
             }
         }
     }
 
     private static Preference item(Context context, PreferenceGroup group, String title, Summary summary, Click click) {
         Preference preference = new Preference(context);
+        wrapTitle(preference);
         preference.setTitle(t(title));
         preference.setPersistent(false);
         group.addPreference(preference);
@@ -767,12 +1241,32 @@ final class SettingsUi {
         return preference;
     }
 
+    private static int startPageIndex(String[] pages) {
+        String page = startPage();
+        for (int i = 0; i < pages.length; i++) {
+            if (pages[i].equals(page)) return i;
+        }
+        return 0;
+    }
+
+    private static String startPageSummary() {
+        String page = startPage();
+        if (page.equals(START_PAGE_POPULAR)) return t("Popular");
+        if (page.equals(START_PAGE_LATEST)) return t("Latest");
+        if (page.equals(START_PAGE_SUBREDDIT)) {
+            String name = getString(START_PAGE_SUBREDDIT_NAME, "");
+            return name.isEmpty() ? t("A community") : Strings.f("r/%s", name);
+        }
+        return t("Home");
+    }
+
     /**
      * A row set Off, On, or Only from Morphe's list dialog, its summary the setting chosen.
      */
     private static Preference threeWay(Context context, PreferenceGroup group, String key, String title,
                                        Supplier<String> get, java.util.function.Consumer<String> set) {
         Preference row = new Preference(context);
+        wrapTitle(row);
         if (key != null) row.setKey(key);
         row.setPersistent(false);
         row.setTitle(t(title));
@@ -788,12 +1282,50 @@ final class SettingsUi {
         return row;
     }
 
+    private static Preference listRow(Context context, PreferenceGroup group, String title, String[] keys,
+                                      String[] labels, Supplier<String> get, java.util.function.Consumer<String> set) {
+        Preference row = new Preference(context);
+        wrapTitle(row);
+        row.setPersistent(false);
+        row.setTitle(t(title));
+        group.addPreference(row);
+        row.setSummary(t(labelFor(keys, labels, get.get())));
+        row.setOnPreferenceClickListener(p -> {
+            Dialogs.choose(context, t(title), labels, indexOf(keys, get.get()), which -> {
+                set.accept(keys[which]);
+                row.setSummary(t(labels[which]));
+            });
+            return true;
+        });
+        return row;
+    }
+
+    private static int indexOf(String[] keys, String value) {
+        for (int i = 0; i < keys.length; i++) if (keys[i].equals(value)) return i;
+        return 0;
+    }
+
+    private static String labelFor(String[] keys, String[] labels, String value) {
+        return labels[indexOf(keys, value)];
+    }
+
     /**
      * A switch like Morphe's own, stored in this bundle's settings file.
      */
+    /** The flagged-accounts switch's summary, with the list's size and download date once known. */
+    private static String flaggedSummary() {
+        String summary = t("Hides posts and comments by accounts Bot Bouncer, a Reddit moderation bot, has banned as bots or karma farmers. The list downloads once a day.");
+        int size = KarmaFarmers.size();
+        long updated = KarmaFarmers.updated();
+        if (size < 0 || updated <= 0) return summary;
+        String day = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(updated));
+        return summary + " " + Strings.f("%s accounts, updated %s.", String.format(java.util.Locale.getDefault(), "%,d", size), day);
+    }
+
     private static SwitchPreference toggle(Context context, PreferenceGroup group, String title, Getter getter,
                                            Setter setter) {
         SwitchPreference preference = new SwitchPreference(context);
+        wrapTitle(preference);
         preference.setPersistent(false);
         preference.setTitle(t(title));
         group.addPreference(preference);
@@ -812,6 +1344,7 @@ final class SettingsUi {
     private static CheckBoxPreference check(Context context, PreferenceGroup group, String title, boolean checked,
                                             Setter setter) {
         CheckBoxPreference box = new CheckBoxPreference(context);
+        wrapTitle(box);
         box.setPersistent(false);
         box.setTitle(t(title));
         group.addPreference(box);
@@ -827,11 +1360,29 @@ final class SettingsUi {
         return box;
     }
 
+    /** Takes one of Morphe's own rows off the screen, where this bundle shows its own switches in its place. */
+    private static void removeMorphe(PreferenceScreen screen, String key) {
+        Preference row = screen.findPreference(key);
+        if (row != null && row.getParent() != null) row.getParent().removePreference(row);
+    }
+
+    /** Lets a row's title take more lines in place of ending in an ellipsis. */
+    private static void wrapTitle(Preference preference) {
+        if (android.os.Build.VERSION.SDK_INT >= 26) preference.setSingleLineTitle(false);
+    }
+
+    /** The most of the screen's height a multi-line text box takes before it scrolls. */
+    private static final float EDITOR_HEIGHT_SHARE = 0.25f;
+
     private static EditText multiLine(Context context, String text, String hint) {
         EditText editor = Dialogs.editText(context);
         editor.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         editor.setSingleLine(false);
         editor.setMinLines(4);
+        // A long list scrolls inside the box, which keeps the dialog's buttons on screen above the keyboard.
+        editor.setMaxHeight((int) (context.getResources().getDisplayMetrics().heightPixels * EDITOR_HEIGHT_SHARE));
+        editor.setVerticalScrollBarEnabled(true);
+        editor.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
         editor.setText(text);
         editor.setHint(t(hint));
         return editor;

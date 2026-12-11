@@ -2,13 +2,13 @@
 
 A deduplicated Morphe patch provider for **Plus Messenger (`org.telegram.plus`)**, **Reddit (`com.reddit.frontpage`)**, and **Truecaller (`com.truecaller`)**.
 
-Reddit support includes 111 canonical patch choices from 164 reviewed source entries.
+Reddit 2026.50.0 (2650001) support includes 124 canonical patch choices (117 defaults targeting 2026.50.0) from 177 reviewed source entries across 17 providers.
 See the [Reddit selection, exclusions and catalog](docs/REDDIT.md) and [Reddit source coverage](docs/reddit-provider-coverage.json).
-147 entries from the six requested providers resolve to 80 canonical entries; **79 Plus patches** are included, with the branding entry excluded.
+147 entries from the six baseline Plus providers (plus three additional audited providers) resolve to 80 canonical entries; **79 Plus patches** are included (77 defaults), with branding excluded.
 The GPL notices, pinned upstream provenance and internal extension namespaces are retained.
 See [complete coverage and source pins](docs/provider-coverage.json) and [NOTICE](NOTICE).
 
-Truecaller 26.48.6 adds 40 deduplicated choices (35 defaults), preserving original identity and SMS components.
+Truecaller 26.49.9 (2649009) adds 40 deduplicated choices (35 defaults) from 69 reviewed entries across seven providers, preserving original identity and SMS components.
 See [Truecaller selection and SMS permissions](docs/TRUECALLER.md) and [coverage](docs/truecaller-provider-coverage.json).
 
 ## Install
@@ -18,17 +18,18 @@ Add `https://github.com/rebel6969/morphe-patches` as a patch source in Morphe Ma
 The provider name is **Rebel6969**. Releases contain a signed `.mpp` bundle, its SHA-256
 checksums and an SBOM. A bundle is applied to an original APK by Manager/Desktop; it is
 not an APK itself. The public verification key is [morphe-signing.pub](morphe-signing.pub).
-Use Morphe Manager 2.7.0 or newer, with patcher 2.5.0 support.
+Use Morphe Manager 2.11.0 or newer, with patcher 2.9.0 support.
 
 ## Supported and tested target
 
-The port targets **Plus Messenger 13.2.2.2, version code 22740, arm64-v8a** from Google
-Play. The original split package is merged before patching. Original signer SHA-256:
+The port targets **Plus Messenger 13.4.3.0, version code 22790, arm64-v8a** from Google
+Play (alongside Reddit **2026.50.0 / 2650001** and Truecaller **26.49.9 / 2649009**).
+The original split package is merged before patching. Original Plus signer SHA-256:
 `6ebb622268aad319dbe8a1f414837d2843a9b35856aefb7dee2971a3d493f276`.
-Android 9 or newer is required by the injected extension. Other Telegram compatibility
-entries are inherited from HushTelegram and are not certified by this fork's Plus test.
+Android 10 (API 29) or newer is required for Reddit and Truecaller targets; Android 9 or newer is required by the Telegram/Plus extension. Other Telegram compatibility
+entries (13.4.6, version codes 74211/74219) are inherited from HushTelegram 0.0.29 and are not certified by this fork's Plus test.
 Release verification results are published beside the bundle after testing.
-The six-provider coverage ledger and those release results define this fork's scope.
+The provider coverage ledgers and those release results define this fork's scope.
 The inherited HushTelegram source census and Windows release tooling retain upstream
 research and policy decisions for reference.
 
@@ -52,7 +53,7 @@ patching and have no separate in-app switch. Repatch without them to remove thos
 
 ## Build
 
-Use JDK 21, Android SDK build-tools 36.0.0 and the repository's Gradle wrapper. The
+Use JDK 21, Android SDK build-tools 37.0.0 and the repository's Gradle wrapper. The
 Morphe dependency requires GitHub Packages access with `read:packages`.
 
 ```bash
@@ -62,7 +63,7 @@ export GITHUB_TOKEN=your-read-packages-token
 ./gradlew :patches:generatePatchesList :patches:buildAndroid --no-daemon
 ```
 
-The bundle is `patches/build/release/patches-1.1.2.mpp`. For a signed release set
+The bundle is `patches/build/release/patches-1.3.0.mpp`. For a signed release set
 `MORPHE_SIGNING_KEY` to the base64 Ed25519 seed matching the public key before building.
 Keep private signing material outside this repository. Run patch and extension tests
 with `./gradlew :patches:test :extensions:telegram:test`; fixture tests additionally
@@ -170,7 +171,7 @@ The source is distributed under [GPL-3.0](LICENSE), including the retained secti
 ## Credential checks
 
 Run `python3 -I -B scripts/check-secrets.py` before pushing. For release builds, add
-`--artifact patches/build/release/patches-1.1.2.mpp` to scan every compiled payload too.
+`--artifact patches/build/release/patches-1.3.0.mpp` to scan every compiled payload too.
 The check reports only file, line and credential type, never a matched value. GitHub runs
 the same source check on pushes and pull requests. Synthetic token fixtures are constructed
 at runtime; production credential literals are not allow-listed.

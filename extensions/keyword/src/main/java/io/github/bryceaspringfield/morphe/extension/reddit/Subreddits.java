@@ -1,12 +1,17 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Subreddits.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Subreddits.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
 package io.github.bryceaspringfield.morphe.extension.reddit;
 
+import static io.github.bryceaspringfield.morphe.extension.reddit.FilterSettings.SAY_SUBREDDITS;
+import static io.github.bryceaspringfield.morphe.extension.reddit.FilterSettings.getBoolean;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.res.Resources;
+import android.text.Spanned;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -14,12 +19,8 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Renames communities to subreddits in the filter's own text when the Say subreddits patch renamed Reddit's, with the
- * Spanish words agreeing with comunidad turned masculine (la comunidad, el subreddit). The patch applies the same
- * rules to Reddit's strings.
- */
-final class Subreddits {
+@SuppressWarnings("unused")
+public final class Subreddits {
 
     private static final Pattern ENGLISH = Pattern.compile("\\b([Cc]ommunit|COMMUNIT)(y|ies|Y|IES)\\b");
     private static final Pattern SPANISH = Pattern.compile("([Cc]omunidad|COMUNIDAD)(es|ES)?");
@@ -28,6 +29,9 @@ final class Subreddits {
     private static final Map<String, String> AFTER = new HashMap<>();
     private static final java.util.Set<String> LINKS = new java.util.HashSet<>(java.util.Arrays.asList("está", "están",
             "es", "son", "fue", "fueron", "será", "estará", "ha", "han", "sido", "sea", "queda", "quedó", "parece", "no", "ya"));
+    private static final java.util.Set<String> NOT_PARTICIPLES = new java.util.HashSet<>(java.util.Arrays.asList("nada",
+            "cada", "vida", "salida", "medida", "partida", "llegada", "entrada", "comida", "ida", "nadie"));
+    private static volatile Boolean available;
     private static volatile Boolean on;
 
     static {
@@ -46,10 +50,19 @@ final class Subreddits {
     private Subreddits() {
     }
 
-    /** Whether the Say subreddits patch was applied, which leaves a flag among the app's resources. */
-    @SuppressLint({"PrivateApi", "DiscouragedApi"})
     static boolean on() {
         Boolean value = on;
+        if (value != null) return value;
+        if (!available() || available == null) return false;
+        if (FilterSettings.preferences() == null) return false;
+        value = getBoolean(SAY_SUBREDDITS);
+        on = value;
+        return value;
+    }
+
+    @SuppressLint({"PrivateApi", "DiscouragedApi"})
+    static boolean available() {
+        Boolean value = available;
         if (value != null) return value;
         try {
             Context context = (Context) Class.forName("android.app.ActivityThread")
@@ -57,14 +70,71 @@ final class Subreddits {
             if (context == null) return false;
             value = context.getResources().getIdentifier("morphe_say_subreddits", "raw", context.getPackageName()) != 0;
         } catch (Exception ex) {
-            value = false;
+            return false;
         }
-        on = value;
+        available = value;
         return value;
     }
 
-    static String rename(String text) {
+    public static String getString(Resources resources, int id) {
+        return rename(resources.getString(id));
+    }
+
+    public static String getString(Resources resources, int id, Object[] args) {
+        return rename(resources.getString(id, args));
+    }
+
+    public static CharSequence getText(Resources resources, int id) {
+        return renameText(resources.getText(id));
+    }
+
+    public static String getQuantityString(Resources resources, int id, int quantity) {
+        return rename(resources.getQuantityString(id, quantity));
+    }
+
+    public static String getQuantityString(Resources resources, int id, int quantity, Object[] args) {
+        return rename(resources.getQuantityString(id, quantity, args));
+    }
+
+    public static CharSequence getQuantityText(Resources resources, int id, int quantity) {
+        return renameText(resources.getQuantityText(id, quantity));
+    }
+
+    public static String[] getStringArray(Resources resources, int id) {
+        String[] texts = resources.getStringArray(id);
+        if (!on()) return texts;
+        for (int i = 0; i < texts.length; i++) texts[i] = rename(texts[i]);
+        return texts;
+    }
+
+    public static String getString(Context context, int id) {
+        return rename(context.getString(id));
+    }
+
+    public static String getString(Context context, int id, Object[] args) {
+        return rename(context.getString(id, args));
+    }
+
+    public static CharSequence getText(Context context, int id) {
+        return renameText(context.getText(id));
+    }
+
+    private static CharSequence renameText(CharSequence text) {
         if (text == null || !on()) return text;
+        if (text instanceof String) return rename((String) text);
+        if (text instanceof Spanned && ((Spanned) text).getSpans(0, text.length(), Object.class).length > 0) return text;
+        String plain = text.toString();
+        String renamed = rename(plain);
+        return renamed.equals(plain) ? text : renamed;
+    }
+
+    private static boolean mentions(String text) {
+        return text.length() >= 9 && (text.contains("ommunit") || text.contains("OMMUNIT") || text.contains("omunidad")
+                || text.contains("OMUNIDAD"));
+    }
+
+    static String rename(String text) {
+        if (text == null || !on() || !mentions(text)) return text;
         Matcher english = ENGLISH.matcher(text);
         StringBuffer out = new StringBuffer();
         while (english.find()) {
@@ -98,11 +168,10 @@ final class Subreddits {
                     words.set(article, "");
                 }
             }
-            // The participles and adjectives after it, across linking verbs (es privada, está restringida).
             for (int k = i + 2; k < words.size() && words.get(k - 1).equals(" "); k += 2) {
                 String word = words.get(k).toLowerCase(Locale.ROOT);
                 String masculine = AFTER.get(word);
-                if (masculine == null && word.matches("\\p{L}{2,}[ai]das?") && !word.equals("nada") && !word.equals("cada")) {
+                if (masculine == null && word.matches("\\p{L}{2,}[ai]das?") && !NOT_PARTICIPLES.contains(word)) {
                     masculine = word.endsWith("s") ? word.substring(0, word.length() - 2) + "os"
                             : word.substring(0, word.length() - 1) + "o";
                 }

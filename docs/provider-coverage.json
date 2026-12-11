@@ -1,8 +1,8 @@
 {
   "target": {
     "package": "org.telegram.plus",
-    "version": "13.2.2.2",
-    "version_code": 22740,
+    "version": "13.4.3.0",
+    "version_code": 22790,
     "abi": "arm64-v8a"
   },
   "offered_entries": 147,
@@ -11,15 +11,15 @@
     {
       "provider": "HushTelegram",
       "repository": "https://github.com/SysAdminDoc/HushTelegram",
-      "commit": "f312e720da4581b55a2195ff949cf49ce612cd86",
-      "catalog_version": "v0.0.27",
+      "commit": "c7467abdedec2f5f0a77e9e5efdc1950376c9702",
+      "catalog_version": "v0.0.29",
       "plus_patch_count": 78,
-      "catalog_sha256": "f628e2b3c948cffb4851836c63bc7eed7d5ff4e54ae716245f02f35d81f809fc",
+      "catalog_sha256": "04905954c2a3ca6a56af1346e75dded47a0e815849d83a8211410f1d25a1d5e8",
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
     {
       "provider": "Doom",
-      "repository": "https://github.com/rushiranpise/morphe-patches",
+      "repository": "https://github.com/rushiforai/morphe-patches",
       "commit": "13b8a3d714ab048101da69a358f42ac7932c34e9",
       "catalog_version": "1.23.1",
       "plus_patch_count": 15,
@@ -38,10 +38,10 @@
     {
       "provider": "Rahul9999xda",
       "repository": "https://github.com/rahul9999xda/morphe-patches",
-      "commit": "4ea0dfec7debfba4f2fd71a031daea9174ae4001",
-      "catalog_version": "1.19.0",
+      "commit": "87cd4ed619551229231310f4966bf641ba979a79",
+      "catalog_version": "1.20.0",
       "plus_patch_count": 15,
-      "catalog_sha256": "1a6ba31690ea1f06f0f69c44b45a2f0a902439ee61ed884a089d01c6858214d1",
+      "catalog_sha256": "3e6d16d19815672c237cc938380daae0e9cd199ac78ca92452616015e9824f85",
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
     {
@@ -959,5 +959,25 @@
   "offered_canonical_plus_entries": 80,
   "excluded_branding_entries": [
     "HushTelegram icon and name"
-  ]
+  ],
+  "additional_audited_providers": {
+    "gomelbelarus/plusmessenger-morphe-patches": {
+      "repository": "https://github.com/gomelbelarus/plusmessenger-morphe-patches",
+      "commit": "bb75c71bdd55af465562bbf98a717028a8b2d150",
+      "catalog_version": "v2.7.3",
+      "disposition": "Ad-services manifest permission/library stripping folded into Disable analytics (PlusFirebasePrivacy.kt, zero API keys copied); remaining entries duplicate existing patches or violate original-identity preservation (app rename, resource wipe, language replacement)."
+    },
+    "umo84/umo84-patches": {
+      "repository": "https://github.com/umo84/umo84-patches",
+      "commit": "e37ff3dd601372036b1d9442b629d39225ac36e5",
+      "catalog_version": "v1.0.0",
+      "disposition": "All Plus-compatible entries duplicate existing canonical patches."
+    },
+    "mich111discord/MightyMichs-Patches": {
+      "repository": "https://github.com/mich111discord/MightyMichs-Patches",
+      "commit": "3ec12a45a219b7ad35b2431e84419aee7a841ff4",
+      "catalog_version": "v1.21.0",
+      "disposition": "Unlock Telegram Premium duplicates Local Premium features; heuristic Fix login (Play Integrity / SafetyNet) rejected in favor of audited Bypass integrity check and Repair Firebase push registration."
+    }
+  }
 }

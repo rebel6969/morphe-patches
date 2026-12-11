@@ -8,6 +8,7 @@ import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
 import app.morphe.PatchContexts
+import app.morphe.util.names.inTelegramPackage
 import app.morphe.util.names.origRef
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -25,6 +26,7 @@ import app.morphe.patches.telegram.misc.messagemenu.FILL
 import app.morphe.patches.telegram.misc.messagemenu.isSelectionCanCopy
 import app.morphe.patches.telegram.misc.messagemenu.messageMenuPatch
 import app.morphe.patches.telegram.misc.messagemenu.MessageMenuFixtureTest
+import app.morphe.patches.telegram.misc.messagemenu.VIEW_THREAD_HOOK
 import app.morphe.util.ControlFlow
 import app.morphe.util.namedRegisters
 import app.morphe.util.superclassChain
@@ -33,8 +35,15 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import app.morphe.patches.telegram.misc.analytics.READS_MENU_ITEM
+import app.morphe.patches.telegram.misc.mymessages.ADMIN_TOOLS_ITEM
+import app.morphe.patches.telegram.misc.mymessages.MY_MESSAGES_ITEM
+import app.morphe.patches.telegram.misc.spoilers.QUOTES_ITEM
+import app.morphe.patches.telegram.misc.spoilers.SPOILERS_ITEM
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -81,7 +90,7 @@ class OutsideTranslateFixtureTest {
             m.origParameterTypes == listOf("Lorg/telegram/messenger/MessageObject;", list, list, list) && m.controlBody().any { it.controlRef() == "Lorg/telegram/messenger/R\$string;->Forward:I" } ||
                 params == listOf("I") && m.origReturnType == "V" && m.controlBody().any { it.controlRef() == "Lorg/telegram/messenger/TranslateController;->toggleTranslatingDialog(JZ)Z" } ||
                 params.size == 3 && params[0] == "I" && params[1] == "I" && params[2] in setOf("Ljava/lang/String;", "Ljava/lang/CharSequence;") &&
-                m.origReturnType.startsWith("Lorg/telegram/ui/ActionBar/") ||
+                m.origReturnType.inTelegramPackage("Lorg/telegram/ui/ActionBar/") ||
                 neighbours && (AccessFlags.STATIC.isSet(m.accessFlags) && params == listOf("I", "I", list, list) && m.origReturnType == "V" ||
                     AccessFlags.STATIC.isSet(m.accessFlags) && params == listOf("I", list, "I", list, "I") && m.origReturnType == "Ljava/lang/Integer;" ||
                     m.origName == "getParentActivity" && params.isEmpty() || m.isSelectionCanCopy() ||
@@ -93,16 +102,16 @@ class OutsideTranslateFixtureTest {
         }
         val items = found.flatMap { it.methods }.filter { m ->
             m.parameterTypes.map(CharSequence::toString) in listOf(listOf("I", "I", "Ljava/lang/String;"), listOf("I", "I", "Ljava/lang/CharSequence;")) &&
-                m.origReturnType.startsWith("Lorg/telegram/ui/ActionBar/")
+                m.origReturnType.inTelegramPackage("Lorg/telegram/ui/ActionBar/")
         }.map { it.returnType }.toSet()
         val types = (if (neighbours) fixed + menuFixed else fixed) + items
         // The screens' base classes, where the chat screen's account getter is declared.
         val bases = mutableListOf<ClassDef>()
-        var next = found.mapNotNull { it.superclass }.filter { it.startsWith("Lorg/telegram/") }.toSet()
+        var next = found.mapNotNull { it.superclass }.filter { it.inTelegramPackage("Lorg/telegram/") }.toSet()
         while (next.isNotEmpty()) {
             val loaded = FixtureDex.classes(build, next).values
             bases += loaded
-            next = loaded.mapNotNull { it.superclass }.filter { it.startsWith("Lorg/telegram/") }.toSet() - bases.map { it.type }.toSet()
+            next = loaded.mapNotNull { it.superclass }.filter { it.inTelegramPackage("Lorg/telegram/") }.toSet() - bases.map { it.type }.toSet()
         }
         val base = (FixtureDex.classes(build, types).values + found + bases).distinctBy { it.type }.map(ImmutableClassDef::of)
         // The message menu reads its tools' classes too, so the neighbours take its whole slice.
@@ -114,12 +123,12 @@ class OutsideTranslateFixtureTest {
             val name = build.name
             val context = PatchContexts.of(ExtensionDex.classes() + hosts(build))
             val site = context.resolveOutsideTranslate()
-            // 13.1's R8 gave both builds v0, x0 and u. 13.3.1's gives telegram.org's o0, q0 and A and Google Play's
-            // q0, s0 and A, and Plus Messenger's are s0, u0 and C.
+            // 13.1's R8 gave both builds v0, x0 and u. 13.4's moves them to the root package: 13.4.6 names them
+            // p7, r7 and A on telegram.org's build and o7, q7 and A on Google Play's, and Plus Messenger's are u8, w8 and C.
             val (itemType, menuType, adder) = when {
-                name.contains("-73469") -> Triple("Lorg/telegram/ui/ActionBar/o0;", "Lorg/telegram/ui/ActionBar/q0;", "A")
-                name.contains("-73461") -> Triple("Lorg/telegram/ui/ActionBar/q0;", "Lorg/telegram/ui/ActionBar/s0;", "A")
-                name.startsWith("plus-") -> Triple("Lorg/telegram/ui/ActionBar/s0;", "Lorg/telegram/ui/ActionBar/u0;", "C")
+                name.contains("-74219") -> Triple("Lp7;", "Lr7;", "A")
+                name.contains("-74211") -> Triple("Lo7;", "Lq7;", "A")
+                name.startsWith("plus-") -> Triple("Lu8;", "Lw8;", "C")
                 else -> Triple("Lorg/telegram/ui/ActionBar/v0;", "Lorg/telegram/ui/ActionBar/x0;", "u")
             }
             assertEquals("$name: the stock lazy item adder", "$menuType->$adder(IILjava/lang/String;)$itemType", site.lazyAdd.toString())
@@ -208,7 +217,7 @@ class OutsideTranslateFixtureTest {
             assertEquals("$name: Telegram's translate bar language", listOf("Lorg/telegram/messenger/MessageObject;",
                 "Lorg/telegram/messenger/MessageObject;->currentAccount:I",
                 "Lorg/telegram/messenger/MessagesController;->getInstance(I)Lorg/telegram/messenger/MessagesController;",
-                "Lorg/telegram/messenger/MessagesController;->getTranslateController()Lorg/telegram/messenger/TranslateController;",
+                "Lorg/telegram/messenger/MessagesController;->translateController:Lorg/telegram/messenger/TranslateController;",
                 "Lorg/telegram/messenger/MessageObject;->getDialogId()J",
                 "Lorg/telegram/messenger/TranslateController;->getDialogTranslateTo(J)Ljava/lang/String;"),
                 stub("dialogTarget").mapNotNull { it.controlRef() })
@@ -241,6 +250,51 @@ class OutsideTranslateFixtureTest {
             val status = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "outsideTranslate" }.controlBody()
             assertEquals(1L, (status.first() as WideLiteralInstruction).wideLiteral)
         }
+    }
+
+    /**
+     * Telegram 13.4's R8 keeps a lazily added header item's number in a byte, so every number the
+     * extension gives a chat menu item has to come back from it unchanged and stay off Telegram's
+     * own. The old ones came back as 6 to 15: Translate this chat did nothing and Expand all quotes
+     * opened the self-destruct timer, which crashed any chat that isn't secret (#162, #156).
+     */
+    @Test fun `every chat menu number comes back from the item's number field unchanged`() {
+        val numbers = listOf(TRANSLATE_NUMBERS[1], TRANSLATE_NUMBERS[2], MY_MESSAGES_ITEM, SPOILERS_ITEM, QUOTES_ITEM, READS_MENU_ITEM,
+            ADMIN_TOOLS_ITEM)
+        assertEquals("the patch checks the same numbers", numbers, CHAT_HEADER_ITEMS)
+        val stores = setOf(Opcode.IPUT, Opcode.IPUT_BYTE, Opcode.IPUT_SHORT, Opcode.IPUT_CHAR)
+        for (build in Fixtures.declaredBuilds()) {
+            val name = build.name
+            val context = PatchContexts.of(ExtensionDex.classes() + hosts(build))
+            val site = context.resolveOutsideTranslate()
+            val adder = context.tgClassDefByOrNull(site.lazyAdd.definingClass)!!.methods.single { signature(it) == site.lazyAdd.toString() }
+            // The adder's first argument after this is the number.
+            val number = adder.implementation!!.registerCount - 3
+            val store = adder.controlBody().single { it.opcode in stores && it.namedRegisters().first() == number }
+            assertEquals("$name: R8 keeps the item's number in a byte", Opcode.IPUT_BYTE, store.opcode)
+            assertEquals("$name: the patch reads the same store", store.opcode, itemNumberStore(adder))
+            val clicks = site.delegate.controlBody()
+            val telegrams = clicks.filterIsInstance<SwitchPayload>().flatMap { p -> p.switchElements.map { it.key } } +
+                clicks.mapNotNull { (it as? NarrowLiteralInstruction)?.narrowLiteral }
+            assertTrue("$name: the delegate's own numbers were read", 10 in telegrams)
+            for (n in numbers) {
+                assertEquals("$name: 0x${Integer.toHexString(n)} as the delegate gets it", n, n.toByte().toInt())
+                assertFalse("$name: $n is Telegram's own", n in telegrams)
+            }
+        }
+    }
+
+    /** The patch's own check: a number a narrowed field changes is refused, one it keeps passes. */
+    @Test fun `a number the item's field can't hold comes back changed`() {
+        assertEquals("0.0.28's Translate this chat became Telegram's 6", 6, keptAs(Opcode.IPUT_BYTE, 0x48545406))
+        assertEquals("0.0.28's Expand all quotes became Telegram's 13", 13, keptAs(Opcode.IPUT_BYTE, 0x4854540D))
+        assertEquals(0x540D, keptAs(Opcode.IPUT_SHORT, 0x4854540D))
+        assertEquals(0x540D, keptAs(Opcode.IPUT_CHAR, 0x4854540D))
+        assertEquals(0x4854540D, keptAs(Opcode.IPUT, 0x4854540D))
+        for (store in listOf(Opcode.IPUT_BYTE, Opcode.IPUT_SHORT, Opcode.IPUT)) {
+            for (n in CHAT_HEADER_ITEMS) assertEquals(n, keptAs(store, n))
+        }
+        assertFalse("a char field can't hold a negative number", CHAT_HEADER_ITEMS.all { keptAs(Opcode.IPUT_CHAR, it) == it })
     }
 
     @Test fun `missing or inaccessible native text updates refuse before hooks stubs or status change`() {
@@ -307,7 +361,9 @@ class OutsideTranslateFixtureTest {
                 shown.mapNotNull { it.controlRef() }.filter { it.endsWith("isDialogTranslatable(J)Z") || it.endsWith("->offered(Ljava/lang/Object;J)Z") })
 
             val built = site.fill.controlBody()
-            assertEquals("$name: both builder calls and nothing else", builtBefore.size + 2, built.size)
+            // The message menu's View Thread also answers the builder's two linked-chat reads, a call and its result each.
+            assertEquals("$name: View Thread's answers", 2, built.count { it.controlRef() == VIEW_THREAD_HOOK })
+            assertEquals("$name: both builder calls, View Thread's answers and nothing else", builtBefore.size + 2 + 2 * 2, built.size)
             assertEquals(Opcode.RETURN_VOID, built.last().opcode)
             assertEquals("$name: both calls sit right before the return",
                 setOf(FILL, "$OUTSIDE_TRANSLATE->fill(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;)V"),

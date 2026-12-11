@@ -12,6 +12,7 @@ import app.morphe.hostsOf
 import app.morphe.patches.telegram.misc.extension.PatchLogCapture
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.util.namedRegisters
+import app.morphe.util.names.inTelegramPackage
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -38,13 +39,13 @@ private const val CHAT_HOOK = "Lapp/hushtelegram/extension/telegram/misc/Channel
 private const val PEER_HOOK = "Lapp/hushtelegram/extension/telegram/misc/ChannelRestrictions;->noForwards(I)I"
 private const val REASON_HOOK = "Lapp/hushtelegram/extension/telegram/misc/ChannelRestrictions;->ignoreRestrictionReason(Ljava/util/ArrayList;)Z"
 
-/** What the protected forward's stubs reach: the forward, the sends, the message and its file. */
+/** What the protected forward reaches: the forward, the sends, the message and its file, and the send by reference (#84). */
 internal val FORWARD_HOSTS = setOf(
     "Lorg/telegram/messenger/SendMessagesHelper;", "Lorg/telegram/messenger/AccountInstance;", "Lorg/telegram/messenger/MessageObject;",
     "Lorg/telegram/tgnet/TLRPC\$Message;", "Lorg/telegram/tgnet/TLRPC\$Document;", "Lorg/telegram/messenger/FileLoader;",
     "Lorg/telegram/messenger/DialogObject;", "Lorg/telegram/tgnet/TLObject;", "Lorg/telegram/tgnet/TLRPC\$Photo;",
     "Lorg/telegram/tgnet/TLRPC\$PhotoSize;", "Lorg/telegram/messenger/ImageLocation;", "Lorg/telegram/messenger/AndroidUtilities;",
-)
+) + REFERENCE_HOSTS
 
 private val FORWARD_GATE_OWNERS = ConcurrentHashMap<String, List<ClassDef>>()
 
@@ -157,7 +158,7 @@ class BypassChannelRestrictionsFixtureTest {
                 m.noForwardsGates().any { at -> m.implementation!!.instructions.elementAt(at).origRef() == CHAT_NO_FORWARDS }
             })
             assertTrue("$name: the chat screen, its cells, menus, shared media and the photo viewer, ${owners.map { it.type }}",
-                owners.count { it.type.startsWith("Lorg/telegram/ui/") } >= 10)
+                owners.count { it.type.inTelegramPackage("Lorg/telegram/ui/") } >= 10)
 
             // Every other method outside the network layer that reads the flag, story check aside.
             val stories = storyOwners(build)

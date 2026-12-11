@@ -62,8 +62,8 @@ private const val PATCH = "Reveal spoilers"
 private val SEARCH_MARK = listOf("Z", "I", "Ljava/lang/String;", "Z")
 
 /** The extension's item numbers, which Telegram's header menu may never use. */
-internal const val SPOILERS_ITEM = 0x4854540C
-internal const val QUOTES_ITEM = 0x4854540D
+internal const val SPOILERS_ITEM = -69
+internal const val QUOTES_ITEM = -68
 
 /**
  * The message row [cell] and its search marking [search], which marks a match in the row's text
@@ -155,7 +155,7 @@ internal fun BytecodePatchContext.resolveChatReveal(): ChatRevealSite {
         .controlSingle("text layout constructor").controlBody()
     val revealed = layout.indexOfFirst { it.controlRef() == SPOILERS_REVEALED }
     val add = (maxOf(revealed, 0) until layout.size).firstOrNull { i ->
-        layout[i].call()?.let { it.origParameterTypes == ADD && it.origReturnType == "V" } == true
+        layout[i].call()?.let { it.origParameterTypes.coversLike(ADD) && it.origReturnType == "V" } == true
     }
     controlShape(revealed >= 0 && add != null, "the text layout no longer covers spoilers after checking")
     val blockSpoilers = (revealed until add!!).mapNotNull { i ->

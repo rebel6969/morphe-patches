@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/patches/src/main/kotlin/io/github/bryceaspringfield/morphe/patches/reddit/FixSearchMediaTapsPatch.kt
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/patches/src/main/kotlin/io/github/bryceaspringfield/morphe/patches/reddit/FixSearchMediaTapsPatch.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -21,7 +21,6 @@ import java.util.logging.Logger
 private const val PAGER_START_CLASS = "Lio/github/bryceaspringfield/morphe/extension/reddit/MediaPagerStart;"
 private val mediaTapsLogger = Logger.getLogger("FixSearchMediaTapsPatch")
 
-/** The constructor of the media viewer's start request: the cached posts, the tapped post, and its position. */
 private val START_REQUEST_PARAMETERS = listOf("Ljava/util/ArrayList;", "Lcom/reddit/domain/model/Link;", "I")
 
 @Suppress("unused")
@@ -29,11 +28,11 @@ val fixSearchMediaTapsPatch = bytecodePatch(
     name = "Fix search media taps",
     description = "Opens the tapped post from a search's Media tab. Reddit opens the post next to it after an account " +
             "is blocked, or when the viewer leaves out a hidden, removed, or promoted post listed before it. " +
-            "Select it together with Hide keyword content.",
+            "",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
-    dependsOn(hideKeywordContentPatch)
+    dependsOn(keywordFilterSettingsPatch)
 
     execute {
         var request: String? = null
@@ -72,7 +71,6 @@ val fixSearchMediaTapsPatch = bytecodePatch(
                 if (method.implementation == null) return@forEach
                 val list = method.instructions.toList()
                 list.indices.filter { readsPosition(list[it]) }.sortedDescending().forEach { index ->
-                    // The viewer's pages: the nearest cast to the pages type before the read.
                     val cast = (index - 1 downTo 0).firstOrNull { i ->
                         list[i].opcode == Opcode.CHECK_CAST && list[i].getReference<TypeReference>()?.type == pagesType
                     } ?: return@forEach

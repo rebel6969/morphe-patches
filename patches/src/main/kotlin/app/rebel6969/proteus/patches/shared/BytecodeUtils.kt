@@ -399,48 +399,6 @@ fun Method.indexOfFirstLiteralInstructionOrThrow(literal: Long): Int {
 }
 
 /**
- * Find the index of the first literal instruction with the given float value.
- *
- * @return the first literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstruction(literal: Float) =
-    indexOfFirstLiteralInstruction(literal.toRawBits().toLong())
-
-/**
- * Find the index of the first literal instruction with the given float value,
- * or throw an exception if not found.
- *
- * @return the first literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionOrThrow(literal: Float): Int {
-    val index = indexOfFirstLiteralInstruction(literal)
-    if (index < 0) throw PatchException("Could not find float literal: $literal")
-    return index
-}
-
-/**
- * Find the index of the first literal instruction with the given double value.
- *
- * @return the first literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstruction(literal: Double) =
-    indexOfFirstLiteralInstruction(literal.toRawBits())
-
-/**
- * Find the index of the first literal instruction with the given double value,
- * or throw an exception if not found.
- *
- * @return the first literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionOrThrow(literal: Double): Int {
-    val index = indexOfFirstLiteralInstruction(literal)
-    if (index < 0) throw PatchException("Could not find double literal: $literal")
-    return index
-}
-
-/**
  * Find the index of the last literal instruction with the given value.
  *
  * @return the last literal instruction with the value, or -1 if not found.
@@ -465,67 +423,11 @@ fun Method.indexOfFirstLiteralInstructionReversedOrThrow(literal: Long): Int {
 }
 
 /**
- * Find the index of the last literal instruction with the given float value.
- *
- * @return the last literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstructionReversed(literal: Float) =
-    indexOfFirstLiteralInstructionReversed(literal.toRawBits().toLong())
-
-/**
- * Find the index of the last wide literal instruction with the given float value,
- * or throw an exception if not found.
- *
- * @return the last literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionReversedOrThrow(literal: Float): Int {
-    val index = indexOfFirstLiteralInstructionReversed(literal)
-    if (index < 0) throw PatchException("Could not find float literal: $literal")
-    return index
-}
-
-/**
- * Find the index of the last literal instruction with the given double value.
- *
- * @return the last literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstructionReversed(literal: Double) =
-    indexOfFirstLiteralInstructionReversed(literal.toRawBits())
-
-/**
- * Find the index of the last wide literal instruction with the given double value,
- * or throw an exception if not found.
- *
- * @return the last literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionReversedOrThrow(literal: Double): Int {
-    val index = indexOfFirstLiteralInstructionReversed(literal)
-    if (index < 0) throw PatchException("Could not find double literal: $literal")
-    return index
-}
-
-/**
  * Check if the method contains a literal with the given long value.
  *
  * @return if the method contains a literal with the given value.
  */
 fun Method.containsLiteralInstruction(literal: Long) = indexOfFirstLiteralInstruction(literal) >= 0
-
-/**
- * Check if the method contains a literal with the given float value.
- *
- * @return if the method contains a literal with the given value.
- */
-fun Method.containsLiteralInstruction(literal: Float) = indexOfFirstLiteralInstruction(literal) >= 0
-
-/**
- * Check if the method contains a literal with the given double value.
- *
- * @return if the method contains a literal with the given value.
- */
-fun Method.containsLiteralInstruction(literal: Double) = indexOfFirstLiteralInstruction(literal) >= 0
 
 /**
  * Traverse the class hierarchy starting from the given root class.

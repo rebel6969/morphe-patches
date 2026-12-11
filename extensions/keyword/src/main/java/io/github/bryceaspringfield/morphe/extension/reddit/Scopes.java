@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Scopes.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Scopes.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -195,6 +195,9 @@ final class Scopes {
         }
         if (Filter.outside(post.comments, entry.bound(POST_COMMENTS_MIN), entry.bound(POST_COMMENTS_MAX))) {
             return "comments " + post.comments;
+        }
+        if (Filter.outside(post.ageHours, entry.bound(POST_AGE_MIN), entry.bound(POST_AGE_MAX))) {
+            return "age " + post.ageHours + " h";
         }
         return null;
     }

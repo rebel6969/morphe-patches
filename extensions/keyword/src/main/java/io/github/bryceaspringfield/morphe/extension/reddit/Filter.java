@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Filter.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Filter.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -96,11 +96,24 @@ final class Filter {
     /**
      * Whether any post filter is set, so a page with none skips reading its posts.
      */
+    private static final java.util.regex.Pattern PETITION = java.util.regex.Pattern.compile(
+            "(?:^|[^a-z0-9.])(?:www\\.)?(?:change\\.org|chng\\.it|c\\.org)(?:/|\\b)", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    static boolean isPetition(PostInfo post) {
+        String all = post.domain + "\n" + post.media + "\n" + post.title + "\n" + post.body;
+        return PETITION.matcher(all).find();
+    }
+
     static boolean anyPostFilter() {
-        if (!postRules().isEmpty() || getBoolean(HIDE_DELETED) || getBoolean(HIDE_DUPLICATES)) return true;
+        if (noNsfw() || !postRules().isEmpty() || getBoolean(HIDE_DELETED) || getBoolean(HIDE_DUPLICATES)
+                || getBoolean(HIDE_RECOMMENDED) || getBoolean(HIDE_PETITIONS) || getBoolean(HIDE_PINNED_COMMUNITY)
+                || getBoolean(HIDE_PINNED_PROFILE) || KarmaFarmers.any()) {
+            return true;
+        }
         for (String key : TYPE_KEYS) if (!MODE_SHOW.equals(mode(key))) return true;
         if (bound(POST_SCORE_MIN) != null || bound(POST_SCORE_MAX) != null) return true;
         if (bound(POST_COMMENTS_MIN) != null || bound(POST_COMMENTS_MAX) != null) return true;
+        if (bound(POST_AGE_MIN) != null || bound(POST_AGE_MAX) != null) return true;
         if (!Scopes.all().isEmpty()) return true;
         return !getSet(TOPICS, Collections.emptySet()).isEmpty() || !topicExtra().isEmpty();
     }
@@ -118,10 +131,20 @@ final class Filter {
      * The reason a post is hidden, or null to show it.
      */
     static String hidePost(PostInfo post, String place) {
+        TopButton.start();
         if (PLACE_PROFILE.equals(place) && Accounts.ownsAny(post.authors)) place = PLACE_PROFILE_OWN;
-        if (!post.isPost || place == null || !places().contains(place)) return null;
+        if (!post.isPost || place == null) return null;
+        // The master switch hides 18+ posts in every place, whatever the places chosen for the other filters.
+        if (post.nsfw && noNsfw()) return "18+ (all hidden)";
+        if (post.pinned && PLACE_COMMUNITY.equals(place) && getBoolean(HIDE_PINNED_COMMUNITY)) return "pinned";
+        if (post.pinned && (PLACE_PROFILE.equals(place) || PLACE_PROFILE_OWN.equals(place)) && getBoolean(HIDE_PINNED_PROFILE)) return "pinned";
+        if (!places().contains(place)) return null;
         if (!post.authors.isEmpty() && DELETED_AUTHOR.equals(post.authors.get(0)) && getBoolean(HIDE_DELETED)) {
             return "deleted account";
+        }
+        if (KarmaFarmers.any()) {
+            String farmer = KarmaFarmers.hidePost(post);
+            if (farmer != null) return farmer;
         }
 
         Set<String> topics = getSet(TOPICS, Collections.emptySet());
@@ -148,6 +171,11 @@ final class Filter {
                         break;
                     case NOT_FLAIR:
                         if (!post.hasFlair(rule.value)) return "not flair " + rule.value;
+                        break;
+                    case MENTION:
+                        if (rule.matchesText(post.title.toString()) || rule.matchesText(post.body.toString())) {
+                            return "mention of " + rule.value;
+                        }
                         break;
                     default:
                         if ((fields.contains(FIELD_TITLE) && rule.matchesText(post.title.toString()))
@@ -181,6 +209,9 @@ final class Filter {
 
         if (outside(post.score, POST_SCORE_MIN, POST_SCORE_MAX)) return "score " + post.score;
         if (outside(post.comments, POST_COMMENTS_MIN, POST_COMMENTS_MAX)) return "comments " + post.comments;
+        if (outside(post.ageHours, POST_AGE_MIN, POST_AGE_MAX)) return "age " + post.ageHours + " h";
+        if (post.recommended && getBoolean(HIDE_RECOMMENDED)) return "recommended";
+        if (getBoolean(HIDE_PETITIONS) && isPetition(post)) return "petition";
         if (getBoolean(HIDE_DUPLICATES)) return Duplicates.check(post);
         return null;
     }
@@ -223,17 +254,25 @@ final class Filter {
     }
 
     static boolean anyCommentFilter() {
-        return !commentRules().isEmpty() || getBoolean(HIDE_DELETED) || bound(COMMENT_SCORE_MIN) != null || bound(COMMENT_SCORE_MAX) != null;
+        return !commentRules().isEmpty() || getBoolean(HIDE_DELETED) || getBoolean(HIDE_BLOCKED_COMMENTS) || KarmaFarmers.any()
+                || bound(COMMENT_SCORE_MIN) != null || bound(COMMENT_SCORE_MAX) != null;
     }
 
     /**
      * The reason a comment is hidden, or null to show it.
      */
     static String hideComment(Object comment) {
-        String body = String.valueOf(call(comment, "getBody")).toLowerCase(Locale.ROOT);
-        String author = String.valueOf(call(comment, "getAuthor")).toLowerCase(Locale.ROOT);
+        if (getBoolean(HIDE_BLOCKED_COMMENTS) && Boolean.TRUE.equals(call(comment, "isAuthorBlockedByUser"))) return "blocked account";
+        String shownBody = String.valueOf(call(comment, "getBody"));
+        String shownAuthor = String.valueOf(call(comment, "getAuthor"));
+        String body = shownBody.toLowerCase(Locale.ROOT);
+        String author = shownAuthor.toLowerCase(Locale.ROOT);
         String community = Rules.community(String.valueOf(call(comment, "getSubreddit")));
         if (DELETED_AUTHOR.equals(author) && getBoolean(HIDE_DELETED)) return "deleted account";
+        if (!DELETED_AUTHOR.equals(author) && KarmaFarmers.any()) {
+            String farmer = KarmaFarmers.hideComment(shownAuthor, shownBody);
+            if (farmer != null) return farmer;
+        }
 
         for (Rules.Rule rule : commentRules().rules) {
             if (!rule.inScope(Collections.singletonList(community), Collections.singletonList(author))) continue;
@@ -246,6 +285,9 @@ final class Filter {
                     break;
                 case FLAIR:
                 case NOT_FLAIR:
+                    break;
+                case MENTION:
+                    if (rule.matchesText(body)) return "mention of " + rule.value;
                     break;
                 default:
                     if (rule.matchesText(body)) return "keyword " + rule.value;

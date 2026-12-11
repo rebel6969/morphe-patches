@@ -24,7 +24,7 @@ class TruecallerContractsTest {
         assertEquals(rows.size,names.size)
         assertTrue("Use SMS for verification codes" in rows.filter { it["use"].asBoolean }.map { it["name"].asString })
         val entries = ledger.getAsJsonArray("entries")
-        assertEquals(67,entries.size())
+        assertEquals(69,entries.size())
         val mapped = mutableSetOf<String>()
         entries.forEach { raw ->
             val entry = raw.asJsonObject
@@ -35,7 +35,7 @@ class TruecallerContractsTest {
             }
         }
         assertEquals(names,mapped)
-        rows.forEach { assertEquals(listOf("26.48.6"),it.getAsJsonObject("compatiblePackages").getAsJsonArray("com.truecaller").map { it.asString }) }
+        rows.forEach { assertEquals(listOf("26.49.9"),it.getAsJsonObject("compatiblePackages").getAsJsonArray("com.truecaller").map { it.asString }) }
     }
 
     private val first = ImmutableFieldReference("LState;","senders","Ljava/util/List;")

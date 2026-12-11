@@ -32,10 +32,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -52,7 +50,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.util.writeRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -254,38 +251,6 @@ fun MutableClass.transformMethods(transform: MutableMethod.() -> MutableMethod) 
 }
 
 /**
- * Inserts instructions at a given index, using the existing control flow label at that index.
- * Inserted instructions can have its own control flow labels as well.
- *
- * Effectively this changes the code from:
- * :label
- * (original code)
- *
- * Into:
- * :label
- * (patch code)
- * (original code)
- */
-fun MutableMethod.addInstructionsAtControlFlowLabel(
-    insertIndex: Int,
-    instructions: String,
-    vararg externalLabels: ExternalLabel
-) {
-    // Duplicate original instruction and add to +1 index.
-    addInstruction(insertIndex + 1, getInstruction(insertIndex))
-
-    // Add patch code at same index as duplicated instruction,
-    // so it uses the original instruction control flow label.
-    addInstructionsWithLabels(insertIndex + 1, instructions, *externalLabels)
-
-    // Remove original non duplicated instruction.
-    removeInstruction(insertIndex)
-
-    // Original instruction is now after the inserted patch instructions,
-    // and the original control flow label is on the first instruction of the patch code.
-}
-
-/**
  * Get the index of the first instruction with the id of the given resource id name.
  *
  * @param resourceName the name of the resource to find the id for.
@@ -337,48 +302,6 @@ fun Method.indexOfFirstLiteralInstructionOrThrow(literal: Long): Int {
 }
 
 /**
- * Find the index of the first literal instruction with the given float value.
- *
- * @return the first literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstruction(literal: Float) =
-    indexOfFirstLiteralInstruction(literal.toRawBits().toLong())
-
-/**
- * Find the index of the first literal instruction with the given float value,
- * or throw an exception if not found.
- *
- * @return the first literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionOrThrow(literal: Float): Int {
-    val index = indexOfFirstLiteralInstruction(literal)
-    if (index < 0) throw PatchException("Could not find float literal: $literal")
-    return index
-}
-
-/**
- * Find the index of the first literal instruction with the given double value.
- *
- * @return the first literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstruction(literal: Double) =
-    indexOfFirstLiteralInstruction(literal.toRawBits())
-
-/**
- * Find the index of the first literal instruction with the given double value,
- * or throw an exception if not found.
- *
- * @return the first literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionOrThrow(literal: Double): Int {
-    val index = indexOfFirstLiteralInstruction(literal)
-    if (index < 0) throw PatchException("Could not find double literal: $literal")
-    return index
-}
-
-/**
  * Find the index of the last literal instruction with the given value.
  *
  * @return the last literal instruction with the value, or -1 if not found.
@@ -403,67 +326,11 @@ fun Method.indexOfFirstLiteralInstructionReversedOrThrow(literal: Long): Int {
 }
 
 /**
- * Find the index of the last literal instruction with the given float value.
- *
- * @return the last literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstructionReversed(literal: Float) =
-    indexOfFirstLiteralInstructionReversed(literal.toRawBits().toLong())
-
-/**
- * Find the index of the last wide literal instruction with the given float value,
- * or throw an exception if not found.
- *
- * @return the last literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionReversedOrThrow(literal: Float): Int {
-    val index = indexOfFirstLiteralInstructionReversed(literal)
-    if (index < 0) throw PatchException("Could not find float literal: $literal")
-    return index
-}
-
-/**
- * Find the index of the last literal instruction with the given double value.
- *
- * @return the last literal instruction with the value, or -1 if not found.
- * @see indexOfFirstLiteralInstructionOrThrow
- */
-fun Method.indexOfFirstLiteralInstructionReversed(literal: Double) =
-    indexOfFirstLiteralInstructionReversed(literal.toRawBits())
-
-/**
- * Find the index of the last wide literal instruction with the given double value,
- * or throw an exception if not found.
- *
- * @return the last literal instruction with the value, or throws [PatchException] if not found.
- */
-fun Method.indexOfFirstLiteralInstructionReversedOrThrow(literal: Double): Int {
-    val index = indexOfFirstLiteralInstructionReversed(literal)
-    if (index < 0) throw PatchException("Could not find double literal: $literal")
-    return index
-}
-
-/**
  * Check if the method contains a literal with the given long value.
  *
  * @return if the method contains a literal with the given value.
  */
 fun Method.containsLiteralInstruction(literal: Long) = indexOfFirstLiteralInstruction(literal) >= 0
-
-/**
- * Check if the method contains a literal with the given float value.
- *
- * @return if the method contains a literal with the given value.
- */
-fun Method.containsLiteralInstruction(literal: Float) = indexOfFirstLiteralInstruction(literal) >= 0
-
-/**
- * Check if the method contains a literal with the given double value.
- *
- * @return if the method contains a literal with the given value.
- */
-fun Method.containsLiteralInstruction(literal: Double) = indexOfFirstLiteralInstruction(literal) >= 0
 
 /**
  * Traverse the class hierarchy starting from the given root class.
@@ -1206,7 +1073,7 @@ fun addStaticFieldToExtension(
                 ).toMutable()
             )
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     sget-object v0, $objectCall

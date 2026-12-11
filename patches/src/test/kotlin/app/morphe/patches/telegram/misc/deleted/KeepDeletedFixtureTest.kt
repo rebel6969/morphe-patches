@@ -12,6 +12,7 @@ import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patches.telegram.misc.apps.SECRET_HELPER
 import app.morphe.patches.telegram.misc.extension.PatchLogCapture
 import app.morphe.patches.telegram.misc.extension.SETTINGS_STATUS
 import app.morphe.patches.telegram.misc.extension.localRegisterCount
@@ -50,6 +51,8 @@ import app.morphe.util.names.origType
 import app.morphe.util.names.tgMutableClassDefBy
 
 private const val OBJECT = "Ljava/lang/Object;"
+/** The sparse array's put: (Object, long) on 13.3, androidx's own (long, Object) on 13.4. */
+private val CLEANUP_PUTS = listOf(listOf(OBJECT, "J"), listOf("J", OBJECT))
 private const val MESSAGES_STORAGE = "Lorg/telegram/messenger/MessagesStorage;"
 
 /** The update loop, the push deletion, the bubble's time measuring and the runtime. */
@@ -212,6 +215,11 @@ class KeepDeletedFixtureTest {
             assertEquals("$name: the timed media switch shows", 1L, (timed.first() as WideLiteralInstruction).wideLiteral)
             val secretTimed = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "keepSecretTimed" }.controlBody()
             assertEquals("$name: the secret chat timer switch shows", 1L, (secretTimed.first() as WideLiteralInstruction).wideLiteral)
+            // So does its line about the other person's deletes, handed over where they're carried out (#120).
+            val secretDeletes = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "keepSecretDeletes" }.controlBody()
+            assertEquals("$name: the secret chat deletes line shows", 1L, (secretDeletes.first() as WideLiteralInstruction).wideLiteral)
+            val pending = context.tgMutableClassDefBy(SECRET_HELPER).methods.single { it.origName == "processPendingEncMessages" }.controlBody()
+            assertEquals("$name: the waiting deletes go over first", listOf(SECRET_PENDING, SECRET_DELETES), pending.take(2).map { it.controlRef() })
             // A group or channel that removes you stays, and so does its chat list row (#71).
             val removed = context.tgMutableClassDefBy(SETTINGS_STATUS).methods.single { it.origName == "keepRemovedChats" }.controlBody()
             assertEquals("$name: the removed chats switch shows", 1L, (removed.first() as WideLiteralInstruction).wideLiteral)
@@ -337,11 +345,11 @@ class KeepDeletedFixtureTest {
                 cleanup.accessFlags = cleanup.accessFlags or AccessFlags.STATIC.value
             },
             "no put" to { context, sparse ->
-                context.tgMutableClassDefBy(sparse).methods.removeAll { it.parameterTypes.map(CharSequence::toString) == listOf(OBJECT, "J") && it.origReturnType == "V" }
+                context.tgMutableClassDefBy(sparse).methods.removeAll { it.parameterTypes.map(CharSequence::toString) in CLEANUP_PUTS && it.origReturnType == "V" }
             },
             "two puts" to { context, sparse ->
                 val owner = context.tgMutableClassDefBy(sparse)
-                val put = owner.methods.single { it.parameterTypes.map(CharSequence::toString) == listOf(OBJECT, "J") && it.origReturnType == "V" }
+                val put = owner.methods.single { it.parameterTypes.map(CharSequence::toString) in CLEANUP_PUTS && it.origReturnType == "V" }
                 owner.methods.add(ImmutableMethod(sparse, "putAgain", put.parameters, put.returnType, put.accessFlags, put.annotations,
                     put.hiddenApiRestrictions, put.implementation).toMutable())
             },
@@ -350,7 +358,7 @@ class KeepDeletedFixtureTest {
             },
             "update loop uses another put" to { context, sparse ->
                 val owner = context.tgMutableClassDefBy(sparse)
-                val put = owner.methods.single { it.parameterTypes.map(CharSequence::toString) == listOf(OBJECT, "J") && it.origReturnType == "V" }
+                val put = owner.methods.single { it.parameterTypes.map(CharSequence::toString) in CLEANUP_PUTS && it.origReturnType == "V" }
                 owner.methods.remove(put)
                 owner.methods.add(ImmutableMethod(sparse, "renamedPut", put.parameters, put.returnType, put.accessFlags, put.annotations,
                     put.hiddenApiRestrictions, put.implementation).toMutable())
@@ -462,9 +470,11 @@ class KeepDeletedFixtureTest {
             } || it.controlString() == TIMED_EMPTY_QUERY }
         }.filter { it.origType !in telegram.keys && it.origType !in sparse.keys && it.origType != TIMED_DIALOG_OBJECT }
             .distinctBy { it.type }.filter { host -> runnables.none { it.type == host.type } }.map(ImmutableClassDef::of)
-        // And what Keep chats you're removed from reads (#71).
+        // And what Keep chats you're removed from reads (#71), and where a secret chat's deletes wait (#120).
+        val secret = FixtureDex.classes(build, setOf(SECRET_HELPER))
+        assertEquals("${build.name}: SecretChatHelper", setOf(SECRET_HELPER), secret.keys)
         return PatchContexts.of((ExtensionDex.classes() + telegram.values + sparse.values + dialog.values + hosts + runnables +
-            removedHosts(build)).distinctBy { it.type })
+            removedHosts(build) + secret.values).distinctBy { it.type })
     }
 
     /** 13.2: what replaceMessageIfExists queues, and what that posts to the UI thread, where the event went. */

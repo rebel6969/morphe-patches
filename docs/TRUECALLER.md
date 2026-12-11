@@ -1,10 +1,10 @@
 # Truecaller
 
-Target: **26.48.6 (2648006), arm64-v8a, Android 10+, 480–640dpi**, original APKMirror 1arch2dpi1feat APKM supplied by the owner. Original package `com.truecaller`, names, icons and SMS components are preserved.
+Target: **26.49.9 (2649009), arm64-v8a, Android 10+, 480–640dpi**, original APKMirror 1arch2dpi1feat APKM supplied by the owner. Original package `com.truecaller`, names, icons and SMS components are preserved.
 
-The bundle offers 40 canonical choices, with 35 selected by default. All 67 entries from six indexed providers have an explicit deduplication outcome in [the coverage ledger](truecaller-provider-coverage.json). Two older Oyasumi contact/history patches cannot be applied to this version: their original accessor and worker contracts have changed. They are recorded as unavailable, not presented as working patches. Two distinct features nested in Loki's premium patch are exposed separately: private number searches and hiding after-call screens for every call type.
+The bundle offers 40 canonical choices, with 35 selected by default. All 69 entries from seven indexed providers (including `binarymend/morphe-patches`) have an explicit deduplication outcome in [the coverage ledger](truecaller-provider-coverage.json). Two older Oyasumi contact/history patches cannot be applied to this version: their original accessor and worker contracts have changed. They are recorded as unavailable, not presented as working patches. Two distinct features nested in Loki's premium patch are exposed separately: private number searches and hiding after-call screens for every call type.
 
-Use the defaults after updating the Rebel6969 source. Enable only this provider for Truecaller to avoid applying duplicated providers together. Original runtime switch defaults are retained; selecting a patch makes its switch available without forcing every preference on.
+Use the defaults after updating the Rebel6969 source in Morphe Manager **2.11.0 or newer** (Patcher 2.9.0). Enable only this provider for Truecaller to avoid applying duplicated providers together. Original runtime switch defaults are retained; selecting a patch makes its switch available without forcing every preference on.
 
 Five choices remain opt-in: GmsCore support (requires MicroG RE), Hide Messages tab, Disable auto-launch, Disable nags, and Restore classic call log. Messages and permission/default-app onboarding remain available under the defaults. GmsCore support and signature spoofing do not bypass phone-verification attestation or create server entitlements.
 

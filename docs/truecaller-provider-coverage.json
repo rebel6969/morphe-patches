@@ -1,12 +1,12 @@
 {
   "target": {
     "package": "com.truecaller",
-    "version": "26.48.6",
-    "version_code": 2648006,
-    "input_sha256": "1b2dedb89bce9dbe654637163c613818342a6de47d4c60dc1c3a9ac08b99e7ff"
+    "version": "26.49.9",
+    "version_code": 2649009,
+    "input_sha256": "3aacb8b067bec16310d11a18570833544155afd4bb004e0713d25194af879758"
   },
-  "indexed_source_entries": 67,
-  "indexed_providers": 6,
+  "indexed_source_entries": 69,
+  "indexed_providers": 7,
   "canonical_choices": 40,
   "default_choices": 35,
   "selection_exclusions": {
@@ -80,13 +80,13 @@
       "repository": "dunecache/oyasumi-patches",
       "source_patch": "Return an empty contact list",
       "status": "unavailable_on_latest",
-      "reason": "Source is pinned to26.31.6. Latest26.48.6 lacks the contact accessor string/type anchors; CallHistoryFullSyncWorker has a different continuation signature/body without the workerClass/hasMatchingEntries anchors. Copying the old return instructions or merely changing compatibility would be incorrect."
+      "reason": "Source is pinned to 26.31.6. Latest 26.49.9 lacks the contact accessor string/type anchors; CallHistoryFullSyncWorker has a different continuation signature/body without the workerClass/hasMatchingEntries anchors. Copying the old return instructions or merely changing compatibility would be incorrect."
     },
     {
       "repository": "dunecache/oyasumi-patches",
       "source_patch": "Stop call history sync",
       "status": "unavailable_on_latest",
-      "reason": "Source is pinned to26.31.6. Latest26.48.6 lacks the contact accessor string/type anchors; CallHistoryFullSyncWorker has a different continuation signature/body without the workerClass/hasMatchingEntries anchors. Copying the old return instructions or merely changing compatibility would be incorrect."
+      "reason": "Source is pinned to 26.31.6. Latest 26.49.9 lacks the contact accessor string/type anchors; CallHistoryFullSyncWorker has a different continuation signature/body without the workerClass/hasMatchingEntries anchors. Copying the old return instructions or merely changing compatibility would be incorrect."
     },
     {
       "repository": "heval99/Heval-Morphe-Patches",
@@ -560,17 +560,34 @@
       "canonical_patches": [
         "Hide Premium tab"
       ]
+    },
+    {
+      "repository": "binarymend/morphe-patches",
+      "source_patch": "Disable Telemetry",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable telemetry"
+      ]
+    },
+    {
+      "repository": "binarymend/morphe-patches",
+      "source_patch": "Remove Ads",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable ads"
+      ]
     }
   ],
   "source_pins": {
     "truecaller--demoniak": "cbb9fb6a4727057ed25ecf01f66fb1eca4694600",
     "truecaller--bufferk": "709f65090b35ed3f2b0c89ac071ddc72ade64eed",
     "truecaller--chirag": "7552f294f2da498eaa671f91787e15ebfa5982df",
-    "truecaller--loki": "dcaeb63c43861aab8e7bbe500e72426728dbc721",
+    "truecaller--loki": "1499deadeebb8d4c45a4e6f74f5fc5e8915e0921",
     "truecaller--dunecache": "cf6e7dc3668226193f2fad7700622dc0e0c67eaa",
-    "truecaller--heval99": "a15ce1783a49be96bc8747df307fc08bca12fb88",
+    "truecaller--heval99": "5b5c0b38fc00cba06995c793afa73ae39898cad5",
     "truecaller--raybourn": "0ab99600dfc95de4042c76cdafb629b872320625",
-    "Paresh-Maheshwari/paresh-patches_cached_source": "b6cbfa41e5772285d9d9d42692f44fc44ae4fce3"
+    "Paresh-Maheshwari/paresh-patches_cached_source": "b6cbfa41e5772285d9d9d42692f44fc44ae4fce3",
+    "truecaller--binarymend": "9f3d71efccff6704a0a800cc38c494ef27ff32b2"
   },
   "additional_review": {
     "chirag127/morphe-patches": "Working Truecaller hooks mirror the same older seven/ten source families; region and watermark-style placeholders with empty execute blocks are not working features and are excluded. Fail-soft try/catch patches cannot establish compatibility.",

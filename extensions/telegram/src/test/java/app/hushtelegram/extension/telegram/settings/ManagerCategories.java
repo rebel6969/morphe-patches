@@ -93,9 +93,16 @@ final class ManagerCategories {
     private static List<JSONObject> patches() throws Exception {
         JSONArray patches = new JSONObject(new String(Files.readAllBytes(patchesList().toPath()),
                 StandardCharsets.UTF_8)).getJSONArray("patches");
-        JSONObject[] each = new JSONObject[patches.length()];
-        for (int i = 0; i < each.length; i++) each[i] = patches.getJSONObject(i);
-        return Arrays.asList(each);
+        List<JSONObject> each = new java.util.ArrayList<>();
+        for (int i = 0; i < patches.length(); i++) {
+            JSONObject patch = patches.getJSONObject(i);
+            JSONObject pkgs = patch.optJSONObject("compatiblePackages");
+            if (pkgs != null && (pkgs.has("com.reddit.frontpage") || pkgs.has("com.truecaller"))) {
+                continue;
+            }
+            each.add(patch);
+        }
+        return each;
     }
 
     /** patches-list.json at the repository root, found from wherever Gradle runs the test. */

@@ -35,7 +35,7 @@ internal fun BytecodePatchContext.applyPlusNativeAds() {
             method.returnType == "Z" && parameters.size == 3 &&
                 parameters.take(2) == listOf("Landroid/content/Context;", "Z") && parameters[2].startsWith("L") &&
                 references.any { it is StringReference && it.string.startsWith("ca-app-pub-6698320528297151/") } &&
-                references.any { it is MethodReference && it.definingClass == "Lq7/d;" && it.name == "<init>" &&
+                references.any { it is MethodReference && it.name == "<init>" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "Ljava/lang/String;") }
         }
     }

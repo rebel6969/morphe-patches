@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/MorpheApp/morphe-patches/blob/6cad6cf73467cf2985881e00644330fd1bffac4a/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/preference/PreferenceCategory.kt
+ * Adapted from https://github.com/MorpheApp/morphe-patches/blob/711bb376f670d2a8f460582ef2449fbb45eafc81/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/preference/PreferenceCategory.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -26,7 +26,7 @@ open class PreferenceCategory(
     iconBold: String? = null,
     layout: String? = null,
     sorting: Sorting = Sorting.BY_TITLE,
-    tag: String = "PreferenceCategory",
+    tag: String = "app.morphe.extension.shared.settings.preference.TitledPreferenceCategory",
     val preferences: Set<BasePreference>
 ) : BasePreference(sorting.appendSortType(key), titleKey, null, icon, iconBold, layout, tag) {
 

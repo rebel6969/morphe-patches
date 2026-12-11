@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/a5c4d573cdeb5c1e05fba64f7b072e06249b6055/patches/src/main/kotlin/app/userinsights/patches/reddit/EmbeddedPillsPatch.kt
+ * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/3219863dceee8df94f9480fa726000ca2480ca00/patches/src/main/kotlin/app/userinsights/patches/reddit/EmbeddedPillsPatch.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -49,11 +49,11 @@ val userInsightsEmbeddedPillsPatch = patch(
 
     execute {
         val logger = Logger.getLogger("UserInsights")
-        val matches = CommentAuthorFingerprint.matchAll()
-        if (matches.isEmpty()) throw app.morphe.patcher.patch.PatchException("No comment author layouts")
-        var textBridgeTarget: String? = null
-        matches.forEach { match ->
-        val method = match.method
+        val method = CommentAuthorFingerprint.methodOrNull
+        if (method == null) {
+            logger.warning("Comment author composable not found: pills stay floating.")
+            return@execute
+        }
         val instructions = method.implementation!!.instructions.toList()
 
         fun isString(instruction: Instruction, value: String) =
@@ -74,14 +74,9 @@ val userInsightsEmbeddedPillsPatch = patch(
         }
         if (authorTagIndex < 0 || textIndex == null) {
             logger.warning("Name Text call not found: pills stay floating.")
-            return@forEach
+            return@execute
         }
         val textReference = methodReference(instructions[textIndex])!!
-        val target = textReference.toString()
-        if (textBridgeTarget != null && textBridgeTarget != target) {
-            throw app.morphe.patcher.patch.PatchException("Comment layouts need different Text bridges")
-        }
-        textBridgeTarget = target
         val textParameters = textReference.parameterTypes.map { it.toString() }
         // (text, modifier, color, ..., style, composer, changed, changed1, defaults)
         val composerParameter = textParameters.size - 4
@@ -89,7 +84,7 @@ val userInsightsEmbeddedPillsPatch = patch(
         val composerType = textParameters[composerParameter]
         if (textParameters[1].startsWith("L").not() || textParameters[2] != "J") {
             logger.warning("Unexpected Text signature $textReference: pills stay floating.")
-            return@forEach
+            return@execute
         }
         val offsets = textParameters.runningFold(0) { offset, type -> offset + if (type == "J" || type == "D") 2 else 1 }
         val textCall = method.getInstruction<RegisterRangeInstruction>(textIndex)
@@ -107,7 +102,7 @@ val userInsightsEmbeddedPillsPatch = patch(
         }
         if (roleIndex == null) {
             logger.warning("Role badge call not found: pills stay floating.")
-            return@forEach
+            return@execute
         }
         val roleReference = methodReference(instructions[roleIndex])!!
         val roleParameters = roleReference.parameterTypes.map { it.toString() }
@@ -120,7 +115,7 @@ val userInsightsEmbeddedPillsPatch = patch(
         }
         if (composerRegister == null) {
             logger.warning("Composer register not found: pills stay floating.")
-            return@forEach
+            return@execute
         }
 
         // One line, no wrapping, "..." when too long: (overflow, softWrap, maxLines) follow the first
@@ -224,6 +219,5 @@ val userInsightsEmbeddedPillsPatch = patch(
                 invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EMBED_CLASS->setModifier(Ljava/lang/Object;)V
             """
         )
-        }
     }
 }

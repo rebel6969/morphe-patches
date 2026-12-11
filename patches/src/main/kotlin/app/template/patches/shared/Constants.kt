@@ -16,6 +16,6 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x0087FF,
         signatures = setOf("7712b5f255f2c85b8b164519116ac4381bb9a3582dcdd2b73ac06ee7464913ae"), // CN=truecaller
-        targets = listOf(AppTarget(version = "26.48.6", versionCode = 2648006))
+        targets = listOf(AppTarget(version = "26.49.9", versionCode = 2649009, minSdk = 29))
     )
 }

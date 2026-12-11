@@ -41,7 +41,7 @@
 -dontwarn javax.lang.model.element.Modifier
 
 # Community extensions are reached by injected bytecode, not the build-time manifest.
--keep class app.bin0culars.extension.** { *; }
+-keep class app.rebel6969.redditpatch.extension.** { *; }
 -keep class io.github.bryceaspringfield.morphe.extension.** { *; }
 -keep class app.userinsights.extension.** { *; }
 -keep class app.rebel6969.proteus.extension.** { *; }

@@ -34,8 +34,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
-// The progress above which a swipe button starts its looping vibration (0.1f).
-private val VIBRATION_THRESHOLD_BITS = 0.1f.toRawBits()
+// The progress above which a swipe button starts its looping vibration (0.1f, IEEE 754 bits 0x3dcccccd).
+private const val VIBRATION_THRESHOLD_BITS = 0x3dcccccd
 
 private val BLOCK_ENDS = setOf(
     Opcode.RETURN_VOID, Opcode.RETURN, Opcode.RETURN_WIDE, Opcode.RETURN_OBJECT, Opcode.THROW,

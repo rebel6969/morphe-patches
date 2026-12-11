@@ -8,6 +8,7 @@ import app.morphe.ExtensionDex
 import app.morphe.FixtureDex
 import app.morphe.Fixtures
 import app.morphe.PatchContexts
+import app.morphe.util.names.inTelegramPackage
 import app.morphe.util.names.loadsInt
 import app.morphe.util.names.origRef
 import app.morphe.util.names.addInstruction
@@ -123,10 +124,24 @@ class LocalControlsFixtureTest {
                 context.resolveForwardDates().first!!.methods +
                 // And Rename on this phone's, which LocalNamesFixtureTest holds to the stock code.
                 context.resolveLocalNames().first!!.methods
+            // The long press on the profile's name goes in as the profile's view returns.
+            val (press, pressMissing) = context.resolveProfileNamePress(plan)
+            assertNull("${build.name}: $pressMissing", pressMissing)
+            val view = ImmutableMethod.of(press!!.method)
             val stock = ImmutableMethod.of(plan.method)
-            val untouched = hostState(build, context, hooked)
+            val untouched = hostState(build, context, hooked + press.method)
             assertEquals(emptyList<String>(), PatchLogCapture.warnings { showLocalIdsPatch.execute(context) })
             assertStock(build.name, stock, plan.method, plan.index, 5)
+            assertStockAt("${build.name} profile view", view, press.method, mapOf(press.index to 5))
+            val named = press.method.controlBody()
+            val bind = named.indices.single { named[it].controlRef() == PROFILE_NAME_BIND }
+            val pressed = named.subList(bind - 4, bind + 1)
+            assertEquals(listOf(Opcode.MOVE_OBJECT_FROM16, Opcode.IGET_WIDE, Opcode.IGET_WIDE, Opcode.IGET_OBJECT, Opcode.INVOKE_STATIC_RANGE), pressed.map { it.opcode })
+            assertEquals(listOf(plan.user.toString(), plan.chat.toString(), press.name.toString()), pressed.subList(1, 4).map { it.controlRef() })
+            assertEquals("${build.name}: the profile itself, then its name, user and chat", listOf(listOf(press.first, press.method.implementation!!.registerCount - 2),
+                listOf(press.first + 1, press.first), listOf(press.first + 3, press.first), listOf(press.first, press.first), (press.first..press.first + 4).toList()),
+                pressed.map { it.namedRegisters() })
+            assertEquals("${build.name}: the view still returns right after", Opcode.RETURN_OBJECT, named.drop(bind + 1).first { it.opcode != Opcode.NOP }.opcode)
             val inserted = plan.method.controlBody().subList(plan.index, plan.index + 5)
             assertEquals(listOf(Opcode.MOVE_OBJECT_FROM16, Opcode.IGET_WIDE, Opcode.IGET_WIDE, Opcode.IGET_OBJECT, Opcode.INVOKE_STATIC_RANGE), inserted.map { it.opcode })
             assertEquals(listOf(plan.user.toString(), plan.chat.toString(), plan.menu.toString()), inserted.subList(1, 4).map { it.controlRef() })
@@ -143,7 +158,7 @@ class LocalControlsFixtureTest {
             assertEquals(plan.dismiss.toString(), dismiss[1].controlRef())
             assertFalse((inserted + add + dismiss).any { it.controlRef()?.contains("access_hash") == true || it.call()?.origName == "sendRequest" })
             assertEquals("${build.name}: local row leaves all server, opening and stock menu methods intact", untouched,
-                hostState(build, context, hooked))
+                hostState(build, context, hooked + press.method))
             assertEquals("$SPECIAL_CONTACTS->user(Ljava/lang/Object;Ljava/lang/Object;I)V", special.putUser.controlBody().first().controlRef())
             assertEquals("$SPECIAL_CONTACTS->updates(Ljava/lang/Object;Ljava/lang/Object;)V", special.updates.controlBody().first().controlRef())
             // The registration month asks the selected account's cache for a person, and a bot answers no.
@@ -154,7 +169,7 @@ class LocalControlsFixtureTest {
             assertEquals("$DC_ACCOUNTS->selectedAccount:I", person[0].controlRef())
             assertEquals("$DC_PEERS->getUser(Ljava/lang/Long;)$DC_USER", person[5].controlRef())
             assertEquals("$DC_USER->bot:Z", person[8].controlRef())
-            flags(context, ID_FLAGS + "specialContacts" + "localNames", true)
+            flags(context, ID_FLAGS + "specialContacts" + "localNames" + "profileNamePress", true)
             flags(context, PASTE_FLAGS + REACTION_FLAGS, false)
         }
     }
@@ -173,6 +188,57 @@ class LocalControlsFixtureTest {
         }
     }
 
+    @Test fun `the administrators list asks Telegram for a chat's admins through stubs every build verifies`() {
+        for (build in Fixtures.declaredBuilds()) {
+            val context = context(build)
+            assertEquals(build.name, emptyList<String>(), PatchLogCapture.warnings { showLocalIdsPatch.execute(context) })
+            val stubs = context.tgMutableClassDefBy(ADMIN_LIST).methods.associateBy { it.origName }
+            // channels.getParticipants for the chat's input channel, with the admins filter, from the first, 200 at most.
+            val request = stubs.getValue("request").controlBody()
+            assertEquals(build.name, listOf(Opcode.INVOKE_STATIC, Opcode.MOVE_RESULT_OBJECT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_OBJECT,
+                Opcode.NEW_INSTANCE, Opcode.INVOKE_DIRECT, Opcode.IPUT_OBJECT, Opcode.NEW_INSTANCE, Opcode.INVOKE_DIRECT, Opcode.IPUT_OBJECT,
+                Opcode.CONST_4, Opcode.IPUT, Opcode.CONST_16, Opcode.IPUT, Opcode.RETURN_OBJECT), request.map { it.opcode })
+            assertEquals("Lorg/telegram/messenger/MessagesController;->getInputChannel(J)$AL_INPUT_CHANNEL", request[2].controlRef())
+            assertEquals(AL_REQUEST, request[4].controlRef())
+            assertEquals("$AL_REQUEST->channel:$AL_INPUT_CHANNEL", request[6].controlRef())
+            assertEquals(AL_ADMINS, request[7].controlRef())
+            assertEquals("$AL_REQUEST->filter:$AL_FILTER", request[9].controlRef())
+            assertEquals("$AL_REQUEST->offset:I", request[11].controlRef())
+            assertEquals(200L, (request[12] as WideLiteralInstruction).wideLiteral)
+            assertEquals("$AL_REQUEST->limit:I", request[13].controlRef())
+            // Sent the way Delete account sends its request, with Telegram's own callback type.
+            val send = stubs.getValue("sendRequest").controlBody()
+            assertEquals("Lorg/telegram/tgnet/ConnectionsManager;->sendRequest(Lorg/telegram/tgnet/TLObject;${AL_CALLBACK}I)I",
+                send.single { it.opcode == Opcode.INVOKE_VIRTUAL }.controlRef())
+            assertEquals(AL_CALLBACK, stubs.getValue("requestDelegate").controlBody().first().controlRef())
+            assertEquals("$AL_ERROR->text:Ljava/lang/String;", stubs.getValue("errorText").controlBody()[1].controlRef())
+            // Reading the chat, its details and a user asks Telegram for nothing.
+            for (read in listOf("chat", "chatFull", "user")) {
+                val body = stubs.getValue(read).controlBody()
+                assertTrue("${build.name} $read", body.any { it.call()?.origName == read.replaceFirstChar(Char::uppercaseChar).let { name -> "get$name" } })
+                assertTrue("${build.name} $read", body.none { it.call()?.origName == "sendRequest" })
+            }
+            flags(context, ID_FLAGS, true)
+        }
+    }
+
+    @Test fun `profile IDs go in without the administrators list when the participants request has no filter`() {
+        for (build in Fixtures.declaredBuilds()) {
+            val context = context(build)
+            context.tgMutableClassDefBy(AL_REQUEST).fields.removeAll { it.origName == "filter" }
+            val warnings = PatchLogCapture.warnings { showLocalIdsPatch.execute(context) }
+            assertEquals("${build.name}: $warnings", 1, warnings.size)
+            assertTrue("${build.name}: $warnings", "without the administrators list" in warnings.single())
+            val stubs = context.tgMutableClassDefBy(ADMIN_LIST).methods.associateBy { it.origName }
+            for (stub in listOf("chat", "chatFull", "user", "request", "requestDelegate", "errorText")) {
+                assertEquals("${build.name} $stub keeps answering null", listOf(Opcode.CONST_4, Opcode.RETURN_OBJECT),
+                    stubs.getValue(stub).controlBody().map { it.opcode })
+            }
+            flags(context, ID_FLAGS - "adminList", true)
+            flags(context, listOf("adminList"), false)
+        }
+    }
+
     @Test fun `profile IDs go in without Special contacts when its hooks have nowhere to go`() {
         for (build in Fixtures.declaredBuilds()) {
             val context = context(build)
@@ -187,6 +253,25 @@ class LocalControlsFixtureTest {
             assertEquals("${build.name}: putUser keeps its stock code", stock, putUser.controlBody().map { it.operand() })
             flags(context, ID_FLAGS, true)
             flags(context, listOf("specialContacts", "localNames"), false)
+        }
+    }
+
+    @Test fun `profile IDs go in without the name's long press when the profile's name no longer scrolls`() {
+        for (build in Fixtures.declaredBuilds()) {
+            val context = context(build)
+            val create = context.tgMutableClassDefBy(PROFILE).methods.single { it.origName == "createView" }
+            val body = create.controlBody()
+            val scroll = body.indices.single { body[it].call()?.origName == "setScrollNonFitText" }
+            create.replaceInstruction(scroll, "nop")
+            val stock = ImmutableMethod.of(create)
+            val (press, missing) = context.resolveProfileNamePress(context.resolveLocalIds())
+            assertNull("${build.name}: $missing", press)
+            val warnings = PatchLogCapture.warnings { showLocalIdsPatch.execute(context) }
+            assertEquals("${build.name}: $warnings", 1, warnings.size)
+            assertTrue(warnings.single(), "goes on without copying a profile's name with a long press" in warnings.single())
+            assertEquals("${build.name}: the profile's view keeps its code", stock.controlBody().map { it.operand() }, create.controlBody().map { it.operand() })
+            flags(context, ID_FLAGS + "specialContacts" + "localNames", true)
+            flags(context, listOf("profileNamePress"), false)
         }
     }
 
@@ -218,7 +303,7 @@ class LocalControlsFixtureTest {
             val stock = plan.methods.associate { key(it) to ImmutableMethod.of(it) }
             val sites = plan.methods.associate { key(it) to plan.sites(it) }
             val hooked = setOf(local, special.putUser, special.updates) + plan.methods + context.resolveForwardDates().first!!.methods +
-                context.resolveLocalNames().first!!.methods
+                context.resolveLocalNames().first!!.methods + context.resolveProfileNamePress(context.resolveLocalIds()).first!!.method
             val untouched = hostState(build, context, hooked)
             assertEquals(emptyList<String>(), PatchLogCapture.warnings { showLocalIdsPatch.execute(context) })
             val page = plan.binders.first()
@@ -246,7 +331,7 @@ class LocalControlsFixtureTest {
                         assertEquals(case, before[bound - 1].namedRegisters(), after[bound].namedRegisters())
                         assertEquals(case, JD_CELL_HOOK, after[bound + 1].controlRef())
                         val cast = (bound downTo 0).first { before[it].opcode == Opcode.CHECK_CAST &&
-                            (before[it] as ReferenceInstruction).reference.toString().startsWith("Lorg/telegram/ui/Cells/") }
+                            (before[it] as ReferenceInstruction).reference.toString().inTelegramPackage("Lorg/telegram/ui/Cells/") }
                         assertEquals(case, listOf(before[cast].namedRegisters().first()), after[bound + 1].namedRegisters())
                         assertTrue(case, plan.cells.any { it.definingClass == (before[cast] as ReferenceInstruction).reference.toString() })
                     }
@@ -318,7 +403,7 @@ class LocalControlsFixtureTest {
                 Opcode.CONST_4, Opcode.RETURN_OBJECT), inner.map { it.opcode })
             assertEquals("$JD_WRAPPED_PARTICIPANT->channelParticipant:$JD_CHANNEL_PARTICIPANT", inner[3].controlRef())
             assertEquals("${build.name}: every other list, row and host method keeps its code", untouched, hostState(build, context, hooked))
-            flags(context, ID_FLAGS + "specialContacts" + "localNames", true)
+            flags(context, ID_FLAGS + "specialContacts" + "localNames" + "profileNamePress", true)
         }
     }
 
@@ -357,7 +442,7 @@ class LocalControlsFixtureTest {
             assertEquals("${build.name} $name: the stub keeps answering 0", listOf(Opcode.CONST_4, Opcode.RETURN), date.map { it.opcode })
             val inner = c.tgMutableClassDefBy(JOIN_DATES).methods.single { it.origName == "channelMember" }.controlBody()
             assertEquals("${build.name} $name: the stub keeps answering null", listOf(Opcode.CONST_4, Opcode.RETURN_OBJECT), inner.map { it.opcode })
-            flags(c, ID_FLAGS - "memberJoinDates" + "specialContacts" + "localNames", true)
+            flags(c, ID_FLAGS - "memberJoinDates" + "specialContacts" + "localNames" + "profileNamePress", true)
             flags(c, listOf("memberJoinDates"), false)
         }
     }
@@ -374,7 +459,8 @@ class LocalControlsFixtureTest {
             assertEquals("${build.name}: one class draws both", plan.line.definingClass, plan.compact.definingClass)
             val stock = plan.methods.associate { key(it) to ImmutableMethod.of(it) }
             val sites = plan.methods.associate { key(it) to plan.sites(it) }
-            val hooked = setOf(local, special.putUser, special.updates) + joinDates.methods + plan.methods + context.resolveLocalNames().first!!.methods
+            val hooked = setOf(local, special.putUser, special.updates) + joinDates.methods + plan.methods + context.resolveLocalNames().first!!.methods +
+                context.resolveProfileNamePress(context.resolveLocalIds()).first!!.method
             val untouched = hostState(build, context, hooked)
             assertEquals(emptyList<String>(), PatchLogCapture.warnings { showLocalIdsPatch.execute(context) })
 
@@ -434,7 +520,7 @@ class LocalControlsFixtureTest {
                 listOf(date[3], date[5], date[7]).map { it.controlRef() })
             assertFalse(date.any { it.call() != null })
             assertEquals("${build.name}: every other host method keeps its code", untouched, hostState(build, context, hooked))
-            flags(context, ID_FLAGS + "specialContacts" + "localNames", true)
+            flags(context, ID_FLAGS + "specialContacts" + "localNames" + "profileNamePress", true)
         }
     }
 
@@ -465,7 +551,7 @@ class LocalControlsFixtureTest {
             assertEquals("${build.name} $name: both sites keep their code", stock, plan.methods.associate { key(it) to it.state() })
             val date = c.tgMutableClassDefBy(FORWARD_DATES).methods.single { it.origName == "sentAt" }.controlBody()
             assertEquals("${build.name} $name: the stub keeps answering 0", listOf(Opcode.CONST_4, Opcode.RETURN), date.map { it.opcode })
-            flags(c, ID_FLAGS - "forwardDates" + "specialContacts" + "localNames", true)
+            flags(c, ID_FLAGS - "forwardDates" + "specialContacts" + "localNames" + "profileNamePress", true)
             flags(c, listOf("forwardDates"), false)
         }
     }
@@ -490,7 +576,7 @@ class LocalControlsFixtureTest {
             assertEquals(1, after.count { it.controlRef() == "$LOCAL_IDS->addToProfile(Landroid/view/View;JJ)V" })
             assertEquals("${build.name}: the stock visibility refresh still ends the builder", stock.takeLast(3).map { it.opcode },
                 after.takeLast(3).map { it.opcode })
-            flags(context, ID_FLAGS + "specialContacts" + "localNames" + "commerceProfileSendGram", true)
+            flags(context, ID_FLAGS + "specialContacts" + "localNames" + "commerceProfileSendGram" + "profileNamePress", true)
         }
     }
 
@@ -524,6 +610,8 @@ class LocalControlsFixtureTest {
             val mutations: List<Pair<String, (BytecodePatchContext, LocalIdsPlan) -> Unit>> = listOf(
                 "user argument renamed" to { c, _ -> val init = c.tgMutableClassDefBy(PROFILE).methods.single { it.origName == "onFragmentCreate" }; init.replaceInstruction(init.controlBody().indexOfFirst { it.controlString() == "user_id" }, "const-string v1, \"access_hash\"") },
                 "local ID read removed" to { c, _ -> val init = c.tgMutableClassDefBy(PROFILE).methods.single { it.origName == "onFragmentCreate" }; init.replaceInstruction(init.controlBody().indexOfFirst { it.call()?.origName == "getLong" }, "nop") },
+                // 13.4.6's Play build reads the arguments through an entry copy of this; the others through this.
+                "overwritten ID receiver" to { c, _ -> val init = c.tgMutableClassDefBy(PROFILE).methods.single { it.origName == "onFragmentCreate" }; val body = init.controlBody(); val read = body.indexOfFirst { it.controlString() == "user_id" } - 1; init.addInstruction(read, "const/16 v${body[read].namedRegisters()[1]}, 0x0") },
                 "static user ID field" to { c, p -> val f = c.tgMutableClassDefBy(PROFILE).fields.single { it.origName == p.user.origName }; f.accessFlags = f.accessFlags or AccessFlags.STATIC.value },
                 "static menu field" to { c, p -> val f = c.tgMutableClassDefBy(PROFILE).fields.single { it.origName == p.menu.origName }; f.accessFlags = f.accessFlags or AccessFlags.STATIC.value },
                 // The menu store right after the maker's result (13.2 makes the item through a menu helper).
@@ -640,7 +728,8 @@ class LocalControlsFixtureTest {
         // The menu is identified by its overflow icon/store, rather than any obfuscated name.
         val create = profile.methods.single { it.origName == "createView" }.controlBody()
         val icon = create.indexOfFirst { it.controlRef() == OVERFLOW_ICON }
-        val boundMenu = if (icon >= 0) create[icon + 5].controlField()!!.type else {
+        // The store sits five after the icon in 13.1 and four in 13.4.
+        val boundMenu = if (icon >= 0) (icon + 4..icon + 5).first { create[it].opcode == Opcode.IPUT_OBJECT }.let { create[it].controlField()!!.type } else {
             // 13.2 adds the overflow item through a helper of the menu that loads the icon itself.
             val calls = create.indices.filter { at -> create[at].opcode == Opcode.INVOKE_VIRTUAL &&
                 create[at].call()?.parameterTypes?.isEmpty() == true && create.getOrNull(at + 2)?.opcode == Opcode.IPUT_OBJECT }
@@ -654,7 +743,8 @@ class LocalControlsFixtureTest {
         // Use normal paste also reads the entities method Mention by ID hooks. LocaleController holds the
         // getString(int) wrapper whose forwarded call 13.2 inlined into the profile's Send Gram title.
         result.putAll(FixtureDex.classes(build, setOf(boundMenu, "Lorg/telegram/messenger/R\$drawable;", "Lorg/telegram/messenger/MediaDataController;",
-            "Lorg/telegram/messenger/LocaleController;", LN_STORAGE, LN_CONTACTS, "Lorg/telegram/tgnet/ConnectionsManager;") + PROFILE_DC_TYPES + JD_TYPES + setOf(FD_MESSAGE, FD_TL_MESSAGE, FD_FWD_HEADER)))
+            "Lorg/telegram/messenger/LocaleController;", LN_STORAGE, LN_CONTACTS, "Lorg/telegram/tgnet/ConnectionsManager;") + PROFILE_DC_TYPES + JD_TYPES + setOf(FD_MESSAGE, FD_TL_MESSAGE, FD_FWD_HEADER) +
+            ADMIN_LIST_TYPES))
         // Rename on this phone's mentions, with only the methods that make one: the rest of the chat
         // screen's classes would hand the other patches here places whose own classes this slice leaves out.
         for (host in mentionHosts(build)) result.putIfAbsent(host.type, ImmutableClassDef(host.type, host.accessFlags, host.superclass,
@@ -664,7 +754,7 @@ class LocalControlsFixtureTest {
         val menuLine = generateSequence(result.getValue(boundMenu)) { menu -> menu.superclass?.let { result[it] } }.toList()
         val rows = menuLine.flatMap { it.methods }.filter { it.controlShape(listOf("I", "I", "Ljava/lang/String;"), it.returnType) ||
             it.controlShape(listOf("I", "I", "Ljava/lang/CharSequence;"), it.returnType) }
-            .map { it.returnType }.filter { it.startsWith("Lorg/telegram/") }.toSet()
+            .map { it.returnType }.filter { it.inTelegramPackage("Lorg/telegram/") }.toSet()
         result.putAll(FixtureDex.classes(build, rows))
         loadAncestors(build, result)
         return result.values.map(ImmutableClassDef::of)
@@ -695,7 +785,7 @@ class LocalControlsFixtureTest {
 
     private fun loadAncestors(build: File, result: MutableMap<String, ClassDef>) {
         while (true) {
-            val ancestors = result.values.flatMap { listOfNotNull(it.superclass) + it.interfaces }.filter { it.startsWith("Lorg/telegram/") && it !in result }.toSet()
+            val ancestors = result.values.flatMap { listOfNotNull(it.superclass) + it.interfaces }.filter { it.inTelegramPackage("Lorg/telegram/") && it !in result }.toSet()
             if (ancestors.isEmpty()) break
             val found = FixtureDex.classes(build, ancestors)
             assertEquals("${build.name}: declared Telegram ancestor classes", ancestors, found.keys)
@@ -770,7 +860,7 @@ class LocalControlsFixtureTest {
     companion object {
         private val HOSTS = mutableMapOf<String, SoftReference<List<ClassDef>>>()
         private val PASTE_FLAGS = listOf("normalPaste", "composePlainPaste", "captionPlainPaste")
-        private val ID_FLAGS = listOf("showLocalIds", "profileLocalIds", "registrationDate", "memberJoinDates", "forwardDates")
+        private val ID_FLAGS = listOf("showLocalIds", "profileLocalIds", "registrationDate", "memberJoinDates", "forwardDates", "adminList")
         private val REACTION_FLAGS = listOf("disableDoubleTapReactions", "chatDoubleTapReaction", "previewDoubleTapReaction")
         private const val OVERFLOW_ICON = "Lorg/telegram/messenger/R\$drawable;->ic_ab_other:I"
         private const val COPY_ICON = "drawable/msg_copy"

@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Rules.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Rules.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -14,21 +14,9 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * A keyword list, one rule a line:
- * <ul>
- *     <li>{@code r/name}: posts in the community {@code name}.</li>
- *     <li>{@code u/name}: posts or comments by the account {@code name}.</li>
- *     <li>{@code flair:Text}: posts whose flair is {@code Text}; {@code !flair:Text}: posts without it.</li>
- *     <li>{@code "phrase"}: the phrase as whole words.</li>
- *     <li>Any other text: the text anywhere, case-insensitively.</li>
- * </ul>
- * Any rule may start with communities and a colon ({@code r/pics: cat} or {@code r/pics, r/aww: flair:Meme}),
- * which limits it to posts in those communities; a rule without one applies everywhere.
- */
 final class Rules {
 
-    enum Kind {COMMUNITY, AUTHOR, FLAIR, NOT_FLAIR, PHRASE, TEXT}
+    enum Kind {COMMUNITY, AUTHOR, FLAIR, NOT_FLAIR, MENTION, PHRASE, TEXT}
 
     static final class Rule {
         final Kind kind;
@@ -42,12 +30,9 @@ final class Rules {
             this.scope = scope;
             this.pattern = kind == Kind.PHRASE
                     ? Pattern.compile("(?<![\\p{L}\\p{N}_])" + Pattern.quote(value) + "(?![\\p{L}\\p{N}_])")
-                    : null;
+                    : kind == Kind.MENTION ? mentionPattern(value) : null;
         }
 
-        /**
-         * Whether the rule applies to an item of these communities and accounts (names without r/ or u/).
-         */
         boolean inScope(Collection<String> communities, Collection<String> accounts) {
             if (scope.isEmpty()) return true;
             for (String community : communities) {
@@ -61,7 +46,7 @@ final class Rules {
 
         boolean matchesText(String text) {
             if (text == null || text.isEmpty()) return false;
-            return kind == Kind.PHRASE ? pattern.matcher(text).find() : text.contains(value);
+            return pattern != null ? pattern.matcher(text).find() : text.contains(value);
         }
     }
 
@@ -76,12 +61,18 @@ final class Rules {
         }
     }
 
+    static Pattern mentionPattern(String value) {
+        String name = Pattern.quote(value.substring(2));
+        String prefix = value.startsWith("r/") ? "r/" : "(?:u|user)/";
+        return Pattern.compile("(?<![\\p{L}\\p{N}_])" + prefix + name + "(?![\\p{L}\\p{N}_])",
+                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    }
+
     private static Rule parse(String line) {
         if (line.isEmpty() || line.startsWith("#")) return null;
         String lower = line.toLowerCase(Locale.ROOT);
         Set<String> scope = new HashSet<>();
 
-        // Communities and accounts before a colon limit the rule to them.
         Prefix prefix = prefix(line);
         if (prefix != null) {
             scope = new HashSet<>(prefix.scopes);
@@ -90,6 +81,13 @@ final class Rules {
             if (lower.isEmpty()) return new Rule(Kind.COMMUNITY, "", scope);
         }
 
+        if (lower.startsWith("mention:")) {
+            String name = lower.substring(8).trim();
+            if (name.startsWith("/")) name = name.substring(1);
+            if (name.length() > 2 && (name.startsWith("r/") || name.startsWith("u/")) && !name.contains(" ")) {
+                return new Rule(Kind.MENTION, name.startsWith("r/") ? "r/" + community(name.substring(2)) : name, scope);
+            }
+        }
         if (lower.startsWith("!flair:") && lower.length() > 7) {
             return new Rule(Kind.NOT_FLAIR, flairKey(unquote(lower.substring(7))), scope);
         }
@@ -108,9 +106,6 @@ final class Rules {
         return new Rule(Kind.TEXT, lower, scope);
     }
 
-    /**
-     * The communities and accounts a rule line starts with ("r/pics, u/name: cat"), as scope keys.
-     */
     static final class Prefix {
         final List<String> scopes;
         final String rest;
@@ -136,9 +131,6 @@ final class Rules {
         return new Prefix(scopes, line.substring(colon + 1).trim());
     }
 
-    /**
-     * A community or account as a scope key: "r/name" or "u/name", lowercase.
-     */
     static String scopeKey(String name) {
         name = name.trim().toLowerCase(Locale.ROOT);
         if (name.startsWith("u/")) return "u/" + name.substring(2).trim();
@@ -148,10 +140,6 @@ final class Rules {
     private static final Pattern SHORTCODE = Pattern.compile(":[\\p{L}_][\\p{L}\\p{N}_+\\-]*:");
     private static final Pattern SPACES = Pattern.compile("\\s+");
 
-    /**
-     * A flair as stored and shown: lower case, in Unicode's compatibility form (NFKC), without emoji or :emoji:
-     * codes, with single spaces.
-     */
     static String flairKey(String text) {
         if (text == null) return "";
         String s = Normalizer.normalize(text, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
@@ -167,9 +155,6 @@ final class Rules {
         return SPACES.matcher(out).replaceAll(" ").trim();
     }
 
-    /**
-     * A flair's letters and digits alone, for matching: "Meme", "MEME :snoo:", and "[Meme]" all give "meme".
-     */
     static String flairMatchKey(String text) {
         String key = flairKey(text);
         StringBuilder out = new StringBuilder(key.length());
@@ -187,9 +172,6 @@ final class Rules {
         return text.trim();
     }
 
-    /**
-     * A community name as compared: lowercase, without the r/ prefix.
-     */
     static String community(String name) {
         name = name == null ? "" : name.trim().toLowerCase(Locale.ROOT);
         return name.startsWith("r/") ? name.substring(2) : name;

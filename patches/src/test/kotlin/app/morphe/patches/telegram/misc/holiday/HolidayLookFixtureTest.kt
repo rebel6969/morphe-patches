@@ -123,7 +123,16 @@ class HolidayLookFixtureTest {
             assertEquals("$name: same register", listOf(read.registerA), after[at + 2].namedRegisters())
             assertEquals("$name: Telegram skips the blur on it", Opcode.IF_EQZ, after[at + 3].opcode)
             assertEquals("$name: on that register", listOf(read.registerA), after[at + 3].namedRegisters())
-            assertKeepsStock("$name: top bar draw", stock, site.draw, listOf(0 until 1, at + 1 until at + 3))
+            // Just before the children draw, the see-through banner (#116), with the bar and the canvas their call passes.
+            val children = stock.instructions()[site.overAt]
+            val over = site.overAt + 3
+            assertEquals("$name: the see-through banner", "$CHAT_LIST_BANNER->over(Landroid/view/View;Landroid/graphics/Canvas;)V",
+                after[over].reference())
+            assertEquals("$name: it gets what the children's call gets", children.namedRegisters(), after[over].namedRegisters())
+            assertEquals("$name: then the children draw", operation(children), operation(after[over + 1]))
+            val skipTo = (after[at + 3] as BuilderOffsetInstruction).target.location.index
+            assertTrue("$name: the skip past the blur still reaches the see-through banner", skipTo <= over)
+            assertKeepsStock("$name: top bar draw", stock, site.draw, listOf(0 until 1, at + 1 until at + 3, over until over + 1))
 
             // The stubs read the chat list's own mark and the title's color.
             val banner = context.tgMutableClassDefBy(CHAT_LIST_BANNER)
@@ -159,6 +168,11 @@ class HolidayLookFixtureTest {
                 "something jumps to the blur check" to { context ->
                     val site = barDraw(context)
                     site.draw.addInstructionsWithLabels(0, "goto :check", ExternalLabel("check", site.draw.getInstruction(site.blurAt + 1)))
+                },
+                "the draw draws its children twice" to { context ->
+                    val site = barDraw(context)
+                    site.draw.addInstructions(site.overAt,
+                        "invoke-super/range {p0 .. p1}, Landroid/widget/FrameLayout;->dispatchDraw(Landroid/graphics/Canvas;)V")
                 },
             )
             val cases = changes.map { (case, change) -> case to contextFor(build).also(change) } +
@@ -570,7 +584,11 @@ class HolidayLookFixtureTest {
         // The banner reads the top bar's title color, so the title's class comes too.
         val titles = readers.flatMap { it.methods }.filter { it.name == "getTitleTextView" && it.parameterTypes.isEmpty() }
             .map { it.returnType }.toSet()
-        return (check + readers + FixtureDex.classes(build, loaders + titles).values).distinctBy { it.type }
+        // 13.4 types the title's right drawable as a Drawable subclass of its own, which the patch checks is one.
+        val drawables = readers.flatMap { it.methods }.filter { it.origName == "getTextStartX" }.flatMap { method ->
+            method.instructions().mapNotNull { ((it as? ReferenceInstruction)?.reference as? FieldReference)?.type } }
+            .filter { it.startsWith("L") && !it.startsWith("Landroid/") && !it.startsWith("Ljava/") }.toSet()
+        return (check + readers + FixtureDex.classes(build, loaders + titles + drawables).values).distinctBy { it.type }
     }
 
     private fun contextFor(build: java.io.File, runtime: Boolean = true, banner: Boolean = true): BytecodePatchContext {

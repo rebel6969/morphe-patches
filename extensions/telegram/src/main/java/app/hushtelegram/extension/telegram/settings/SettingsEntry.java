@@ -52,9 +52,11 @@ import app.hushtelegram.extension.telegram.misc.BlackTheme;
 import app.hushtelegram.extension.telegram.misc.DuressWipe;
 import app.hushtelegram.extension.telegram.misc.FreeProxies;
 import app.hushtelegram.extension.telegram.misc.GhostButton;
+import app.hushtelegram.extension.telegram.misc.KeepAlive;
 import app.hushtelegram.extension.telegram.misc.ReadsButton;
 import app.hushtelegram.extension.telegram.misc.UnifiedPush;
 import app.hushtelegram.extension.telegram.misc.V2RayProxies;
+import app.hushtelegram.extension.telegram.misc.VpnProxy;
 
 /**
  * How the HushTelegram screen is reached.
@@ -93,6 +95,8 @@ public final class SettingsEntry {
      */
     private static volatile String requestedPage;
     private static volatile boolean callbacksRegistered;
+    /** The application, kept from the first instruction of its onCreate for the hooks at its returns. */
+    private static volatile Context application;
     /** The activity the screen was last shown over, while the person hasn't closed it. */
     private static WeakReference<Activity> host;
     /** Fragment transactions are queued, so a second tap can arrive before the tag exists. */
@@ -121,12 +125,31 @@ public final class SettingsEntry {
      * Injected before each return of the application's {@code onCreate}, after Telegram's own
      * startup. Any process but Telegram's main one (13.2.2's isolated widget process returns before
      * that startup) does nothing here. Watches every Telegram activity, so a pending open lands on whichever one resumes
-     * next: signed out, the launcher hands straight over to the login screen. Also where the
+     * next: signed out, the launcher hands straight over to the login screen. The same watcher asks
+     * for the Keep-Alive Service once more when Android refused it in the background (#123). Also where the
      * release check, when it's on, asks at most once a day, on a worker, where free proxies are
      * looked for every six hours when that's on, where a UnifiedPush sign-up is renewed, and where the start after a duress passcode clears Telegram's saved log-ins once more. A start that the settings screen's restart row asked for opens the
      * screen again, on the page it was on.
      */
-    public static void onApplicationCreate(Context context) {
+    public static void onApplicationCreate() {
+        final Context context = application;
+        if (context == null) {
+            Logger.printDebug(() -> "Settings entry: the application never reached its onCreate hook");
+            return;
+        }
+        startOnce(context);
+    }
+
+    /**
+     * Injected at the first instruction of the application's {@code onCreate}, the one place its
+     * {@code this} is sure to be in its register: 13.4's R8 hands that register to other values
+     * before the returns, so the hooks there take the application from here.
+     */
+    public static void onApplicationStart(Context context) {
+        application = context;
+    }
+
+    private static void startOnce(Context context) {
         try {
             if (!Utils.isMainProcess()) return;
             if (context instanceof Application && !callbacksRegistered) {
@@ -139,6 +162,7 @@ public final class SettingsEntry {
         }
         ReleaseCheck.onTelegramStart();
         FreeProxies.onTelegramStart();
+        VpnProxy.onTelegramStart();
         V2RayProxies.onTelegramStart();
         UnifiedPush.onTelegramStart(context);
         DuressWipe.onTelegramStart(context);
@@ -560,6 +584,8 @@ public final class SettingsEntry {
         public void onActivityResumed(Activity activity) {
             resumed = new WeakReference<>(activity);
             front = new WeakReference<>(activity);
+            // Android allows a foreground start again while a Telegram screen is in front.
+            KeepAlive.telegramShown(activity.getApplicationContext());
             if (openPending) openWhenSettled(activity);
             relabelIfStale(activity);
         }

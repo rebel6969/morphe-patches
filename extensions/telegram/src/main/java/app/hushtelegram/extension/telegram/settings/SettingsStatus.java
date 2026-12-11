@@ -78,6 +78,8 @@ public final class SettingsStatus {
     public static boolean memberJoinDates() { return false; }
     public static boolean forwardDates() { return false; }
     public static boolean localNames() { return false; }
+    public static boolean profileNamePress() { return false; }
+    public static boolean adminList() { return false; }
     public static boolean chatDoubleTapReaction() { return false; }
     public static boolean previewDoubleTapReaction() { return false; }
     public static boolean reactionRows() { return false; }
@@ -111,6 +113,7 @@ public final class SettingsStatus {
     public static boolean videoStartsSilent() { return false; }
     public static boolean videoTracks() { return false; }
     public static boolean externalPlayer() { return false; }
+    public static boolean videoSeek() { return false; }
     public static boolean swipeBackOnProfiles() { return false; }
     public static boolean hidePhoneNumber() { return false; }
     public static boolean shareNumberUnticked() { return false; }
@@ -144,10 +147,14 @@ public final class SettingsStatus {
     public static boolean selectAll() { return false; }
     public static boolean sharedMediaSelectAll() { return false; }
     public static boolean hideForMe() { return false; }
+    public static boolean selectionHide() { return false; }
     public static boolean alsoDeleteChecked() { return false; }
     public static boolean bookmarks() { return false; }
     public static boolean photoEdit() { return false; }
     public static boolean linkPreviewPhoto() { return false; }
+    public static boolean viewJson() { return false; }
+    public static boolean viewThread() { return false; }
+    public static boolean chatButtons() { return false; }
     public static boolean silenceNonContacts() { return false; }
     public static boolean disableArchivePull() { return false; }
     public static boolean rearCameraFirst() { return false; }
@@ -159,6 +166,7 @@ public final class SettingsStatus {
     public static boolean stickerSize() { return false; }
     public static boolean keepStickerCache() { return false; }
     public static boolean stickerPanelSize() { return false; }
+    public static boolean recentStickers() { return false; }
     public static boolean hideFeaturesAndInvite() { return false; }
     public static boolean messageMenuRepeat() { return false; }
     public static boolean keepDeleted() { return false; }
@@ -166,10 +174,14 @@ public final class SettingsStatus {
     public static boolean keepEditHistory() { return false; }
     public static boolean keepTimedMedia() { return false; }
     public static boolean keepSecretTimed() { return false; }
+    public static boolean keepSecretDeletes() { return false; }
     public static boolean keepRemovedChats() { return false; }
     public static boolean askBeforeSending() { return false; }
     public static boolean askBeforeText() { return false; }
     public static boolean askBeforeJoin() { return false; }
+    public static boolean hideRecordButton() { return false; }
+    public static boolean recordVoiceOnly() { return false; }
+    public static boolean recordRoundOnly() { return false; }
     public static boolean outsideTranslate() { return false; }
     public static boolean hideChannelButtons() { return false; }
     public static boolean hideChannelMute() { return false; }
@@ -181,6 +193,7 @@ public final class SettingsStatus {
     public static boolean hideNewMessage() { return false; }
     public static boolean hideDownloadsButton() { return false; }
     public static boolean alwaysShowDownloadsButton() { return false; }
+    public static boolean keepSearchField() { return false; }
     public static boolean barOutline() { return false; }
     public static boolean fasterDownloads() { return false; }
     public static boolean dataSaverDownloads() { return false; }
@@ -190,6 +203,7 @@ public final class SettingsStatus {
     public static boolean saveDownloads() { return false; }
     public static boolean galleryFolder() { return false; }
     public static boolean storageFolder() { return false; }
+    public static boolean plusStorageRows() { return false; }
     public static boolean fileIconsChat() { return false; }
     public static boolean fileIconsShared() { return false; }
     public static boolean knownFiles() { return false; }
@@ -200,6 +214,7 @@ public final class SettingsStatus {
     public static boolean storyCamera() { return false; }
     public static boolean storyAvatars() { return false; }
     public static boolean storyTouches() { return false; }
+    public static boolean storyRowMembers() { return false; }
 
     public static boolean disableAnalytics() {
         return false;
@@ -227,12 +242,14 @@ public final class SettingsStatus {
     public static boolean openExternalLinks() { return false; }
     public static boolean externalBrowserRouting() { return false; }
     public static boolean miniAppLocation() { return false; }
+    public static boolean linkConfirmSkip() { return false; }
     public static boolean stripLinkTracking() { return false; }
     public static boolean openedLinkTracking() { return false; }
     public static boolean sharedLinkTracking() { return false; }
     public static boolean skipAutologin() { return false; }
     public static boolean copiedLinkTracking() { return false; }
     public static boolean pastedLinkTracking() { return false; }
+    public static boolean sentLinkTracking() { return false; }
 
     public static boolean disableUpdateChecks() {
         return false;
@@ -289,6 +306,7 @@ public final class SettingsStatus {
     public static boolean doNotDisturb() { return false; }
     public static boolean freeProxies() { return false; }
     public static boolean proxyOrder() { return false; }
+    public static boolean proxyCheckAll() { return false; }
     public static boolean v2rayProxies() { return false; }
     public static boolean myMessages() { return false; }
     public static boolean adminTools() { return false; }

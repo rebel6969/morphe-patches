@@ -1,36 +1,42 @@
 /*
- * Adapted from https://github.com/MorpheApp/morphe-patches at 6cad6cf73467cf2985881e00644330fd1bffac4a.
- * Original notices are preserved below; licenses are in docs/upstream-reddit/.
+ * Adapted from https://github.com/MorpheApp/morphe-patches/blob/711bb376f670d2a8f460582ef2449fbb45eafc81/extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/NoTitlePreferenceCategory.java
+ * Upstream license and notices: docs/upstream-reddit/.
+ * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
 package app.morphe.extension.shared.settings.preference;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.preference.PreferenceCategory;
+import android.preference.PreferenceGroup;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 
 /**
  * Empty preference category with no title, used to organize and group related preferences together.
+ * A plain group and not a {@link android.preference.PreferenceCategory},
+ * since a category cannot hold another category and this group is also used inside titled categories.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public class NoTitlePreferenceCategory extends PreferenceCategory {
+public class NoTitlePreferenceCategory extends PreferenceGroup {
 
     public NoTitlePreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
+        setSelectable(false);
     }
 
     public NoTitlePreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        setSelectable(false);
     }
 
     public NoTitlePreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
+        setSelectable(false);
     }
 
     public NoTitlePreferenceCategory(Context context) {
-        super(context);
+        this(context, null);
     }
 
     @Override

@@ -129,21 +129,61 @@ internal val postSwipePatch = bytecodePatch {
             it.name == "invoke" && it.parameterTypes.size == 1
         }
 
-        // The card's bounds are made with localToWindow(Offset.Zero) and size of the coordinates.
+        // The card's bounds use LayoutCoordinates.size()J, isAttached()Z, boundsInWindow(coords, Z)
+        // and localToWindow(J)J (called directly in older builds or inside boundsInWindow in 2026.50.0+).
         val coordinateCalls = positionedInvoke.implementation!!.instructions
             .filter { it.opcode == Opcode.INVOKE_INTERFACE }
             .map { (it as ReferenceInstruction).reference as MethodReference }
-        val localToWindow = coordinateCalls.firstOrNull { call ->
+        val directLocalToWindow = coordinateCalls.firstOrNull { call ->
             call.returnType == "J" && call.parameterTypes.map { it.toString() } == listOf("J") &&
                 coordinateCalls.any { it.definingClass == call.definingClass && it.returnType == "J" && it.parameterTypes.isEmpty() }
-        } ?: throw PatchException("No localToWindow call in ${positionedLambda.type}")
-        val coordinatesType = localToWindow.definingClass
-        val size = coordinateCalls.first {
-            it.definingClass == coordinatesType && it.returnType == "J" && it.parameterTypes.isEmpty()
         }
+        val size = if (directLocalToWindow != null) {
+            coordinateCalls.first {
+                it.definingClass == directLocalToWindow.definingClass && it.returnType == "J" && it.parameterTypes.isEmpty()
+            }
+        } else {
+            coordinateCalls.firstOrNull { call ->
+                call.returnType == "J" && call.parameterTypes.isEmpty() &&
+                    coordinateCallsStatic(positionedInvoke).any { staticCall ->
+                        staticCall.parameterTypes.map { it.toString() } == listOf(call.definingClass, "Z") &&
+                            staticCall.returnType.startsWith("L")
+                    }
+            } ?: throw PatchException("No LayoutCoordinates.size call in ${positionedLambda.type}")
+        }
+        val coordinatesType = size.definingClass
         val isAttached = classDefBy(coordinatesType).methods.filter {
             it.returnType == "Z" && it.parameterTypes.isEmpty()
-        }.singleOrNull() ?: throw PatchException("No isAttached in $coordinatesType")
+        }.singleOrNull()
+            ?: coordinateCalls.filter {
+                it.definingClass == coordinatesType && it.returnType == "Z" && it.parameterTypes.isEmpty()
+            }.distinctBy { it.name }.singleOrNull()
+            ?: throw PatchException("No isAttached in $coordinatesType")
+
+        // boundsInWindow(coordinates, clipBounds = true): the part of the layout its parents show.
+        val visibleBounds = coordinateCallsStatic(positionedInvoke).firstOrNull { call ->
+            call.parameterTypes.map { it.toString() } == listOf(coordinatesType, "Z") &&
+                call.returnType.startsWith("L")
+        } ?: throw PatchException("No boundsInWindow call in ${positionedLambda.type}")
+
+        val localToWindow = directLocalToWindow ?: run {
+            val boundsMethod = classDefBy(visibleBounds.definingClass).methods.single {
+                it.name == visibleBounds.name &&
+                    it.parameterTypes.map(CharSequence::toString) == visibleBounds.parameterTypes.map(CharSequence::toString) &&
+                    it.returnType == visibleBounds.returnType
+            }
+            boundsMethod.implementation!!.instructions
+                .filter { it.opcode == Opcode.INVOKE_INTERFACE }
+                .map { (it as ReferenceInstruction).reference as MethodReference }
+                .filter {
+                    it.definingClass == coordinatesType &&
+                        it.returnType == "J" &&
+                        it.parameterTypes.map(CharSequence::toString) == listOf("J")
+                }
+                .distinctBy { it.name }
+                .singleOrNull()
+                ?: throw PatchException("No unique localToWindow call in ${positionedLambda.type} or $visibleBounds")
+        }
 
         positionedInvoke.addInstructions(
             0,
@@ -193,12 +233,6 @@ internal val postSwipePatch = bytecodePatch {
             localRegisters = 2
         )
 
-        // boundsInWindow(coordinates, clipBounds = true): the part of the layout its parents show, as the
-        // same lambda uses it for another of its cases.
-        val visibleBounds = coordinateCallsStatic(positionedInvoke).firstOrNull { call ->
-            call.parameterTypes.map { it.toString() } == listOf(coordinatesType, "Z") &&
-                call.returnType.startsWith("L")
-        } ?: throw PatchException("No boundsInWindow call in ${positionedLambda.type}")
         implementStub(
             "coordinatesVisibleBounds", "Ljava/lang/Object;",
             """

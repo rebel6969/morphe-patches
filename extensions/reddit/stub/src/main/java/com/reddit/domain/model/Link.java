@@ -1,13 +1,14 @@
 /*
- * Adapted from https://github.com/MorpheApp/morphe-patches at 6cad6cf73467cf2985881e00644330fd1bffac4a.
- * Original notices are preserved below; licenses are in docs/upstream-reddit/.
+ * Adapted from https://github.com/MorpheApp/morphe-patches/blob/711bb376f670d2a8f460582ef2449fbb45eafc81/extensions/reddit/stub/src/main/java/com/reddit/domain/model/Link.java
+ * Upstream license and notices: docs/upstream-reddit/.
+ * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
 package com.reddit.domain.model;
 
 import java.util.List;
 
 @SuppressWarnings("unused")
-public final class Link extends ILink {
+public class Link extends ILink {
     public String getAuthor() {
         throw new UnsupportedOperationException("Stub");
     }
@@ -64,6 +65,10 @@ public final class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
+    public String getSubredditNamePrefixed() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
     public String getLinkFlairText() {
         throw new UnsupportedOperationException("Stub");
     }
@@ -73,6 +78,22 @@ public final class Link extends ILink {
     }
 
     public String getLinkFlairBackgroundColor() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getSaved() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getFollowed() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getSpoiler() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getQuarantine() {
         throw new UnsupportedOperationException("Stub");
     }
 }

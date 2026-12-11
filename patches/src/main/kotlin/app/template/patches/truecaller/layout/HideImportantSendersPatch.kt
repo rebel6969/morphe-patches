@@ -16,6 +16,7 @@ import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -55,8 +56,11 @@ val hideImportantSendersPatch = truecallerControls.featurePatch(
             ) {
                 throw PatchException("The important senders guard does not test a List.$methodName() result")
             }
-            val listRegister = (call as? FiveRegisterInstruction)?.registerC
-                ?: throw PatchException("The important senders list is read by ${call?.opcode}, expected invoke-interface")
+            val listRegister = when (call) {
+                is FiveRegisterInstruction -> call.registerC
+                is RegisterRangeInstruction -> call.startRegister
+                else -> throw PatchException("The important senders list is read by ${call.opcode}, expected invoke-interface")
+            }
             val fields = instructions.reachingObjectFields(result - 1, listRegister)
             if (fields != setOf(importantSenders)) {
                 throw PatchException("The important senders guard reads $fields, not $importantSenders")

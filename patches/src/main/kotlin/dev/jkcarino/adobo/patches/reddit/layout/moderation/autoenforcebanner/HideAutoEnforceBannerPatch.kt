@@ -5,9 +5,9 @@
  */
 package dev.jkcarino.adobo.patches.reddit.layout.moderation.autoenforcebanner
 
-import app.rebel6969.reddit.util.withoutTargetVersion
 import app.morphe.patcher.patch.patch
-import app.rebel6969.reddit.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.rebel6969.reddit.util.withoutTargetVersion
 import dev.jkcarino.adobo.patches.reddit.misc.firebase.spoofCertificateHashPatch
 import dev.jkcarino.adobo.patches.reddit.shared.COMPATIBILITY_REDDIT
 import dev.jkcarino.adobo.patches.shared.UnitFingerprint
@@ -18,7 +18,7 @@ val hideAutoEnforceBannerPatch = patch(
     description = "Hide the auto-enforce promotion banner in the mod queue.",
     default = false
 ) {
-    compatibleWith(COMPATIBILITY_REDDIT.withoutTargetVersion("2026.48.0"))
+    compatibleWith(COMPATIBILITY_REDDIT.withoutTargetVersion("2026.50.0", "2026.48.0"))
 
     dependsOn(spoofCertificateHashPatch)
 

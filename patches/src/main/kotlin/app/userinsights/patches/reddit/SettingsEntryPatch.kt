@@ -1,4 +1,9 @@
 /*
+ * Adapted from https://github.com/DrTron1c/reddit-user-insights/blob/3219863dceee8df94f9480fa726000ca2480ca00/patches/src/main/kotlin/app/userinsights/patches/reddit/SettingsEntryPatch.kt
+ * Upstream license and notices: docs/upstream-reddit/.
+ * Modified by Rebel6969 for the combined morphe-patches bundle.
+ */
+/*
  * Fingerprints and the approach of copying the "Privacy policy" Compose settings row are from
  * Morphe Patches (https://github.com/MorpheApp/morphe-patches), GPLv3.
  * See its NOTICE file for the GPLv3 Section 7 terms that apply to this code.

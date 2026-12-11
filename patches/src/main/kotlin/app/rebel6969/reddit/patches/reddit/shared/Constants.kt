@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/MorpheApp/morphe-patches/blob/6cad6cf73467cf2985881e00644330fd1bffac4a/patches/src/main/kotlin/app/morphe/patches/reddit/shared/Constants.kt
+ * Adapted from https://github.com/MorpheApp/morphe-patches/blob/711bb376f670d2a8f460582ef2449fbb45eafc81/patches/src/main/kotlin/app/morphe/patches/reddit/shared/Constants.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -20,30 +20,25 @@ internal object Constants {
         ),
         targets = listOf(
             AppTarget(
-                version = "2026.48.0",
-                minSdk = 32,
+                version = "2026.50.0",
+                minSdk = 29
+            ),
+            AppTarget(
+                version = "2026.49.0",
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
-                version = "2026.47.0",
-                minSdk = 32,
-                isExperimental = true
-            ),
-            AppTarget(
-                version = "2026.46.0",
-                minSdk = 32,
+                version = "2026.48.2",
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
                 version = "2026.40.0",
-                minSdk = 32
-            ),
-            AppTarget(
-                version = "2026.37.0", // Last version with universal support for Android 10
                 minSdk = 29
             ),
             AppTarget(
-                version = "2026.24.0", // Last version with disable modern home.
+                version = "2026.24.0", // Last version with full disable modern home.
                 minSdk = 29
             ),
             AppTarget(

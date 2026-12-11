@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/MorpheApp/morphe-patches/blob/6cad6cf73467cf2985881e00644330fd1bffac4a/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/preference/TextPreference.kt
+ * Adapted from https://github.com/MorpheApp/morphe-patches/blob/711bb376f670d2a8f460582ef2449fbb45eafc81/patches/src/main/kotlin/app/morphe/patches/shared/misc/settings/preference/TextPreference.kt
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -28,10 +28,15 @@ class TextPreference(
     layout: String? = null,
     tag: String = "app.morphe.extension.shared.settings.preference.ResettableEditTextPreference",
     val inputType: InputType = InputType.TEXT,
+    /**
+     * Text shown in the empty text box, such as an example of what can be written there.
+     */
+    val hintKey: String? = null,
 ) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag) {
 
     override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
         super.serialize(parent, index, resourceCallback).apply {
             setAttribute("android:inputType", inputType.type)
+            hintKey?.let { setAttribute("android:hint", "@string/$it") }
         }
 }

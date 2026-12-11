@@ -7,6 +7,7 @@ package app.morphe.patches.telegram.misc.sendconfirm
 import app.morphe.util.names.origString
 import app.morphe.util.names.origParameterTypes
 import app.morphe.util.names.addInstructionsWithLabels
+import app.morphe.util.names.inTelegramPackage
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.util.names.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
@@ -18,6 +19,7 @@ import app.morphe.patches.telegram.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.telegram.misc.extension.enableCapability
 import app.morphe.patches.telegram.misc.extension.enableStatus
 import app.morphe.patches.telegram.misc.extension.freeLocalsAt
+import app.morphe.patches.telegram.misc.extension.patchLog
 import app.morphe.patches.telegram.misc.extension.requireStatusMethod
 import app.morphe.patches.telegram.misc.extension.telegramExtensionPatch
 import app.morphe.patches.telegram.misc.extension.writeStub
@@ -147,10 +149,25 @@ val sendConfirmPatch = bytecodePatch(
     compatibleWith(*AppCompatibilities.telegram())
     execute {
         val site = resolveSendConfirm()
+        val record = resolveRecordButton(site.videoTouch)
         // Assembled on copies first, so a refusal leaves the app untouched.
         site.insert { target, apply -> apply(MutableMethod(ImmutableMethod.of(target))) }
+        record.hide?.rehearse()
+        record.voiceOnly?.rehearse()
+        record.roundOnly?.rehearse()
         writeSendConfirmStubs(site)
+        // The questions go in at the indices they were found at, before the record button's own hooks move anything.
         site.insert { target, apply -> apply(target) }
+        record.voiceOnly?.apply()
+        record.hide?.apply()
+        record.roundOnly?.apply()
+        for ((missing, what) in listOf(record.hideMissing to "Hide the record button", record.voiceOnlyMissing to "Record voice messages only",
+                record.roundOnlyMissing to "Record round video messages only")) {
+            if (missing != null) patchLog.warning("$NAME: $missing. The patch goes on without $what.")
+        }
+        if (record.hide != null) enableCapability("hideRecordButton")
+        if (record.voiceOnly != null) enableCapability("recordVoiceOnly")
+        if (record.roundOnly != null) enableCapability("recordRoundOnly")
         enableCapability("askBeforeText")
         enableCapability("askBeforeJoin")
         enableStatus("askBeforeSending")
@@ -717,7 +734,7 @@ internal fun videoTapSites(method: Method, entry: String): List<Int> {
 
 /** Telegram's join of a voice chat: the chat, its invite hash, whether it starts one, a join-as flag, the window, the screen and the account. */
 private fun joinShape(params: List<String>) = params.size == 7 && params[0] == CHAT && params[1] == STRING &&
-    params[2] == "Z" && params[3] == BOOLEAN && params[4] == ACTIVITY && params[5].startsWith(FRAGMENT_PACKAGE) &&
+    params[2] == "Z" && params[3] == BOOLEAN && params[4] == ACTIVITY && params[5].inTelegramPackage(FRAGMENT_PACKAGE) &&
     params[6] == ACCOUNT_INSTANCE
 
 /**
@@ -748,7 +765,7 @@ private fun lengthCheck(instruction: Instruction): Boolean {
     val call = instruction.call() ?: return false
     val params = call.origParameterTypes
     return call.origDefiningClass == ENTER_VIEW && call.origReturnType == "Z" && params.size == 4 && params[0] == "I" &&
-        params[1] == "J" && params[2].startsWith(FRAGMENT_PACKAGE) && params[3] == CHAR_SEQUENCE
+        params[1] == "J" && params[2].inTelegramPackage(FRAGMENT_PACKAGE) && params[3] == CHAR_SEQUENCE
 }
 
 /**

@@ -8,7 +8,7 @@
 package app.rebel6969.reddit.patches.reddit.layout.communities
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.rebel6969.reddit.patches.reddit.misc.settings.settingsPatch
 import app.rebel6969.reddit.patches.reddit.misc.version.is_2026_16_0_or_greater
@@ -32,7 +32,7 @@ val hideCommunitiesShelfPatch = patch(
 
     execute {
         fun Fingerprint.applyHideShelf() {
-            method.addInstructionsWithLabels(
+            method.addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->hideCommunitiesShelf()Z

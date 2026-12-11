@@ -103,7 +103,7 @@ public class PatchStatusWiringTest {
 
     /** Each patch source's declared patch name, with the family or target flags it passes. */
     private static Map<String, List<String>> flagCallsByPatchName(Pattern flag) throws IOException {
-        Path sources = repositoryRoot().toPath().resolve("patches/src/main/kotlin");
+        Path sources = repositoryRoot().toPath().resolve("patches/src/main/kotlin/app/morphe");
         Map<String, List<String>> result = new HashMap<>();
         List<Path> files = new ArrayList<>();
         try (Stream<Path> walk = Files.walk(sources)) {

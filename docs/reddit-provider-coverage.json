@@ -1,20 +1,20 @@
 {
   "target": {
     "package": "com.reddit.frontpage",
-    "version": "2026.48.0",
-    "version_code": 2648001,
+    "version": "2026.50.0",
+    "version_code": 2650001,
     "abi": "arm64-v8a"
   },
-  "offered_entries": 164,
-  "official_entries": 69,
-  "community_entries": 95,
-  "community_sources": 15,
-  "canonical_reddit_patches": 111,
+  "offered_entries": 177,
+  "official_entries": 91,
+  "community_entries": 86,
+  "community_sources": 16,
+  "canonical_reddit_patches": 124,
   "sources": [
     {
       "repository": "https://github.com/MorpheApp/morphe-patches",
-      "commit": "6cad6cf73467cf2985881e00644330fd1bffac4a",
-      "offered_entries": 69
+      "commit": "711bb376f670d2a8f460582ef2449fbb45eafc81",
+      "offered_entries": 91
     },
     {
       "repository": "https://github.com/Alastor-Kaneki/Morphe-Patches",
@@ -28,17 +28,17 @@
     },
     {
       "repository": "https://github.com/bin0culars/bin0culars-patches",
-      "commit": "aea9ad39f2980b13fd3c91784667bf092015d017",
-      "offered_entries": 33
+      "commit": "85825996eb99f99ba0d6cd8194bd854f31e03eb7",
+      "offered_entries": 0
     },
     {
       "repository": "https://github.com/bryceaspringfield/morphe-reddit-keyword-filter",
-      "commit": "d442065d5f6084b097e7945a3fce5ec0757e1488",
-      "offered_entries": 4
+      "commit": "06dd403fdb877768ccf080241e0704900c887abf",
+      "offered_entries": 14
     },
     {
       "repository": "https://github.com/DrTron1c/reddit-user-insights",
-      "commit": "a5c4d573cdeb5c1e05fba64f7b072e06249b6055",
+      "commit": "3219863dceee8df94f9480fa726000ca2480ca00",
       "offered_entries": 3
     },
     {
@@ -60,6 +60,11 @@
       "repository": "https://github.com/Mubelotix/my-morphe-patches",
       "commit": "8b6f75e226634c6a0b4031bba6cda1de7db146a0",
       "offered_entries": 1
+    },
+    {
+      "repository": "https://github.com/nullfieldloop/redditpatch",
+      "commit": "aa8b4095353eb673fbf7ebce2420137f481c3083",
+      "offered_entries": 14
     },
     {
       "repository": "https://github.com/pomee4/morphe-patches",
@@ -95,6 +100,7 @@
   "verification_selection_exclusions": {
     "Block NSFW content": "Preserve the user\u2019s current mature-content account settings.",
     "Local content gates": "Preserve the user\u2019s current local mature-content policy.",
+    "Permanently disable NSFW content": "Preserve the user\u2019s current mature-content settings; opt-in permanent disable policy.",
     "Proxy": "Requires a user-configured endpoint; unconfigured upstream proxy fails closed.",
     "Employee Debug Flags": "Exploratory employee menus can misbehave without employee backend access."
   },
@@ -132,6 +138,14 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Collapsed page headers",
+      "status": "included",
+      "canonical_patches": [
+        "Collapsed page headers"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Colorize comment indent lines",
       "status": "included",
       "canonical_patches": [
@@ -140,10 +154,34 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Comment emoji reply",
+      "status": "included",
+      "canonical_patches": [
+        "Comment emoji reply"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Content-type filter",
+      "status": "included",
+      "canonical_patches": [
+        "Content-type filter"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Copy text",
       "status": "included",
       "canonical_patches": [
         "Copy text"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Custom Feeds sidebar row",
+      "status": "included",
+      "canonical_patches": [
+        "Custom Feeds sidebar row"
       ]
     },
     {
@@ -163,10 +201,26 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Customize navigation bar",
+      "status": "included",
+      "canonical_patches": [
+        "Customize navigation bar"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Customize post layout",
       "status": "included",
       "canonical_patches": [
         "Customize post layout"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Default video quality",
+      "status": "included",
+      "canonical_patches": [
+        "Default video quality"
       ]
     },
     {
@@ -219,18 +273,26 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
-      "offered_patch": "Download all from gallery",
+      "offered_patch": "Disable trackers",
       "status": "included",
       "canonical_patches": [
-        "Download all from gallery"
+        "Disable trackers"
       ]
     },
     {
       "source": "MorpheApp/morphe-patches",
-      "offered_patch": "Download location",
+      "offered_patch": "Double-tap to upvote",
       "status": "included",
       "canonical_patches": [
-        "Download location"
+        "Double-tap to upvote"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Downloads",
+      "status": "included",
+      "canonical_patches": [
+        "Downloads"
       ]
     },
     {
@@ -255,6 +317,22 @@
       "status": "included",
       "canonical_patches": [
         "Feed media max height"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Finer text size",
+      "status": "included",
+      "canonical_patches": [
+        "Finer text size"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Fix NSFW warnings and unintended reveals",
+      "status": "included",
+      "canonical_patches": [
+        "Fix NSFW warnings and unintended reveals"
       ]
     },
     {
@@ -287,14 +365,6 @@
       "status": "included",
       "canonical_patches": [
         "Full-screen reply"
-      ]
-    },
-    {
-      "source": "MorpheApp/morphe-patches",
-      "offered_patch": "Glass navigation bar",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Customize navigation bar"
       ]
     },
     {
@@ -395,6 +465,14 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Hide exit hint",
+      "status": "included",
+      "canonical_patches": [
+        "Hide exit hint"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Hide home tabs",
       "status": "included",
       "canonical_patches": [
@@ -443,6 +521,14 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Hide suspension banner",
+      "status": "included",
+      "canonical_patches": [
+        "Hide suspension banner"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "High quality avatars",
       "status": "included",
       "canonical_patches": [
@@ -451,10 +537,26 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "High-contrast navigation buttons",
+      "status": "included",
+      "canonical_patches": [
+        "High-contrast navigation buttons"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Home feed tabs",
       "status": "included",
       "canonical_patches": [
         "Home feed tabs"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Immersive mode",
+      "status": "included",
+      "canonical_patches": [
+        "Immersive mode"
       ]
     },
     {
@@ -523,6 +625,22 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Permanently disable NSFW content",
+      "status": "included",
+      "canonical_patches": [
+        "Permanently disable NSFW content"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Post quick buttons",
+      "status": "included",
+      "canonical_patches": [
+        "Post quick buttons"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Post side panel",
       "status": "included",
       "canonical_patches": [
@@ -563,6 +681,14 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Rounded post cards",
+      "status": "included",
+      "canonical_patches": [
+        "Rounded post cards"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Sanitize sharing links",
       "status": "included",
       "canonical_patches": [
@@ -583,6 +709,14 @@
       "status": "included",
       "canonical_patches": [
         "See-through status bar"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Settings assistant",
+      "status": "included",
+      "canonical_patches": [
+        "Settings assistant"
       ]
     },
     {
@@ -611,6 +745,22 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Show post text in feed",
+      "status": "included",
+      "canonical_patches": [
+        "Show post text in feed"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Snap feed scrolling",
+      "status": "included",
+      "canonical_patches": [
+        "Snap feed scrolling"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Spoof signature",
       "status": "included",
       "canonical_patches": [
@@ -623,6 +773,14 @@
       "status": "included",
       "canonical_patches": [
         "Start as guest"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Subreddit filters",
+      "status": "included",
+      "canonical_patches": [
+        "Subreddit filters"
       ]
     },
     {
@@ -643,10 +801,34 @@
     },
     {
       "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Theme",
+      "status": "included",
+      "canonical_patches": [
+        "Theme"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Video picture-in-picture",
+      "status": "included",
+      "canonical_patches": [
+        "Video picture-in-picture"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
       "offered_patch": "Video playback speed",
       "status": "included",
       "canonical_patches": [
         "Video playback speed"
+      ]
+    },
+    {
+      "source": "MorpheApp/morphe-patches",
+      "offered_patch": "Volume key navigation",
+      "status": "included",
+      "canonical_patches": [
+        "Volume key navigation"
       ]
     },
     {
@@ -674,268 +856,11 @@
       ]
     },
     {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Account switcher private mode",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Private browsing mode"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Always show Hide",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Always show Hide"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "AutoModerator comments",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "AutoModerator comments"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Collapse all comments",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Collapse all comments"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Colorize comment indent lines",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Colorize comment indent lines"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Comment emoji reply",
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Disable QUIC",
       "status": "included",
       "canonical_patches": [
-        "Comment emoji reply"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Content-type filter",
-      "status": "included",
-      "canonical_patches": [
-        "Content-type filter"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Create button in communities",
-      "status": "included",
-      "canonical_patches": [
-        "Create button in communities"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Customize navigation bar",
-      "status": "included",
-      "canonical_patches": [
-        "Customize navigation bar"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Disable bottom bar auto-hide",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Disable bottom bar auto-hide"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Disable home feed auto-refresh",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Disable home feed auto-refresh"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Disable refresh on back to exit",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Disable refresh on back to exit"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Disable trackers",
-      "status": "included",
-      "canonical_patches": [
-        "Disable trackers"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Double-tap to upvote",
-      "status": "included",
-      "canonical_patches": [
-        "Double-tap to upvote"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Download all from gallery",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Download all from gallery"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Feed auto-scroll",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Feed auto-scroll"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Full-screen reply",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Full-screen reply"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Hide suspension banner",
-      "status": "included",
-      "canonical_patches": [
-        "Hide suspension banner"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "High-contrast navigation buttons",
-      "status": "included",
-      "canonical_patches": [
-        "High-contrast navigation buttons"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Home feed tabs",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Home feed tabs"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Navigation bar editor",
-      "status": "included",
-      "canonical_patches": [
-        "Navigation bar editor"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Post side panel",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Post side panel"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Repost button downloads",
-      "status": "included",
-      "canonical_patches": [
-        "Repost button downloads"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Same-subreddit full-screen media",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Keep media viewer in subreddit"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "See-through status bar",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "See-through status bar"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Share post content",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Share post content"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Swipe up for comments",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Swipe up for comments"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Tablet grid feed",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Tablet grid feed"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Video playback speed",
-      "status": "deduplicated",
-      "canonical_patches": [
-        "Video playback speed"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Wallpaper colors",
-      "status": "included",
-      "canonical_patches": [
-        "Wallpaper colors"
-      ],
-      "reason": "Wallpaper colours retained; logo recolouring removed to preserve stock identity."
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Change share domain",
-      "status": "included",
-      "canonical_patches": [
-        "Change share domain"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Finer text size",
-      "status": "included",
-      "canonical_patches": [
-        "Finer text size"
-      ]
-    },
-    {
-      "source": "bin0culars/bin0culars-patches",
-      "offered_patch": "Skip mature post dialog",
-      "status": "included",
-      "canonical_patches": [
-        "Skip mature post dialog"
+        "Disable QUIC"
       ]
     },
     {
@@ -948,11 +873,42 @@
     },
     {
       "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Hide Premium and ad promotions",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Fail-soft patch hardcoding missing descriptors (Ldefpackage/aqa0;, Ldefpackage/fd60;) on 2026.50.0 (2650001); hooks zero methods."
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Hide Reddit Gold",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Fail-soft patch hardcoding obfuscated descriptors (Lqy4;, Lvb50;, Ler20;) missing on 2026.50.0 (2650001); award button/comment hiding is covered by Hide post buttons and Hide comment awards."
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
       "offered_patch": "Hide keyword content",
       "status": "included",
       "canonical_patches": [
         "Hide keyword content"
       ]
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Hide popups",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Fail-soft patch hardcoding invalid/missing descriptors (Ldefpackage/xbm0;, Ldefpackage/m5s0;) on 2026.50.0 (2650001); hooks zero methods."
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Media options",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Feed media max height",
+        "Full width feed media"
+      ],
+      "reason": "Overlapping media viewer/feed controls covered by official Morphe patches."
     },
     {
       "source": "bryceaspringfield/morphe-reddit-keyword-filter",
@@ -963,10 +919,53 @@
     },
     {
       "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Navigation and sidebar",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide navigation buttons",
+        "Hide sidebar components",
+        "Customize navigation bar"
+      ],
+      "reason": "Overlapping navigation/sidebar controls covered by official Morphe patches."
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "No Gold effects",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Fail-soft patch hardcoding obfuscated descriptors (Lm6y;, Lj7l;) missing on 2026.50.0 (2650001); hooks zero methods."
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Pure black background",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Theme"
+      ],
+      "reason": "AMOLED/theme customization covered by official Morphe Theme patch."
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
       "offered_patch": "Say subreddits",
       "status": "included",
       "canonical_patches": [
         "Say subreddits"
+      ]
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Screen refresh rate",
+      "status": "included",
+      "canonical_patches": [
+        "Screen refresh rate"
+      ]
+    },
+    {
+      "source": "bryceaspringfield/morphe-reddit-keyword-filter",
+      "offered_patch": "Start page",
+      "status": "included",
+      "canonical_patches": [
+        "Start page"
       ]
     },
     {
@@ -1352,6 +1351,119 @@
       "reason": "Mutually exclusive Lemmy backend conversion; retain the original Reddit service."
     },
     {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Change app name",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Identity changes excluded by user request."
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Compact feed density",
+      "status": "included",
+      "canonical_patches": [
+        "Compact feed density"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Disable ad telemetry",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable trackers"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Disable auto-refresh and back-to-exit refresh",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable home feed auto-refresh",
+        "Disable refresh on back to exit"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Disable video autoplay",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Disable Reddit video autoplay"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Hide UI clutter",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide post buttons",
+        "Hide community highlights",
+        "Hide sidebar components"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Hide ads",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide ads"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Hide navigation clutter",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Hide navigation buttons",
+        "Hide home tabs"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Log exceptions",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Reddit: Diagnostic crash log"
+      ]
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Morphe settings",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Settings in sidebar"
+      ],
+      "reason": "Core Morphe settings integration is provided by official Morphe settingsPatch."
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Persistent anonymous browsing",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Upstream pins obfuscated class/method names (Lo6r;, AccountPickerViewModel.O, incognito/domain/e) exclusively to 2026.49.0 build 2649050; unavailable on 2026.50.0 (2650001)."
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Quick anonymous toggle",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Upstream pins obfuscated class/reflection names (tko0, incognito/nux/f, session/h) exclusively to 2026.49.0 build 2649050; unavailable on 2026.50.0 (2650001)."
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Restore r/all feed",
+      "status": "excluded",
+      "canonical_patches": [],
+      "reason": "Upstream pins obfuscated class/field/method names (hl6, homepager/b.k/n, HomePagerScreen.U3) exclusively to 2026.49.0 build 2649050; unavailable on 2026.50.0 (2650001)."
+    },
+    {
+      "source": "nullfieldloop/redditpatch",
+      "offered_patch": "Sanitize share links",
+      "status": "deduplicated",
+      "canonical_patches": [
+        "Sanitize sharing links"
+      ]
+    },
+    {
       "source": "pomee4/morphe-patches",
       "offered_patch": "Swipe actions",
       "status": "included",
@@ -1418,14 +1530,15 @@
     }
   ],
   "notes": [
-    "The index snapshot includes bin0culars dev 1.19.0-dev.6, pinned to the indexed commit, to include Finer text size.",
+    "Official MorpheApp/morphe-patches dev (v2.6.0-dev.10) upstreamed all non-branding bin0culars Reddit features and consolidated download patches into Downloads; superseded duplicate bin0culars copies were removed.",
     "Regex Keyword filters and advanced Hide keyword content expose different matching capabilities; both are retained.",
     "Diagnostic logging is separate from client UI debugging. Local account/Premium flags do not grant server entitlements.",
-    "Mature-content account preferences are never forced by the verification selection.",
+    "Mature-content account preferences are never forced by the verification selection; all three opposing/forced NSFW policies (Block NSFW content, Permanently disable NSFW content, Local content gates) are opt-in and mutually exclusive.",
+    "Fail-soft bryceaspringfield patches targeting missing descriptors and 2649050-only nullfieldloop patches are excluded rather than shipped as non-functional hooks.",
     "Apply-time and runtime/device test evidence is recorded separately; this coverage ledger alone is not a runtime certification."
   ],
   "latest_version_unavailable": {
-    "Private browsing mode": "Reddit 2026.48.0 removed Anonymous Browsing; upstream explicitly skips this version.",
-    "Hide mod queue's auto-enforce banner": "The older banner anchor is absent in 2648001; retain upstream targets through 2026.47.0, without claiming a verified latest port."
+    "Private browsing mode": "Reddit 2026.48.0+ removed Anonymous Browsing; upstream explicitly skips 2026.48.0 and newer.",
+    "Hide mod queue's auto-enforce banner": "The older banner anchor is absent in 2648001/2650001; retain upstream targets through 2026.47.0 without claiming a verified latest port."
   }
 }

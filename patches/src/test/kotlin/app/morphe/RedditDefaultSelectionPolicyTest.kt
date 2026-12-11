@@ -15,19 +15,19 @@ class RedditDefaultSelectionPolicyTest {
         val reddit = catalog.filter { row -> row.get("compatibility")?.takeUnless { it.isJsonNull }?.asJsonArray?.any {
             it.asJsonObject["packageName"].asString == "com.reddit.frontpage"
         } == true }
-        assertEquals(111, reddit.size)
+        assertEquals(124, reddit.size)
         val ledger = JsonParser.parseString(File(root, "docs/reddit-provider-coverage.json").readText()).asJsonObject
         val excluded = ledger.getAsJsonObject("verification_selection_exclusions").keySet() +
             ledger.getAsJsonObject("latest_version_unavailable").keySet()
-        assertEquals(6, excluded.size)
+        assertEquals(7, excluded.size)
         assertEquals(excluded, reddit.filter { !it["use"].asBoolean }.map { it["name"].asString }.toSet())
         val latest = reddit.filter { row -> row.getAsJsonArray("compatibility").any { c ->
             val compatibility = c.asJsonObject
             compatibility["packageName"].asString == "com.reddit.frontpage" &&
-                compatibility.getAsJsonArray("targets").any { it.asJsonObject["version"].asString == "2026.48.0" }
+                compatibility.getAsJsonArray("targets").any { it.asJsonObject["version"].asString == "2026.50.0" }
         } }
-        assertEquals(109, latest.size)
-        assertEquals(105, latest.count { it["use"].asBoolean })
+        assertEquals(122, latest.size)
+        assertEquals(117, latest.count { it["use"].asBoolean })
         assertTrue(reddit.filter { it["use"].asBoolean }.all { it in latest })
     }
 }

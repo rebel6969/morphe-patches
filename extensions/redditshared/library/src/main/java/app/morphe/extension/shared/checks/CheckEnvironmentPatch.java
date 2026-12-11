@@ -1,6 +1,7 @@
 /*
- * Adapted from https://github.com/MorpheApp/morphe-patches at 6cad6cf73467cf2985881e00644330fd1bffac4a.
- * Original notices are preserved below; licenses are in docs/upstream-reddit/.
+ * Adapted from https://github.com/MorpheApp/morphe-patches/blob/711bb376f670d2a8f460582ef2449fbb45eafc81/extensions/shared/library/src/main/java/app/morphe/extension/shared/checks/CheckEnvironmentPatch.java
+ * Upstream license and notices: docs/upstream-reddit/.
+ * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
 package app.morphe.extension.shared.checks;
 
@@ -31,7 +32,6 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.util.Base64;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.nio.charset.StandardCharsets;
@@ -103,7 +103,6 @@ public final class CheckEnvironmentPatch {
         @Nullable
         InstallationType installerFound;
 
-        @NonNull
         @Override
         protected Boolean check() {
             final var context = Utils.getContext();
@@ -206,7 +205,6 @@ public final class CheckEnvironmentPatch {
          */
         long durationBetweenPatchingAndInstallation;
 
-        @NonNull
         @Override
         protected Boolean check() {
             try {

@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/MediaLinks.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/MediaLinks.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -35,10 +35,6 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Shows the media a link post points to (an imgur, Streamable, RedGIFs, Giphy, or v.redd.it address, or a direct
- * image or video file) in a full-screen player inside Reddit, for older posts the app shows as plain links.
- */
 final class MediaLinks {
     private static final String TAG = "RedditKeywordFilter";
     private static final Pattern IMGUR = Pattern.compile(
@@ -62,7 +58,6 @@ final class MediaLinks {
     private MediaLinks() {
     }
 
-    /** The media a link shows: a video or an image address. */
     private static final class Media {
         final String url;
         final boolean video;
@@ -73,10 +68,6 @@ final class MediaLinks {
         }
     }
 
-    /**
-     * Injection point, at the start of the step opening a feed post's link: true when the link's media opened in
-     * the player, which then replaces the browser.
-     */
     static boolean onLinkClick(Object step) {
         try {
             if (!getBoolean(MEDIA_LINKS) || step == null) return false;
@@ -127,12 +118,13 @@ final class MediaLinks {
         return end < 0 ? null : text.substring(start, end);
     }
 
-    /** Whether a link points at media this player shows. */
     static boolean isMediaLink(String url) {
         String lower = url.toLowerCase(Locale.ROOT);
         if (lower.contains("imgur.com/a/") || lower.contains("imgur.com/gallery/")) return false;
-        return IMGUR.matcher(url).find() || STREAMABLE.matcher(url).find() || REDGIFS.matcher(url).find()
-                || GFYCAT.matcher(url).find() || GIPHY.matcher(url).find() || VREDDIT.matcher(url).find()
+        boolean adult = REDGIFS.matcher(url).find() || GFYCAT.matcher(url).find();
+        if (adult && FilterSettings.noNsfw()) return false;
+        return IMGUR.matcher(url).find() || STREAMABLE.matcher(url).find() || adult
+                || GIPHY.matcher(url).find() || VREDDIT.matcher(url).find()
                 || VIDEO_FILE.matcher(url).find() || IMAGE_FILE.matcher(url).find();
     }
 
@@ -147,6 +139,7 @@ final class MediaLinks {
                 Log.e(TAG, "media link resolve failure " + url, ex);
             }
             Media found = media;
+            Log.i(TAG, "media link " + url + (found == null ? " not resolved" : " resolved to " + found.url));
             main.post(() -> {
                 if (found == null) {
                     Toast.makeText(context, Strings.t("The media is no longer available; opening the link"),
@@ -159,7 +152,6 @@ final class MediaLinks {
         }, "MediaLinks").start();
     }
 
-    /** The media address of a link, asking the host's API where the link names a page. */
     static Media resolve(String url) throws Exception {
         Matcher m = IMGUR.matcher(url);
         if (m.find()) {
@@ -184,7 +176,6 @@ final class MediaLinks {
         }
         m = REDGIFS.matcher(url);
         if (m.find()) return redgifs(m.group(1));
-        // Gfycat closed in 2023; RedGIFs keeps many of its clips under the same names.
         m = GFYCAT.matcher(url);
         if (m.find()) return redgifs(m.group(1));
         m = GIPHY.matcher(url);
@@ -235,10 +226,6 @@ final class MediaLinks {
         }
     }
 
-    /**
-     * Whether an address answers with media: imgur sends a removed file to its removed.png placeholder, which the
-     * final address shows.
-     */
     private static boolean available(String url) {
         try {
             HttpURLConnection connection = connect(url, null, "HEAD");
@@ -270,7 +257,6 @@ final class MediaLinks {
         return c instanceof Activity ? c : context;
     }
 
-    /** A full-screen black dialog with the media in a web view, which plays MP4, WebM, and HLS and animates GIFs. */
     private static void show(Context context, Media media) {
         Context host = activityContext(context);
         Dialog dialog = new Dialog(host, android.R.style.Theme_Black_NoTitleBar_Fullscreen);

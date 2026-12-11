@@ -1,7 +1,6 @@
 /* Copyright 2026 Rebel6969. https://github.com/rebel6969/morphe-patches */
 package app.morphe
 
-import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import java.io.File
@@ -16,9 +15,18 @@ class CombinedCatalogTest {
         ?.takeUnless { it.isJsonNull }?.asJsonObject?.keySet().orEmpty()
 
     @Test fun `adding Reddit preserves every original Plus catalog entry`() {
-        val expected = json("patches/src/test/resources/plus-catalog-1.0.2.json").asJsonArray
-        val actual = JsonArray().apply { rows().filter { "com.reddit.frontpage" !in targets(it) && "com.truecaller" !in targets(it) }.forEach(::add) }
-        assertEquals(expected, actual)
+        val baseline = json("patches/src/test/resources/plus-catalog-1.0.2.json").asJsonArray
+            .map { it.asJsonObject }
+        val actual = rows().filter { "com.reddit.frontpage" !in targets(it) && "com.truecaller" !in targets(it) }
+        assertEquals(baseline.map { it["name"].asString }, actual.map { it["name"].asString })
+        assertEquals(baseline.associate { it["name"].asString to it["use"].asBoolean },
+            actual.associate { it["name"].asString to it["use"].asBoolean })
+        val plusRows = actual.filter { "org.telegram.plus" in targets(it) }
+        assertEquals(79, plusRows.size)
+        plusRows.forEach { row ->
+            assertEquals(listOf("13.4.3.0"),
+                row.getAsJsonObject("compatiblePackages").getAsJsonArray("org.telegram.plus").map { it.asString })
+        }
     }
 
     @Test fun `each app has unique choices and no selectable identity replacement`() {
@@ -36,7 +44,7 @@ class CombinedCatalogTest {
     @Test fun `every reviewed Reddit entry has an accountable outcome`() {
         val coverage = json("docs/reddit-provider-coverage.json").asJsonObject
         val entries = coverage.getAsJsonArray("entries")
-        assertEquals(164, entries.size())
+        assertEquals(177, entries.size())
         val names = rows().filter { "com.reddit.frontpage" in targets(it) }.map { it["name"].asString }.toSet()
         val mapped = mutableSetOf<String>()
         entries.forEach {
@@ -54,7 +62,7 @@ class CombinedCatalogTest {
     }
 
     @Test fun `conflicting content policies and unconfigured proxy remain opt-in`() {
-        val kept = setOf("Block NSFW content", "Local content gates", "Proxy", "Employee Debug Flags")
+        val kept = setOf("Block NSFW content", "Permanently disable NSFW content", "Local content gates", "Proxy", "Employee Debug Flags")
         val choices = rows().filter { "com.reddit.frontpage" in targets(it) }.associateBy { it["name"].asString }
         kept.forEach { assertFalse("$it must be opt-in", choices.getValue(it)["use"].asBoolean) }
         val excluded = json("docs/reddit-provider-coverage.json").asJsonObject

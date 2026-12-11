@@ -191,6 +191,8 @@ val messageMenuPatch = bytecodePatch(
         } else {
             patchLog.warning("Add Repeat to the message menu: ${hide.missing}. The patch goes on without Hide for me.")
         }
+        // Hide for me in the selection bar rides Select between's bar hooks and Hide for me's list and notice.
+        if (between.missing == null && hide.missing == null) enableCapability("selectionHide")
         val alsoDelete = resolveAlsoDeleteChecked()
         if (alsoDelete.missing == null) {
             alsoDelete.apply()
@@ -218,6 +220,27 @@ val messageMenuPatch = bytecodePatch(
             enableCapability("linkPreviewPhoto")
         } else {
             patchLog.warning("Add Repeat to the message menu: ${linkPreviewPhoto.missing}. The patch goes on without Send photo in the link preview menu.")
+        }
+        val viewJson = resolveViewJson()
+        if (viewJson.missing == null) {
+            viewJson.apply(this)
+            enableCapability("viewJson")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${viewJson.missing}. The patch goes on without View JSON.")
+        }
+        val viewThread = resolveViewThread(site.fill)
+        if (viewThread.missing == null) {
+            viewThread.apply()
+            enableCapability("viewThread")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${viewThread.missing}. The patch goes on without View Thread in every group.")
+        }
+        val chatButtons = resolveChatButtons(site.chat)
+        if (chatButtons.missing == null) {
+            chatButtons.apply(this)
+            enableCapability("chatButtons")
+        } else {
+            patchLog.warning("Add Repeat to the message menu: ${chatButtons.missing}. The patch goes on without the Search and Media buttons in chats.")
         }
         enableStatus("messageMenuRepeat")
     }

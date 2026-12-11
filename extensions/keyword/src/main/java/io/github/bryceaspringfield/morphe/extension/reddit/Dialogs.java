@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Dialogs.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/Dialogs.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -34,11 +34,6 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.function.IntConsumer;
 
-/**
- * The dialogs of this bundle's settings, drawn by Morphe Patches' own dialog classes (read by reflection, since this
- * bundle has no compile-time dependency on Morphe Patches) so they look like Morphe's; plain Android dialogs only
- * when those classes are missing.
- */
 @SuppressWarnings("deprecation")
 final class Dialogs {
 
@@ -53,9 +48,6 @@ final class Dialogs {
         android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show();
     }
 
-    /**
-     * A text box styled like the one in Morphe's dialogs.
-     */
     static EditText editText(Context context) {
         try {
             return (EditText) Class.forName(CUSTOM_DIALOG).getMethod("createEditText", Context.class)
@@ -65,10 +57,6 @@ final class Dialogs {
         }
     }
 
-    /**
-     * Shows a dialog with a message, {@code views} under it, an OK button running {@code onOk}, a Cancel button,
-     * and a neutral button when {@code neutral} is set.
-     */
     static void show(Context context, String title, CharSequence message, List<View> views, Runnable onOk,
                      String neutral, Runnable onNeutral) {
         title = t(title);
@@ -85,6 +73,7 @@ final class Dialogs {
             LinearLayout layout = (LinearLayout) pair.second;
             for (View view : views) layout.addView(view, layout.getChildCount() - 1);
             dialog.show();
+            resizeForKeyboard(dialog);
             return;
         } catch (Exception ex) {
             Log.w(TAG, "Morphe's dialog is missing; showing a plain one", ex);
@@ -105,12 +94,14 @@ final class Dialogs {
                 .setPositiveButton(android.R.string.ok, (d, w) -> onOk.run())
                 .setNegativeButton(android.R.string.cancel, null);
         if (neutral != null) builder.setNeutralButton(neutral, (d, w) -> onNeutral.run());
-        builder.show();
+        resizeForKeyboard(builder.show());
     }
 
-    /**
-     * Shows Morphe's single-choice list: tapping an entry passes its index to {@code onPick} and closes the list.
-     */
+    private static void resizeForKeyboard(Dialog dialog) {
+        Window window = dialog.getWindow();
+        if (window != null) window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    }
+
     static void choose(Context context, String title, String[] labels, int selected, IntConsumer onPick) {
         String[] values = new String[labels.length];
         for (int i = 0; i < labels.length; i++) values[i] = Integer.toString(i);
@@ -141,10 +132,6 @@ final class Dialogs {
         }
     }
 
-    /**
-     * Gives a nested screen what Morphe's own settings page has: room for the status bar, and a toolbar with its
-     * title and a back arrow.
-     */
     static void screen(PreferenceScreen screen) {
         screen.setOnPreferenceClickListener(p -> {
             try {
@@ -168,7 +155,6 @@ final class Dialogs {
         if (window != null) {
             window.setStatusBarColor(background);
             window.setNavigationBarColor(background);
-            // Dark status and navigation bar icons on a light background, as on Morphe's own page.
             boolean light = Color.luminance(background) > 0.5f;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && window.getInsetsController() != null) {
                 int bars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS

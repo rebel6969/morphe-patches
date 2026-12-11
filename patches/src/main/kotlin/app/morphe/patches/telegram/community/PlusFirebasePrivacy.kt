@@ -17,6 +17,26 @@ internal val plusTelemetryManifestPatch = resourcePatch {
     execute {
         if (packageMetadata.packageName != AppCompatibilities.PLUS_PACKAGE) return@execute
         document("AndroidManifest.xml").use { document ->
+            val adPermissions = setOf(
+                "com.google.android.gms.permission.AD_ID",
+                "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+                "android.permission.ACCESS_ADSERVICES_AD_ID",
+                "android.permission.ACCESS_ADSERVICES_TOPICS",
+            )
+            val usesPermissions = document.getElementsByTagName("uses-permission")
+            for (i in usesPermissions.length - 1 downTo 0) {
+                val elem = usesPermissions.item(i) as? Element ?: continue
+                if (elem.getAttribute("android:name") in adPermissions) {
+                    elem.parentNode.removeChild(elem)
+                }
+            }
+            val usesLibraries = document.getElementsByTagName("uses-library")
+            for (i in usesLibraries.length - 1 downTo 0) {
+                val elem = usesLibraries.item(i) as? Element ?: continue
+                if (elem.getAttribute("android:name") == "android.ext.adservices") {
+                    elem.parentNode.removeChild(elem)
+                }
+            }
             val application = document.getElementsByTagName("application").item(0) as? Element
                 ?: error("Plus privacy: missing application element")
             val values = mapOf(

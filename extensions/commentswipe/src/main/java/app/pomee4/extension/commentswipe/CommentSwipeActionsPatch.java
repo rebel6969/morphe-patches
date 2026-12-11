@@ -82,6 +82,15 @@ public final class CommentSwipeActionsPatch {
     private static final Map<Object, Row> rows = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
+     * Comment gesture handlers created by UserCommentElement, and comment rows by PointerInputScope.
+     */
+    private static final java.util.Set<Object> commentHandlers =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
+    private static volatile boolean commentHandlersTracked;
+    private static final Map<Object, Row> rowsByScope =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
      * Comments by id and by kind with id, to read the saved state and the author.
      */
     private static final Map<String, WeakReference<Object>> comments = Collections.synchronizedMap(
@@ -191,6 +200,14 @@ public final class CommentSwipeActionsPatch {
         return null;  // Modified during patching.
     }
 
+    private static Object pressScopeDensity(Object pressScope, Object scratch) {
+        return null;  // Modified during patching.
+    }
+
+    private static long pointerInputPosition(Object change, long scratch) {
+        return 0L;  // Modified during patching.
+    }
+
     // endregion
 
     // region Injection points
@@ -280,6 +297,19 @@ public final class CommentSwipeActionsPatch {
     /**
      * Injection point.
      * <p>
+     * Marks a PointerInputEventHandler constructed by UserCommentElement so R8-merged handlers
+     * from unrelated UI sites are ignored.
+     */
+    public static void onCommentGestureHandlerCreated(Object handler) {
+        if (handler != null) {
+            commentHandlersTracked = true;
+            commentHandlers.add(handler);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called when a comment row's press handler starts, with the row's pointer input scope.
      *
      * @param handler The comment row's PointerInputEventHandler.
@@ -287,14 +317,16 @@ public final class CommentSwipeActionsPatch {
      */
     public static void onCommentGestureScope(Object handler, Object scope) {
         try {
-            if (!isEnabled()) return;
+            if (!isEnabled() || handler == null || scope == null) return;
+            boolean tracked = commentHandlersTracked;
+            if (tracked && !commentHandlers.contains(handler)) return;
             // The callbacks of the row. Some hold the event sink and comment id, and the press
             // callback gets one of the others, so the row is found by any of them.
             java.util.List<Object> callbacks = new java.util.ArrayList<>();
             Row row = null;
             for (Field field : handler.getClass().getDeclaredFields()) {
-                if (Modifier.isStatic(field.getModifiers())
-                        || !field.getType().getName().equals("kotlin.jvm.functions.Function0")) continue;
+                if (Modifier.isStatic(field.getModifiers()) || field.getType().isPrimitive()) continue;
+                if (!tracked && !field.getType().getName().equals("kotlin.jvm.functions.Function0")) continue;
                 field.setAccessible(true);
                 Object callback = field.get(handler);
                 if (callback == null) continue;
@@ -310,9 +342,38 @@ public final class CommentSwipeActionsPatch {
                 }
             }
             if (row == null) return;
+            rowsByScope.put(scope, row);
             for (Object callback : callbacks) rows.put(callback, row);
         } catch (Exception ex) {
             Logger.printException(() -> "onCommentGestureScope failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when Compose TapGestureDetector receives a first down event; records presses that
+     * belong to a tracked comment PointerInputScope.
+     */
+    public static void onTapGestureDown(Object pressScope, Object pointerInputChange) {
+        try {
+            if (!isEnabled() || pressScope == null || pointerInputChange == null) return;
+            Object scope = pressScopeDensity(pressScope, null);
+            if (scope == null) return;
+            Row row = rowsByScope.get(scope);
+            if (row == null) return;
+
+            long size = readSize(scope);
+            int width = (int) (size >> 32);
+            int height = (int) size;
+            if (width <= 0 || height <= 0) return;
+
+            long offset = pointerInputPosition(pointerInputChange, 0L);
+            float x = Float.intBitsToFloat((int) (offset >> 32));
+            float y = Float.intBitsToFloat((int) offset);
+            lastPress = new Press(row, x, y, width, height);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onTapGestureDown failure", ex);
         }
     }
 

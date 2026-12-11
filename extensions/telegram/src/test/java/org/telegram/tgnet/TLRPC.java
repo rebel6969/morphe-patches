@@ -24,6 +24,96 @@ public final class TLRPC {
     /** A channel that banned you: Telegram sends its ID and title, and no public name. */
     public static class TL_channelForbidden extends Chat { }
 
+    /** A basic group. */
+    public static class TL_chat extends Chat { }
+
+    /** A group's or channel's full details, which Telegram loads when its profile opens. */
+    public static class ChatFull {
+        public long id;
+        public String about;
+        public int participants_count;
+        public int admins_count;
+        public boolean participants_hidden;
+        public ChatParticipants participants;
+    }
+
+    public static class TL_channelFull extends ChatFull { }
+
+    public static class TL_chatFull extends ChatFull { }
+
+    /** A basic group's members, as its full details carry them. */
+    public static class ChatParticipants {
+        public long chat_id;
+        public java.util.ArrayList<ChatParticipant> participants = new java.util.ArrayList<>();
+    }
+
+    public static class TL_chatParticipants extends ChatParticipants { }
+
+    public static class ChatParticipant {
+        public long user_id;
+        public long inviter_id;
+        public int date;
+    }
+
+    public static class TL_chatParticipant extends ChatParticipant { }
+
+    public static class TL_chatParticipantAdmin extends ChatParticipant { }
+
+    public static class TL_chatParticipantCreator extends ChatParticipant { }
+
+    /** An admin's rights; manage_linked_peers stands for a right a newer Telegram adds. */
+    public static class TL_chatAdminRights {
+        public int flags;
+        public boolean change_info;
+        public boolean post_messages;
+        public boolean edit_messages;
+        public boolean delete_messages;
+        public boolean ban_users;
+        public boolean invite_users;
+        public boolean pin_messages;
+        public boolean add_admins;
+        public boolean anonymous;
+        public boolean manage_call;
+        public boolean other;
+        public boolean manage_topics;
+        public boolean post_stories;
+        public boolean edit_stories;
+        public boolean delete_stories;
+        public boolean manage_direct_messages;
+        public boolean manage_ranks;
+        public boolean manage_linked_peers;
+    }
+
+    /** A supergroup's or channel's member, as channels.getParticipants lists them. */
+    public static class ChannelParticipant {
+        public Peer peer;
+        public long inviter_id;
+        public int date;
+        public TL_chatAdminRights admin_rights;
+        public String rank;
+    }
+
+    public static class TL_channelParticipant extends ChannelParticipant { }
+
+    public static class TL_channelParticipantAdmin extends ChannelParticipant { }
+
+    public static class TL_channelParticipantCreator extends ChannelParticipant { }
+
+    public static class TL_channels_channelParticipants {
+        public int count;
+        public java.util.ArrayList<ChannelParticipant> participants = new java.util.ArrayList<>();
+        public java.util.ArrayList<Object> chats = new java.util.ArrayList<>();
+        public java.util.ArrayList<User> users = new java.util.ArrayList<>();
+    }
+
+    /** A person's full details, which Telegram loads when the profile opens. */
+    public static class UserFull {
+        public long id;
+        public String about;
+    }
+
+    public static class TL_userFull extends UserFull { }
+
     public static class TL_boolTrue { }
 
     public static class TL_boolFalse { }
@@ -52,6 +142,17 @@ public final class TLRPC {
     }
 
     public static class TL_inputChannel extends InputChannel { }
+
+    /** Asking for a channel's messages again, as Telegram does for fresh file references. */
+    public static class TL_channels_getMessages {
+        public InputChannel channel;
+        public java.util.ArrayList<Object> id = new java.util.ArrayList<>();
+    }
+
+    /** Asking for messages outside channels again. */
+    public static class TL_messages_getMessages {
+        public java.util.ArrayList<Object> id = new java.util.ArrayList<>();
+    }
 
     /** Marks a channel or supergroup read up to max_id. */
     public static class TL_channels_readHistory {
@@ -94,8 +195,61 @@ public final class TLRPC {
     }
 
     public static class TL_messages_sendMedia {
+        public int flags;
         public InputPeer peer;
+        public InputMedia media;
+        public String message;
+        public long random_id;
+        public java.util.ArrayList<Object> entities = new java.util.ArrayList<>();
     }
+
+    /** An album's send: Telegram fills the list where it declares it. */
+    public static class TL_messages_sendMultiMedia {
+        public int flags;
+        public InputPeer peer;
+        public java.util.ArrayList<TL_inputSingleMedia> multi_media = new java.util.ArrayList<>();
+    }
+
+    public static class TL_inputSingleMedia {
+        public int flags;
+        public InputMedia media;
+        public long random_id;
+        public String message;
+        public java.util.ArrayList<Object> entities = new java.util.ArrayList<>();
+    }
+
+    public static class InputMedia {
+        public int flags;
+        public boolean spoiler;
+    }
+
+    public static class TL_inputMediaPhoto extends InputMedia {
+        public InputPhoto id;
+    }
+
+    public static class TL_inputMediaDocument extends InputMedia {
+        public InputDocument id;
+    }
+
+    public static class InputPhoto {
+        public long id;
+        public long access_hash;
+        public byte[] file_reference;
+    }
+
+    public static class TL_inputPhoto extends InputPhoto { }
+
+    public static class InputDocument {
+        public long id;
+        public long access_hash;
+        public byte[] file_reference;
+    }
+
+    public static class TL_inputDocument extends InputDocument { }
+
+    public static class Updates { }
+
+    public static class TL_updates extends Updates { }
 
     public static class TL_inputEncryptedChat {
         public int chat_id;
@@ -121,6 +275,8 @@ public final class TLRPC {
     public static class TL_peerUser extends Peer { }
 
     public static class TL_peerChat extends Peer { }
+
+    public static class TL_peerChannel extends Peer { }
 
     public static class Reaction { }
 
@@ -153,12 +309,16 @@ public final class TLRPC {
         public Peer peer_id;
         public TL_messageReactions reactions;
         public MessageMedia media;
+        public String message;
+        public java.util.ArrayList<Object> entities = new java.util.ArrayList<>();
+        public long grouped_id;
     }
 
     /** A message's attachment: a photo or a document, each null for the other kind. */
     public static class MessageMedia {
         public Photo photo;
         public Document document;
+        public boolean spoiler;
     }
 
     public static class TL_messageMediaPhoto extends MessageMedia { }
@@ -166,8 +326,15 @@ public final class TLRPC {
     public static class TL_messageMediaDocument extends MessageMedia { }
 
     public static class Photo {
+        public long id;
+        public long access_hash;
+        public byte[] file_reference;
         public java.util.ArrayList<PhotoSize> sizes = new java.util.ArrayList<>();
     }
+
+    public static class TL_photo extends Photo { }
+
+    public static class TL_photoEmpty extends Photo { }
 
     public static class PhotoSize {
         public String type;
@@ -185,7 +352,12 @@ public final class TLRPC {
 
     public static class TL_photoSizeEmpty extends PhotoSize { }
 
+    public static class TL_document extends Document { }
+
     public static class Document {
+        public long id;
+        public long access_hash;
+        public byte[] file_reference;
         public long size;
         public java.util.ArrayList<PhotoSize> thumbs = new java.util.ArrayList<>();
     }
@@ -201,6 +373,12 @@ public final class TLRPC {
         public java.util.ArrayList<Integer> id = new java.util.ArrayList<>();
     }
 
+    /** The same in a supergroup or channel, which names the chat too. */
+    public static class TL_channels_readMessageContents {
+        public InputChannel channel;
+        public java.util.ArrayList<Integer> id = new java.util.ArrayList<>();
+    }
+
     /** The same status in a secret chat. */
     public static class TL_messages_setEncryptedTyping {
         public TL_inputEncryptedChat peer;
@@ -209,6 +387,7 @@ public final class TLRPC {
     /** A person, with the fields Special contacts compares. */
     public static class User {
         public long id;
+        public long access_hash;
         public String first_name;
         public String last_name;
         public String username;

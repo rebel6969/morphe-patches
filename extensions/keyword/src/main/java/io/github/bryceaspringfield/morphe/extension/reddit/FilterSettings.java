@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/FilterSettings.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/FilterSettings.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -61,6 +61,8 @@ final class FilterSettings {
     static final String POST_SCORE_MAX = "post_score_max";
     static final String POST_COMMENTS_MIN = "post_comments_min";
     static final String POST_COMMENTS_MAX = "post_comments_max";
+    static final String POST_AGE_MIN = "post_age_hours_min";
+    static final String POST_AGE_MAX = "post_age_hours_max";
     static final String COMMENT_SCORE_MIN = "comment_score_min";
     static final String COMMENT_SCORE_MAX = "comment_score_max";
 
@@ -72,6 +74,19 @@ final class FilterSettings {
     /** Keep Reddit's loading animation and Snoo, where the Morphe branding patch offers Morphe's. */
     static final String MORPHE_LOADER = "morphe_loader";
     static final String MORPHE_LOGO = "morphe_logo";
+    static final String SAY_SUBREDDITS = "say_subreddits";
+    static final String AMOLED = "amoled";
+    static final String LAUNCHERS_BEFORE = "launchers_before";
+    static final String SCREEN_REFRESH_RATE = "screen_refresh_rate";
+    static final String REFRESH_RATE_DEFAULT = "default";
+    static final String REFRESH_RATE_60 = "60";
+    static final String REFRESH_RATE_90 = "90";
+    static final String REFRESH_RATE_120 = "120";
+    static final String[] REFRESH_RATE_KEYS = {REFRESH_RATE_DEFAULT, REFRESH_RATE_60, REFRESH_RATE_90, REFRESH_RATE_120};
+    static final String[] REFRESH_RATE_LABELS = {"Default", "60", "90", "120"};
+    static final String DISABLE_QUIC = "disable_quic";
+    static final String HIDE_GOLD = "hide_reddit_gold";
+    static final String HIDE_PREMIUM_PROMOS = "hide_premium_promos";
 
     // Where the post filters apply.
     static final String PLACES = "places";
@@ -99,7 +114,7 @@ final class FilterSettings {
             PLACE_COMMUNITY, PLACE_SEARCH, PLACE_EXPLORE, PLACE_GAMES, PLACE_MATURE, PLACE_VIDEO_PLAYER, PLACE_PROFILE,
             PLACE_PROFILE_OWN, PLACE_SAVED, PLACE_HISTORY, PLACE_OTHER};
     static final String[] PLACE_LABELS = {"Home", "Popular", "News", "Latest", "Following", "Custom feeds",
-            "Community pages", "Search results", "Explore and topic feeds", "Games", "Mature feed",
+            "Community pages", "Search results", "Explore and topic feeds", "Games", "18+ feed",
             "Full-screen video player", "Others' profiles",
             "Your profile", "Saved", "History", "Any other feed"};
     /** The places 1.1.2's Other feeds checkbox covered, now each a checkbox of its own. */
@@ -108,13 +123,54 @@ final class FilterSettings {
 
     // Navigation.
     static final String HIDE_INBOX_TAB = "hide_inbox_tab";
+    static final String START_PAGE = "start_page";
+    static final String START_PAGE_HOME = "home";
+    static final String START_PAGE_POPULAR = "popular";
+    static final String START_PAGE_LATEST = "latest";
+    static final String START_PAGE_SUBREDDIT = "subreddit";
+    static final String START_PAGE_SUBREDDIT_NAME = "start_page_subreddit";
+
+    static String startPage() {
+        String page = getString(START_PAGE, START_PAGE_HOME);
+        if (page.equals(START_PAGE_POPULAR) || page.equals(START_PAGE_LATEST) || page.equals(START_PAGE_SUBREDDIT)) {
+            return page;
+        }
+        return START_PAGE_HOME;
+    }
+
     static final String HIDE_MENU_BADGE = "hide_menu_badge";
+    static final String HIDE_TOASTS = "hide_toasts";
+    static final String HIDE_NOTIFICATION_PROMPTS = "hide_notification_prompts";
+    static final String HIDE_MOD_RECRUITMENT = "hide_mod_recruitment";
+    static final String HIDE_SNACKBARS = "hide_snackbars";
+    static final String HIDE_CROSSPOST_SUGGESTIONS = "hide_crosspost_suggestions";
+    static final String NO_HAPTICS = "no_haptics";
     static final String KEEP_BARS = "keep_bars_shown";
+    static final String NO_ROLLING_NUMBERS = "no_rolling_numbers";
+    static final String NO_GOLD_EFFECTS = "no_gold_effects";
     static final String CAPTIONS_ON = "captions_on_by_default";
     static final String MEDIA_LINKS = "media_links_in_app";
     static final String NO_NSFW_BLUR = "no_nsfw_caution";
+    static final String HIDE_STATUS_BAR_IN_MEDIA = "hide_status_bar_in_media";
+    /** The master switch: every post Reddit marks 18+ hidden everywhere, and every 18+ convenience turned off. */
+    static final String NO_NSFW = "hide_all_nsfw";
+    /** Morphe's own 18+ conveniences, turned off while NO_NSFW is on and restored after. */
+    static final String[] MORPHE_NSFW_KEYS = {"morphe_remove_nsfw_dialog", "morphe_redgifs_audio", "morphe_redgifs_hd"};
+
+    static boolean noNsfw() {
+        return getBoolean(NO_NSFW);
+    }
     static final String HIDE_DUPLICATES = "hide_duplicate_posts";
+    static final String HIDE_RECOMMENDED = "hide_recommended_posts";
+    static final String HIDE_PETITIONS = "hide_petition_posts";
+    static final String HIDE_PINNED_COMMUNITY = "hide_pinned_community";
+    static final String HIDE_PINNED_PROFILE = "hide_pinned_profile";
     static final String HIDE_DELETED = "hide_deleted_authors";
+    static final String HIDE_BLOCKED_COMMENTS = "hide_blocked_comments";
+    static final String HIDE_FLAGGED = "hide_flagged_accounts";
+    static final String HIDE_LIKELY_FARMERS = "hide_likely_karma_farmers";
+    /** When the list of flagged accounts was last downloaded, in milliseconds. */
+    static final String FLAGGED_UPDATED = "flagged_accounts_updated";
     static final String DELETED_AUTHOR = "[deleted]";
     static final String SIDEBAR_HIDDEN = "sidebar_hidden";
 

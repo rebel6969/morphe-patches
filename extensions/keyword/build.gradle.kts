@@ -1,5 +1,7 @@
-extension { name = "extensions/keyword.mpe" }
+extension {
+    name = "extensions/keyword.mpe"
+}
 
 android {
-    namespace = "io.github.bryceaspringfield.morphe.extension"
+    namespace = "io.github.bryceaspringfield.morphe.extension.reddit"
 }

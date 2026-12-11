@@ -45,7 +45,7 @@ public enum PatchFamily {
     HIDE_ADS(FamilyNames.HIDE_ADS, "hideAds", null,
             Settings.HIDE_ADS),
     HIDE_STORIES(FamilyNames.HIDE_STORIES, "hideStories", null,
-            Settings.HIDE_STORIES),
+            Settings.HIDE_STORIES, Settings.STORIES_JOINED_ONLY),
     HIDE_RECOMMENDATIONS(FamilyNames.HIDE_RECOMMENDATIONS, "hideRecommendations", null,
             Settings.HIDE_RECOMMENDATIONS, Settings.HIDE_KEYBOARD_FEATURED),
     HIDE_COMMERCE(FamilyNames.HIDE_COMMERCE, "hideCommerce", null,
@@ -66,7 +66,7 @@ public enum PatchFamily {
     NORMAL_PASTE(FamilyNames.NORMAL_PASTE, "normalPaste", null, Settings.NORMAL_PASTE, Settings.MENTION_BY_ID),
     SHOW_LOCAL_IDS(FamilyNames.SHOW_LOCAL_IDS, "showLocalIds", null, Settings.SHOW_LOCAL_IDS, Settings.PROFILE_DATA_CENTER,
             Settings.REGISTRATION_DATE, Settings.MEMBER_JOIN_DATES, Settings.FORWARD_DATES,
-            Settings.SPECIAL_CONTACTS, Settings.LOCAL_NAMES),
+            Settings.SPECIAL_CONTACTS, Settings.LOCAL_NAMES, Settings.COPY_PROFILE_NAME, Settings.ADMIN_LIST),
     DISABLE_DOUBLE_TAP_REACTIONS(FamilyNames.DISABLE_DOUBLE_TAP_REACTIONS, "disableDoubleTapReactions", null,
             Settings.DISABLE_DOUBLE_TAP_REACTIONS, Settings.HIDE_REACTION_ROWS, Settings.HIDE_REACTION_PICKER, Settings.HIDE_EMOJI_PACK_NOTE),
     QUIET_CONTACTS_NAG(FamilyNames.QUIET_CONTACTS_NAG, "quietContactsNag", null,
@@ -109,24 +109,24 @@ public enum PatchFamily {
     CHANGE_STICKER_SIZE(FamilyNames.CHANGE_STICKER_SIZE, "stickerSize", null, Settings.CHANGE_STICKER_SIZE,
             Settings.KEEP_STICKER_CACHE),
     IGNORE_MUTED_MENTIONS(FamilyNames.IGNORE_MUTED_MENTIONS, "ignoreMutedMentions", null, Settings.IGNORE_MUTED_MENTIONS),
-    HIDE_BLOCKED_IN_GROUPS(FamilyNames.HIDE_BLOCKED_IN_GROUPS, "hideBlockedInGroups", null, Settings.HIDE_BLOCKED_IN_GROUPS),
+    HIDE_BLOCKED_IN_GROUPS(FamilyNames.HIDE_BLOCKED_IN_GROUPS, "hideBlockedInGroups", null, Settings.HIDE_BLOCKED_IN_GROUPS, Settings.IGNORE_LIST),
     HIDE_BY_KEYWORD(FamilyNames.HIDE_BY_KEYWORD, "hideByKeyword", null, Settings.HIDE_BY_KEYWORD),
     HIDE_FEATURES_AND_INVITE(FamilyNames.HIDE_FEATURES_AND_INVITE, "hideFeaturesAndInvite", null, Settings.HIDE_FEATURES_AND_INVITE),
-    MESSAGE_MENU_REPEAT(FamilyNames.MESSAGE_MENU_REPEAT, "messageMenuRepeat", null, Settings.MESSAGE_MENU_REPEAT, Settings.MESSAGE_MENU_COPY_PHOTO, Settings.MESSAGE_MENU_DETAILS, Settings.MESSAGE_MENU_QUICK_FORWARD, Settings.MESSAGE_MENU_COPY_PROTECTED, Settings.MESSAGE_MENU_SAVE_PROTECTED, Settings.MESSAGE_MENU_FORWARD_COPY, Settings.MESSAGE_MENU_FAST_FORWARD, Settings.MESSAGE_MENU_FORWARD_SAVED, Settings.MESSAGE_MENU_SAVE_COVER, Settings.MESSAGE_MENU_SAVE_ART, Settings.MESSAGE_MENU_CLEAR_CACHE, Settings.MESSAGE_MENU_HIDE, Settings.MESSAGE_MENU_PLAIN_FORWARD, Settings.MESSAGE_MENU_DELETE_FOR_THEM, Settings.MESSAGE_MENU_BOOKMARKS, Settings.MESSAGE_MENU_EDIT_COPY, Settings.ALLOW_SCREENSHOTS, Settings.SECRET_CHAT_SCREENSHOTS, Settings.TIMED_MEDIA_SCREENSHOTS, Settings.SELECT_BETWEEN, Settings.SELECTION_SCREENSHOT, Settings.SELECT_ALL, Settings.ALSO_DELETE_CHECKED, Settings.LINK_PREVIEW_PHOTO),
+    MESSAGE_MENU_REPEAT(FamilyNames.MESSAGE_MENU_REPEAT, "messageMenuRepeat", null, Settings.MESSAGE_MENU_REPEAT, Settings.MESSAGE_MENU_COPY_PHOTO, Settings.MESSAGE_MENU_DETAILS, Settings.MESSAGE_MENU_QUICK_FORWARD, Settings.MESSAGE_MENU_COPY_PROTECTED, Settings.MESSAGE_MENU_SAVE_PROTECTED, Settings.MESSAGE_MENU_FORWARD_COPY, Settings.MESSAGE_MENU_FAST_FORWARD, Settings.MESSAGE_MENU_FORWARD_SAVED, Settings.MESSAGE_MENU_SAVE_COVER, Settings.MESSAGE_MENU_SAVE_ART, Settings.MESSAGE_MENU_CLEAR_CACHE, Settings.MESSAGE_MENU_HIDE, Settings.MESSAGE_MENU_PLAIN_FORWARD, Settings.MESSAGE_MENU_DELETE_FOR_THEM, Settings.MESSAGE_MENU_BOOKMARKS, Settings.MESSAGE_MENU_EDIT_COPY, Settings.ALLOW_SCREENSHOTS, Settings.SECRET_CHAT_SCREENSHOTS, Settings.TIMED_MEDIA_SCREENSHOTS, Settings.SELECT_BETWEEN, Settings.SELECTION_SCREENSHOT, Settings.SELECT_ALL, Settings.SELECTION_HIDE, Settings.ALSO_DELETE_CHECKED, Settings.LINK_PREVIEW_PHOTO, Settings.VIEW_JSON, Settings.HIDE_PICKED, Settings.MESSAGE_MENU_VIEW_THREAD, Settings.CHAT_SEARCH_BUTTON, Settings.CHAT_MEDIA_BUTTON),
     KEEP_DELETED_MESSAGES(FamilyNames.KEEP_DELETED_MESSAGES, "keepDeleted", null, Settings.KEEP_DELETED_MESSAGES, Settings.RED_DELETED_LABEL, Settings.KEEP_OWN_DELETED,
             Settings.KEEP_EDIT_HISTORY, Settings.KEEP_TIMED_MEDIA, Settings.KEEP_SECRET_TIMED, Settings.KEEP_REMOVED_CHATS),
-    ASK_BEFORE_STICKER(FamilyNames.ASK_BEFORE_STICKER, "askBeforeSending", null, Settings.ASK_BEFORE_STICKER, Settings.ASK_BEFORE_GIF, Settings.ASK_BEFORE_VOICE_VIDEO, Settings.ASK_BEFORE_ROUND_VIDEO, Settings.ASK_BEFORE_MESSAGE, Settings.ASK_BEFORE_CALL, Settings.ASK_BEFORE_JOIN),
+    ASK_BEFORE_STICKER(FamilyNames.ASK_BEFORE_STICKER, "askBeforeSending", null, Settings.ASK_BEFORE_STICKER, Settings.ASK_BEFORE_GIF, Settings.ASK_BEFORE_VOICE_VIDEO, Settings.ASK_BEFORE_ROUND_VIDEO, Settings.ASK_BEFORE_MESSAGE, Settings.ASK_BEFORE_CALL, Settings.ASK_BEFORE_JOIN, Settings.HIDE_RECORD_BUTTON, Settings.RECORD_VOICE_ONLY, Settings.RECORD_ROUND_ONLY),
     OUTSIDE_TRANSLATE(FamilyNames.OUTSIDE_TRANSLATE, "outsideTranslate", null, Settings.OUTSIDE_TRANSLATE),
     HIDE_CHANNEL_BUTTONS(FamilyNames.HIDE_CHANNEL_BUTTONS, "hideChannelButtons", null, Settings.HIDE_CHANNEL_BUTTONS, Settings.HIDE_CHANNEL_MUTE, Settings.HIDE_CHANNEL_SHARE),
     HIDE_SEND_AS(FamilyNames.HIDE_SEND_AS, "hideSendAs", null, Settings.HIDE_SEND_AS),
     HIDE_CONTACTS_TAB(FamilyNames.HIDE_CONTACTS_TAB, "hideContactsTab", null, Settings.HIDE_CONTACTS_TAB,
             Settings.COMPACT_TAB_BAR, Settings.SIDE_MENU, Settings.HIDE_NEW_MESSAGE, Settings.BAR_OUTLINE,
-            Settings.HIDE_DOWNLOADS_BUTTON, Settings.ALWAYS_SHOW_DOWNLOADS_BUTTON),
+            Settings.HIDE_DOWNLOADS_BUTTON, Settings.ALWAYS_SHOW_DOWNLOADS_BUTTON, Settings.KEEP_SEARCH_FIELD),
     FASTER_DOWNLOADS(FamilyNames.FASTER_DOWNLOADS, "fasterDownloads", null, Settings.FASTER_DOWNLOADS,
             Settings.DATA_SAVER_DOWNLOADS, Settings.DOWNLOAD_MANAGER, Settings.FASTER_UPLOADS, Settings.BEST_QUALITY_MEDIA),
     SAVE_DOWNLOADS(FamilyNames.SAVE_DOWNLOADS, "saveDownloads", null, Settings.SAVE_DOWNLOADS,
             Settings.SAVE_RESTRICTED_DOWNLOADS, Settings.SAVE_TIMED_MEDIA, Settings.SAVE_SECRET_CHATS, Settings.STORAGE_FOLDER,
-            Settings.FILE_ICONS, Settings.KNOWN_FILES),
+            Settings.FILE_ICONS, Settings.KNOWN_FILES, Settings.PLUS_STORAGE_ROWS),
     CHAT_TYPE_FOLDERS(FamilyNames.CHAT_TYPE_FOLDERS, "chatTypeFolders", null, Settings.CHAT_TYPE_FOLDERS, Settings.ADMIN_FOLDER),
     DISABLE_ANALYTICS(FamilyNames.DISABLE_ANALYTICS, "disableAnalytics", null,
             Settings.DISABLE_ANALYTICS, Settings.GHOST_MODE, Settings.GHOST_READS, Settings.GHOST_STORIES,
@@ -141,9 +141,10 @@ public enum PatchFamily {
     GALLERY_CAMERA_ON_TAP(FamilyNames.GALLERY_CAMERA_ON_TAP, "galleryCameraOnTap", null,
             Settings.GALLERY_CAMERA_ON_TAP),
     OPEN_EXTERNAL_LINKS(FamilyNames.OPEN_EXTERNAL_LINKS, "openExternalLinks", null,
-            Settings.OPEN_EXTERNAL_LINKS, Settings.MINI_APP_LOCATION_OFF),
+            Settings.OPEN_EXTERNAL_LINKS, Settings.MINI_APP_LOCATION_OFF, Settings.SKIP_LINK_CONFIRM),
     STRIP_LINK_TRACKING(FamilyNames.STRIP_LINK_TRACKING, "stripLinkTracking", null,
-            Settings.STRIP_LINK_TRACKING, Settings.SKIP_AUTOLOGIN, Settings.STRIP_LINK_COPY_PASTE),
+            Settings.STRIP_LINK_TRACKING, Settings.SKIP_AUTOLOGIN, Settings.STRIP_LINK_COPY_PASTE, Settings.CLEAN_SENT_LINKS,
+            Settings.CLEARURLS_RULES, Settings.UNWRAP_REDIRECTS),
     DISABLE_UPDATE_CHECKS(FamilyNames.DISABLE_UPDATE_CHECKS, "disableUpdateChecks", null,
             Settings.DISABLE_UPDATE_CHECKS),
     REPAIR_FIREBASE_PUSH(FamilyNames.REPAIR_FIREBASE_PUSH, "repairFirebasePush", null,
@@ -163,7 +164,7 @@ public enum PatchFamily {
     CAPTION_ORDER(FamilyNames.CAPTION_ORDER, "captionOrder", null, Settings.CAPTION_ORDER),
     PROXY_MENU(FamilyNames.PROXY_MENU, "proxyMenu", null, Settings.PROXY_MENU, Settings.DND_MENU),
     FREE_PROXIES(FamilyNames.FREE_PROXIES, "freeProxies", null, Settings.FREE_PROXIES, Settings.SIGN_IN_PROXY,
-            Settings.V2RAY_PROXIES),
+            Settings.V2RAY_PROXIES, Settings.VPN_PROXY_OFF, Settings.PROXY_CHECK_ALL),
     MY_MESSAGES(FamilyNames.MY_MESSAGES, "myMessages", null, Settings.MY_MESSAGES, Settings.ADMIN_TOOLS),
     TEXT_DIRECTION(FamilyNames.TEXT_DIRECTION, "textDirection", null, Settings.TEXT_DIRECTION),
     LYRICS(FamilyNames.LYRICS, "lyrics", null, Settings.LYRICS, Settings.SONG_DATES),
@@ -354,6 +355,7 @@ public enum PatchFamily {
         STORY_CAMERA(HIDE_STORIES, "storyCamera", "Post Story button"),
         STORY_AVATARS(HIDE_STORIES, "storyAvatars", "avatar story rings"),
         STORY_TOUCHES(HIDE_STORIES, "storyTouches", "avatar story taps"),
+        STORY_ROW_MEMBERS(HIDE_STORIES, "storyRowMembers", "story bar kept to chats you're in", true),
         CHANNEL_RECOMMENDATIONS(HIDE_RECOMMENDATIONS, "channelRecommendations", "similar channels and bots"),
         CACHED_RECOMMENDATIONS(HIDE_RECOMMENDATIONS, "cachedRecommendations", "cached recommendations"),
         KEYBOARD_FEATURED(HIDE_RECOMMENDATIONS, "keyboardFeatured", "trending packs in the sticker and emoji keyboards", true),
@@ -415,6 +417,8 @@ public enum PatchFamily {
         MEMBER_JOIN_DATES(SHOW_LOCAL_IDS, "memberJoinDates", "member join dates", true),
         FORWARD_DATES(SHOW_LOCAL_IDS, "forwardDates", "forward dates", true),
         LOCAL_NAMES(SHOW_LOCAL_IDS, "localNames", "names given on this phone", true),
+        PROFILE_NAME_PRESS(SHOW_LOCAL_IDS, "profileNamePress", "copying a profile's name with a long press", true),
+        ADMIN_LIST(SHOW_LOCAL_IDS, "adminList", "the administrators list", true),
         CHAT_DOUBLE_TAP_REACTION(DISABLE_DOUBLE_TAP_REACTIONS, "chatDoubleTapReaction", "chat double-tap reactions"),
         PREVIEW_DOUBLE_TAP_REACTION(DISABLE_DOUBLE_TAP_REACTIONS, "previewDoubleTapReaction", "preview double-tap reactions"),
         REACTION_ROWS(DISABLE_DOUBLE_TAP_REACTIONS, "reactionRows", "reaction rows under messages", true),
@@ -429,17 +433,23 @@ public enum PatchFamily {
         SCREENSHOTS(MESSAGE_MENU_REPEAT, "allowScreenshots", "screenshots in chats that don't allow saving", true),
         TIMED_SCREENSHOTS(MESSAGE_MENU_REPEAT, "timedScreenshots", "screenshots of view-once and timed media", true),
         HIDE_FOR_ME(MESSAGE_MENU_REPEAT, "hideForMe", "hiding messages for you", true),
+        SELECTION_HIDE(MESSAGE_MENU_REPEAT, "selectionHide", "hiding selected messages at once", true),
         ALSO_DELETE_CHECKED(MESSAGE_MENU_REPEAT, "alsoDeleteChecked", "checking Also delete for by default", true),
         BOOKMARKS(MESSAGE_MENU_REPEAT, "bookmarks", "bookmarking messages", true),
         PHOTO_EDIT(MESSAGE_MENU_REPEAT, "photoEdit", "editing a copy of a photo", true),
         LINK_PREVIEW_PHOTO(MESSAGE_MENU_REPEAT, "linkPreviewPhoto", "sending a link preview's photo", true),
+        VIEW_JSON(MESSAGE_MENU_REPEAT, "viewJson", "showing a message's or profile's JSON", true),
+        VIEW_THREAD(MESSAGE_MENU_REPEAT, "viewThread", "View Thread in groups without a linked channel", true),
+        CHAT_BUTTONS(MESSAGE_MENU_REPEAT, "chatButtons", "floating Search and Media buttons in chats", true),
         EXTERNAL_BROWSER_ROUTING(OPEN_EXTERNAL_LINKS, "externalBrowserRouting", "external browser routing"),
         MINI_APP_LOCATION(OPEN_EXTERNAL_LINKS, "miniAppLocation", "Mini App and web page location", true),
+        LINK_CONFIRM_SKIP(OPEN_EXTERNAL_LINKS, "linkConfirmSkip", "opening links without asking", true),
         OPENED_LINK_TRACKING(STRIP_LINK_TRACKING, "openedLinkTracking", "opened link tracking"),
         SHARED_LINK_TRACKING(STRIP_LINK_TRACKING, "sharedLinkTracking", "shared link tracking"),
         SKIP_AUTOLOGIN(STRIP_LINK_TRACKING, "skipAutologin", "website sign-in tokens", true),
         COPIED_LINK_TRACKING(STRIP_LINK_TRACKING, "copiedLinkTracking", "copied links", true),
         PASTED_LINK_TRACKING(STRIP_LINK_TRACKING, "pastedLinkTracking", "pasted links", true),
+        SENT_LINK_TRACKING(STRIP_LINK_TRACKING, "sentLinkTracking", "links in messages you send", true),
         SHARE_NUMBER_UNTICKED(HIDE_PHONE_NUMBER, "shareNumberUnticked", "number sharing on new contacts", true),
         OPEN_RESTRICTED_CHATS(BYPASS_CHANNEL_RESTRICTIONS, "openRestrictedChats", "channels restricted for copyright or local law", true),
         BANNED_CHANNEL_WEB(BYPASS_CHANNEL_RESTRICTIONS, "bannedChannelWeb", "banned channels on the web", true),
@@ -449,12 +459,14 @@ public enum PatchFamily {
         BAR_OUTLINE(HIDE_CONTACTS_TAB, "barOutline", "bottom bar outline", true),
         HIDE_DOWNLOADS_BUTTON(HIDE_CONTACTS_TAB, "hideDownloadsButton", "Downloads button", true),
         ALWAYS_SHOW_DOWNLOADS_BUTTON(HIDE_CONTACTS_TAB, "alwaysShowDownloadsButton", "showing the Downloads button all the time", true),
+        KEEP_SEARCH_FIELD(HIDE_CONTACTS_TAB, "keepSearchField", "keeping the search field showing", true),
         LAUNCH_FOLDER(HIDE_FOLDER_COUNTERS, "launchFolder", "which folder the chat list opens on", true),
         HIDE_ALL_CHATS(HIDE_FOLDER_COUNTERS, "hideAllChats", "the All Chats tab", true),
         HIDDEN_CHATS(HIDE_FOLDER_COUNTERS, "hiddenChats", "chats hidden from the chat list", true),
         SORT_BY_DATE(HIDE_FOLDER_COUNTERS, "sortByDate", "chat list ordered by date", true),
         KEEP_STICKER_CACHE(CHANGE_STICKER_SIZE, "keepStickerCache", "sticker files kept through cache cleanup", true),
         STICKER_PANEL_SIZE(CHANGE_STICKER_SIZE, "stickerPanelSize", "sticker size in the sticker panel", true),
+        RECENT_STICKERS(CHANGE_STICKER_SIZE, "recentStickers", "how many recent stickers the panel shows", true),
         ADMIN_CHATS(HIDE_FOLDER_COUNTERS, "adminChats", "the Administrators filter", true),
         ADMIN_TOOLS(MY_MESSAGES, "adminTools", "admin tools in a chat's menu", true),
         ADMIN_FOLDER(CHAT_TYPE_FOLDERS, "adminFolder", "the Admin folder", true),
@@ -476,6 +488,7 @@ public enum PatchFamily {
         BEST_QUALITY_MEDIA(FASTER_DOWNLOADS, "bestQualityMedia", "photos and videos in their best quality", true),
         GALLERY_FOLDER(SAVE_DOWNLOADS, "galleryFolder", "gallery folder for saved photos and videos", true),
         STORAGE_FOLDER(SAVE_DOWNLOADS, "storageFolder", "Telegram's own files in internal storage", true),
+        PLUS_STORAGE_ROWS(SAVE_DOWNLOADS, "plusStorageRows", "Plus Messenger's own storage folder settings", true, true),
         FILE_ICONS_CHAT(SAVE_DOWNLOADS, "fileIconsChat", "file icons and thumbnails in chats", true),
         FILE_ICONS_SHARED(SAVE_DOWNLOADS, "fileIconsShared", "file icons and thumbnails in Shared media", true),
         KNOWN_FILES(SAVE_DOWNLOADS, "knownFiles", "how files you already have show up", true),
@@ -490,6 +503,7 @@ public enum PatchFamily {
         EDIT_HISTORY(KEEP_DELETED_MESSAGES, "keepEditHistory", "earlier text of edited messages", true),
         TIMED_MEDIA(KEEP_DELETED_MESSAGES, "keepTimedMedia", "view-once and timed media", true),
         SECRET_TIMED(KEEP_DELETED_MESSAGES, "keepSecretTimed", "self-destructing secret chat messages", true),
+        SECRET_DELETES(KEEP_DELETED_MESSAGES, "keepSecretDeletes", "secret chat messages the other person deletes", true),
         REMOVED_CHATS(KEEP_DELETED_MESSAGES, "keepRemovedChats", "chats you're removed from", true),
         CHAT_REVEAL_MENU(REVEAL_SPOILERS, "chatRevealMenu", "spoiler and quote items in the chat menu", true),
         SEARCH_HIT_QUOTES(REVEAL_SPOILERS, "searchHitQuotes", "quotes opened on search hits", true),
@@ -499,6 +513,7 @@ public enum PatchFamily {
         VIDEO_STARTS_SILENT(KEEP_VIDEOS_MUTED, "videoStartsSilent", "videos starting without sound", true),
         VIDEO_TRACKS(KEEP_VIDEOS_MUTED, "videoTracks", "audio track and subtitle choice", true),
         EXTERNAL_PLAYER(KEEP_VIDEOS_MUTED, "externalPlayer", "opening videos in another app", true),
+        VIDEO_SEEK(KEEP_VIDEOS_MUTED, "videoSeek", "double tap skip length", true),
         HIDE_CHANNEL_MUTE(HIDE_CHANNEL_BUTTONS, "hideChannelMute", "Mute button on the channel bar", true),
         HIDE_CHANNEL_SHARE(HIDE_CHANNEL_BUTTONS, "hideChannelShare", "share button beside channel posts", true),
         FIREBASE_CERTIFICATE_HEADER(REPAIR_FIREBASE_PUSH, "firebaseCertificateHeader", "Firebase certificate header"),
@@ -509,25 +524,36 @@ public enum PatchFamily {
         DO_NOT_DISTURB(PROXY_MENU, "doNotDisturb", "Do Not Disturb menu item", true),
         PROXY_ORDER(FREE_PROXIES, "proxyOrder", "proxy order", true),
         V2RAY_PROXIES(FREE_PROXIES, "v2rayProxies", "V2Ray-style servers", true),
+        PROXY_CHECK_ALL(FREE_PROXIES, "proxyCheckAll", "Check all now button", true),
         SONG_DATES(LYRICS, "songDates", "dates on your profile songs", true),
         ASK_TEXT(ASK_BEFORE_STICKER, "askBeforeText", "asking before a typed message goes out", true),
-        ASK_JOIN(ASK_BEFORE_STICKER, "askBeforeJoin", "asking before you join a voice chat", true);
+        ASK_JOIN(ASK_BEFORE_STICKER, "askBeforeJoin", "asking before you join a voice chat", true),
+        HIDE_RECORD(ASK_BEFORE_STICKER, "hideRecordButton", "hiding the record button", true),
+        VOICE_ONLY(ASK_BEFORE_STICKER, "recordVoiceOnly", "the record button recording voice only", true),
+        ROUND_ONLY(ASK_BEFORE_STICKER, "recordRoundOnly", "the record button recording round video only", true);
 
         public final PatchFamily family;
         final String statusMethod;
         public final String label;
         /** Its hook backs only its own row, so the family's switch works the same without it. */
         final boolean rowOnly;
+        /** Its target exists only in Plus Messenger, so a Telegram build without it isn't missing anything. */
+        final boolean plusOnly;
 
         Capability(PatchFamily family, String statusMethod, String label) {
             this(family, statusMethod, label, false);
         }
 
         Capability(PatchFamily family, String statusMethod, String label, boolean rowOnly) {
+            this(family, statusMethod, label, rowOnly, false);
+        }
+
+        Capability(PatchFamily family, String statusMethod, String label, boolean rowOnly, boolean plusOnly) {
             this.family = family;
             this.statusMethod = statusMethod;
             this.label = label;
             this.rowOnly = rowOnly;
+            this.plusOnly = plusOnly;
         }
 
         /** A patch-time fact, independent of whether its switch is on or the app is paused. */
@@ -587,6 +613,7 @@ public enum PatchFamily {
         boolean switchWorks = true;
         for (Capability capability : expectedCapabilities()) {
             boolean installed = capability.installed();
+            if (!installed && capability.plusOnly) continue;
             (installed ? covered : missing).add(capability.label);
             if (!installed && !capability.rowOnly) switchWorks = false;
         }

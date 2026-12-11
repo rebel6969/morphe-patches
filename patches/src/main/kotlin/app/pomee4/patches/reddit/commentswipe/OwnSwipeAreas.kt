@@ -13,6 +13,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS = "Lapp/pomee4/extension/commentswipe/PostSwipe;"
 
@@ -72,8 +73,22 @@ internal fun BytecodePatchContext.ownSwipeAreas(
         }
         if (index < 0) return@forEach
         val modifierRegister = (instructions[index] as OneRegisterInstruction).registerA
-        val sectionRegister = composable.findFreeRegister(index + 1, modifierRegister)
-        if (modifierRegister > 15 || sectionRegister > 15) return@forEach
+        if (modifierRegister > 15) return@forEach
+        val p0Register = composable.implementation!!.registerCount - MethodUtil.getParameterRegisterCount(composable)
+        if (p0Register <= 15) {
+            composable.addInstructions(
+                index + 1,
+                """
+                    invoke-static { v$modifierRegister, p0 }, $EXTENSION_CLASS->onOwnSwipeArea(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object v$modifierRegister
+                    check-cast v$modifierRegister, ${positionModifier.modifierType}
+                """
+            )
+            hooked++
+            return@forEach
+        }
+        val sectionRegister = runCatching { composable.findFreeRegister(index + 1, modifierRegister) }.getOrNull()
+        if (sectionRegister == null || sectionRegister > 15) return@forEach
         composable.addInstructions(
             index + 1,
             """

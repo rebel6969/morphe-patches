@@ -1,5 +1,5 @@
 /*
- * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/d442065d5f6084b097e7945a3fce5ec0757e1488/extensions/extension/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/HideKeywordContentPatch.java
+ * Adapted from https://github.com/bryceaspringfield/morphe-reddit-keyword-filter/blob/06dd403fdb877768ccf080241e0704900c887abf/extensions/reddit/src/main/java/io/github/bryceaspringfield/morphe/extension/reddit/HideKeywordContentPatch.java
  * Upstream license and notices: docs/upstream-reddit/.
  * Modified by Rebel6969 for the combined morphe-patches bundle.
  */
@@ -392,6 +392,7 @@ public final class HideKeywordContentPatch {
      * Injection point. Filters a feed page, of the data source saved by {@link #setFeedSource(Object)}.
      */
     public static List<?> filterFeedElements(List<?> list) {
+        StatusBar.start();
         Object source = FEED_SOURCE.get();
         FEED_SOURCE.remove();
         return filterFeedElements(list, source);
@@ -402,7 +403,9 @@ public final class HideKeywordContentPatch {
      */
     public static List<?> filterLinks(List<?> list) {
         try {
-            if (list == null || list.isEmpty() || !Filter.anyPostFilter()) return list;
+            // A listing of one post is the post being opened (its page, its menu, or the full post Reddit fetches
+            // for a feed card), never a page of results: emptied, it shows Reddit's error screen, so it stays.
+            if (list == null || list.size() <= 1 || !Filter.anyPostFilter()) return list;
             boolean debug = getBoolean(DEBUG);
             List<Object> filtered = new ArrayList<>(list.size());
             for (Object item : list) {
@@ -460,6 +463,20 @@ public final class HideKeywordContentPatch {
     // region Navigation hooks
 
     /**
+     * Injection point. Adds the Create post item to the list a subreddit's three-dot menu builder filled.
+     */
+    public static void subredditMenu(Object builder, Object items) {
+        SubredditMenu.add(builder, items);
+    }
+
+    /**
+     * Injection point. Whether the tapped item of a subreddit's three-dot menu is the Create post item.
+     */
+    public static boolean subredditMenuTapped(int id) {
+        return SubredditMenu.tapped(id);
+    }
+
+    /**
      * Injection point. Returns null for a bottom bar tab to hide, and the tab otherwise.
      */
     public static Enum<?> navigationTab(Enum<?> tab) {
@@ -508,7 +525,7 @@ public final class HideKeywordContentPatch {
 
     /** Injection point, after each read of the blur-mature-media setting: whether 18+ media shows blurred. */
     public static boolean blurNsfw(boolean blur) {
-        return blur && !getBoolean(NO_NSFW_BLUR);
+        return blur && (noNsfw() || !getBoolean(NO_NSFW_BLUR));
     }
 
     /** Injection point, before Reddit stores the captions switch the user changed. */
@@ -521,6 +538,115 @@ public final class HideKeywordContentPatch {
             return getBoolean(KEEP_BARS) ? 1f : fraction;
         } catch (Exception ex) {
             return fraction;
+        }
+    }
+
+    public static void showToast(android.widget.Toast toast) {
+        try {
+            if (getBoolean(HIDE_TOASTS)) return;
+        } catch (Exception ignored) {
+        }
+        toast.show();
+    }
+
+    public static boolean snackbarsHidden() {
+        try {
+            return getBoolean(HIDE_SNACKBARS);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean crosspostSuggestionsHidden() {
+        try {
+            return getBoolean(HIDE_CROSSPOST_SUGGESTIONS);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean haptic(android.view.View view, int type) {
+        if (noHaptics()) return false;
+        return view.performHapticFeedback(type);
+    }
+
+    public static boolean haptic(android.view.View view, int type, int flags) {
+        if (noHaptics()) return false;
+        return view.performHapticFeedback(type, flags);
+    }
+
+    public static void vibrate(android.os.Vibrator vibrator, long ms) {
+        if (!noHaptics()) vibrator.vibrate(ms);
+    }
+
+    public static void vibrate(android.os.Vibrator vibrator, android.os.VibrationEffect effect) {
+        if (!noHaptics()) vibrator.vibrate(effect);
+    }
+
+    public static void vibrate(android.os.Vibrator vibrator, long[] pattern, int repeat) {
+        if (!noHaptics()) vibrator.vibrate(pattern, repeat);
+    }
+
+    private static boolean noHaptics() {
+        try {
+            return getBoolean(NO_HAPTICS);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean hideModRecruitment() {
+        try {
+            return getBoolean(HIDE_MOD_RECRUITMENT);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean hideNotificationPrompts() {
+        try {
+            boolean hide = getBoolean(HIDE_NOTIFICATION_PROMPTS);
+            if (hide) Log.i(TAG, "notification prompt skipped");
+            return hide;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean skipContentWarning() {
+        try {
+            boolean skip = !noNsfw() && (getBoolean(NO_NSFW_BLUR) || Profiles.morpheSwitch("morphe_remove_nsfw_dialog"));
+            if (skip) Log.i(TAG, "content warning skipped");
+            return skip;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean skipContentWarning(android.content.DialogInterface.OnClickListener proceed) {
+        if (proceed == null || !skipContentWarning()) return false;
+        try {
+            proceed.onClick(new android.content.DialogInterface() {
+                @Override
+                public void cancel() {
+                }
+
+                @Override
+                public void dismiss() {
+                }
+            }, android.content.DialogInterface.BUTTON_POSITIVE);
+            return true;
+        } catch (Exception ex) {
+            Log.e(TAG, "Could not skip the content warning", ex);
+            return false;
+        }
+    }
+
+    public static boolean rollingNumbers(boolean animate) {
+        try {
+            return animate && !getBoolean(NO_ROLLING_NUMBERS);
+        } catch (Exception ex) {
+            return animate;
         }
     }
 
@@ -628,6 +754,13 @@ public final class HideKeywordContentPatch {
      */
     public static void setSettingsFragment(Object fragment) {
         settingsFragment = new WeakReference<>(fragment);
+    }
+
+    /**
+     * Injection point. Returns Morphe's About dialog page with this bundle's section (author and source) at its end.
+     */
+    public static String aboutHtml(String html) {
+        return SettingsUi.aboutHtml(html);
     }
 
     /**

@@ -10,11 +10,11 @@ package app.rebel6969.reddit.patches.reddit.layout.backtoexit
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.rebel6969.reddit.patches.reddit.misc.settings.settingsPatch
 import app.rebel6969.reddit.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.rebel6969.reddit.patches.reddit.misc.version.versionCheckPatch
 import app.rebel6969.reddit.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.rebel6969.reddit.util.addInstructionsAtControlFlowLabel
 import app.rebel6969.reddit.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
